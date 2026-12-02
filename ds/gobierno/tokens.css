@@ -1,0 +1,67 @@
+/* Gobierno — generated from tokens.json */
+:root, [data-theme="light"] {
+  --azul-institucional: #001e5c; /* Azul del Ministerio. Fondo de secciones institucionales, portadas y barras; con texto o logo en blanco (15:1). Sobre fondo blanco sirve también como color de títulos y enlaces. */
+  --pizarra: #313945; /* Color principal de la marca: tinta del logo sobre fondo blanco y del texto de cuerpo. Fondo oscuro neutro con texto en gris-plata o blanco. */
+  --negro-tinta: #231f20; /* Fondo del tema oscuro y fondo negro del PDF, siempre con logo y texto en blanco. No se usa como tinta de logo. */
+  --gris-plata: #d2d2d2; /* Logo y texto sobre fondo pizarra (7.7:1). Como relleno de bloque o línea decorativa; no como texto sobre blanco (1.5:1). */
+  --blanco: #ffffff; /* Fondo base claro y tinta del logo sobre azul-institucional y negro-tinta. */
+  --fondo: #ffffff; /* Fondo de página. Claro: blanco; oscuro: negro-tinta. */
+  --texto: #313945; /* Texto principal sobre `fondo` (11:1 en claro, 16:1 en oscuro). */
+  --texto-suave: #313945b3; /* Texto secundario y subtítulos sobre `fondo` (mínimo 6:1 en ambos temas). */
+  --acento: #001e5c; /* Títulos, enlaces y líneas de énfasis sobre `fondo`: azul-institucional en claro, gris-plata en oscuro. */
+  --fondo-institucional: #001e5c; /* Superficie azul del Ministerio; lleva `texto-sobre-oscuro`. */
+  --fondo-profundo: #231f20; /* Superficie negra; lleva `texto-sobre-oscuro`. */
+  --texto-sobre-oscuro: #ffffff; /* Texto y logo blanco sobre `fondo-institucional` y `fondo-profundo` (15:1 y 16:1). */
+  --bloque-neutro: #313945; /* Bloque decorativo que se distingue del `fondo` en ambos temas (portada y franjas). No lleva texto. */
+  --bloque-profundo: #231f20; /* Bloque decorativo oscuro que no se pierde contra el `fondo`: negro-tinta en claro, pizarra en oscuro. No lleva texto. */
+}
+[data-theme="dark"] {
+  --fondo: #231f20;
+  --texto: #ffffff;
+  --texto-suave: #ffffffb3;
+  --acento: #d2d2d2;
+  --bloque-neutro: #ffffff;
+  --bloque-profundo: #313945;
+}
+:root {
+  --space-1: 8px; /* Separación mínima entre elementos. */
+  --space-2: 16px; /* Relleno interno estándar. */
+  --space-3: 24px; /* Separación entre grupos. */
+  --space-4: 48px; /* Módulo de la cuadrícula de portada y márgenes de sección. */
+  --radius-none: 0; /* Esquinas rectas en todo: tarjetas, botones, bloques. El sistema es institucional y recto. */
+  --font-serif: "Bembo Std", "Bembo", Garamond, "EB Garamond", Georgia, serif;
+  --font-georgia: 'Georgia', sans-serif;
+  --font-times-new-roman: 'Times New Roman', sans-serif;
+  --text-display: 400 96px/0.95 var(--font-times-new-roman); /* Nombre del sistema y titulares de portada. */
+  --text-titulo: 400 32px/38px var(--font-georgia); /* Títulos de sección. */
+  --text-cuerpo: 400 16px/24px var(--font-georgia); /* Texto corrido. */
+  --text-etiqueta: 400 12px/16px var(--font-georgia); /* Rótulos en mayúsculas, como el logotipo. */
+}
+.display {
+  font-family: var(--font-times-new-roman);
+  font-size: 96px;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.titulo {
+  font-family: var(--font-georgia);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.cuerpo {
+  font-family: var(--font-georgia);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.etiqueta {
+  font-family: var(--font-georgia);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}

@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Administrador total — Panel del sistema</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;font-family:'Public Sans',Arial,sans-serif;color:#313945}
+.ov,.toast,.md,.md input,.md select,.md button{font-family:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.nav{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 26px;white-space:nowrap;color:#ffffff;text-decoration:none;font-size:15px;border-left:3px solid transparent}
+.nav:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav.on{border-left-color:#ffffff;background:rgba(255,255,255,.1)}
+.rail{flex:0 0 76px;position:relative;z-index:40;background:#001e5c;align-self:stretch}
+.rail-in{position:sticky;top:0;height:100vh;max-height:100vh;width:76px;overflow:hidden auto;background:#001e5c;color:#fff;display:flex;flex-direction:column;gap:32px;padding:32px 0;transition:width .18s ease}
+.rail:hover .rail-in,.rail:focus-within .rail-in{width:272px;box-shadow:8px 0 24px rgba(35,31,32,.18)}
+.rail-top{padding:0 20px;min-height:72px}
+.rail-full{display:none}.rail-mini{display:block}
+.rail:hover .rail-full,.rail:focus-within .rail-full{display:block}.rail:hover .rail-mini,.rail:focus-within .rail-mini{display:none}
+.rail-lbl{opacity:0;transition:opacity .12s}.rail:hover .rail-lbl,.rail:focus-within .rail-lbl{opacity:1}
+.nav svg{flex:none}
+.panel.hl{outline:3px solid #001e5c;outline-offset:4px;transition:outline-color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#001e5c;text-decoration:underline;cursor:pointer}.lnk:hover{color:#231f20}
+.ov{position:fixed;inset:0;background:rgba(35,31,32,.55);display:none;align-items:flex-start;justify-content:center;padding-top:96px;z-index:50}
+.md{width:560px;max-width:calc(100% - 32px);background:#fff;border-top:4px solid #001e5c}
+.ov.on{display:flex}.toast.on{display:flex}
+.md-h{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #d2d2d2}
+.md-b{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 24px}
+.md-b label{display:flex;flex-direction:column;gap:6px}.md-b .full{grid-column:1/-1}
+.md-f{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid #d2d2d2}
+.toast{position:fixed;right:24px;bottom:24px;z-index:60;display:none;gap:12px;align-items:center;padding:14px 18px;background:#313945;color:#fff;font-size:14px;font-weight:500}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid #d2d2d2;background:#fff;color:#313945;cursor:pointer;border-radius:0}
+.ico:hover{border-color:#313945}.ico.on{background:#d2d2d2;border-color:#313945}
+.badge{display:none;position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0a100;color:#231f20;font-size:11px;font-weight:700;line-height:18px;text-align:center}.badge.on{display:block}
+.dd{display:none;position:absolute;top:52px;left:0;width:380px;z-index:45;background:#fff;border:1px solid #313945;border-top:4px solid #001e5c;padding:14px;box-shadow:0 12px 28px rgba(35,31,32,.16);font-family:'Public Sans',Arial,sans-serif}.dd.on{display:block}
+.dd-list{list-style:none;margin:8px 0 0;padding:0;max-height:320px;overflow:auto}
+.dd-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid #d2d2d2;background:#fff;color:#313945;font:inherit;font-size:14px;cursor:pointer}.dd-item:hover{background:rgba(0,30,92,.06)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;font-size:12px;line-height:18px;letter-spacing:.04em;border:1px solid #313945;white-space:nowrap;background:#fff;color:#313945}
+.tag.az{background:#001e5c;border-color:#001e5c;color:#fff}
+.tag.pz{background:#313945;color:#fff}
+.tag.ds{border-style:dashed}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:2px solid #313945;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #d2d2d2;vertical-align:middle}
+.sel{min-height:44px;padding:0 12px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;border-radius:0}
+.panel{border:1px solid #d2d2d2;background:#fff}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid #d2d2d2}
+.ph-az{background:#001e5c;border-bottom-color:#001e5c;color:#ffffff}.ph-az .h2{color:#ffffff}.ph-az p{color:rgba(255,255,255,.85)}.ph-az .lbl{color:#ffffff}.ph-az .sel{background:#ffffff;border-color:#ffffff;color:#231f20}.ph-az .sel::placeholder{color:rgba(49,57,69,.7)}.ph-az .sel:focus-visible{outline:2px solid #d2d2d2;outline-offset:2px}
+.btn-w{background:#ffffff;border-color:#ffffff;color:#001e5c;font-weight:600}.btn-w:hover,.btn-w:focus-visible{background:#d2d2d2;border-color:#d2d2d2;color:#001e5c}.btn-w:active{background:#b9bbbe;border-color:#b9bbbe}
+.h2{margin:0;font-size:22px;line-height:28px;font-weight:600}
+.bar{height:8px;background:#d2d2d2}
+.bar>div{height:8px;background:#001e5c}
+.ok,.warn,.err{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.ok::before,.warn::before,.err::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.ok{color:#1e6b34}.ok::before{background:#2e8b47}
+.warn{color:#8a5a00}.warn::before{background:#e0a100}
+.err{color:#a1261d}.err::before{background:#c8372d}
+.off{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap;color:rgba(49,57,69,.7)}.off::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#a7a9ac}
+.cat{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid #d2d2d2;text-decoration:none;color:#313945;min-height:120px}
+.cat:hover{border-color:#001e5c;color:#313945}
+.hint{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#d2d2d2;color:#231f20;font-size:11px;font-weight:700;line-height:1;cursor:pointer;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:'Public Sans',Arial,sans-serif}
+.hint:hover,.hint:focus{background:#313945;color:#fff;outline:none}
+.hint:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:10px 12px;background:#313945;color:#fff;font-size:12.5px;font-weight:400;line-height:18px;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;z-index:80;box-shadow:0 8px 20px rgba(35,31,32,.2)}
+.steps-strip{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border:1px solid #d2d2d2;background:#fff}
+.steps-strip li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;line-height:18px;border-right:1px solid #d2d2d2;color:rgba(49,57,69,.85)}
+.steps-strip li:last-child{border-right:0}
+.steps-strip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #313945;font-weight:700;font-size:12px}
+.steps-strip li.now{background:rgba(0,30,92,.06);color:#001e5c;font-weight:600}.steps-strip li.now .n{background:#001e5c;border-color:#001e5c;color:#fff}
+.empty-guide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 20px}.empty-guide strong{font-weight:600;color:#313945;font-size:15px}
+.tour-at-menu [data-tour="menu"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-nuevo [data-tour="nuevo"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ind [data-tour="ind"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-aviso [data-tour="aviso"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ayuda [data-tour="ayuda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pasos [data-tour="pasos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tabla [data-tour="tabla"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-detalle [data-tour="detalle"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-acciones [data-tour="acciones"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-buscar [data-tour="buscar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-menu .rail-in,.tour-at-ayuda .rail-in{width:272px}.tour-at-menu .rail-lbl,.tour-at-ayuda .rail-lbl{opacity:1}.tour-at-menu .rail-full,.tour-at-ayuda .rail-full{display:block}.tour-at-menu .rail-mini,.tour-at-ayuda .rail-mini{display:none}
+.tour-at-menu [data-tour="menu"],.tour-at-ayuda [data-tour="ayuda"]{box-shadow:none}
+.tour-card{display:none;position:fixed;right:24px;bottom:24px;max-height:calc(100vh - 32px);overflow:auto;animation:tcIn .15s ease-out;z-index:90;width:380px;max-width:calc(100% - 32px);background:#fff;border:1px solid #313945;border-top:5px solid #e0a100;box-shadow:0 16px 40px rgba(35,31,32,.3);font-family:'Public Sans',Arial,sans-serif;color:#313945}.tour-card.on{display:block}@keyframes tcIn{from{opacity:0}to{opacity:1}}
+.tour-card .tc-b{padding:18px 20px 8px}.tour-card .tc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px}
+.tour-dots{display:flex;gap:5px;margin-top:12px}.tour-dots span{width:22px;height:4px;background:#d2d2d2}.tour-dots span.on{background:#001e5c}
+.tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
+
+.md.inl{width:auto;margin:0 24px 24px;border:1px solid #313945;border-top:4px solid #001e5c;background:#fff}
+.stp{width:36px;height:36px;border:1px solid #313945;background:#fff;font:inherit;font-size:20px;line-height:1;color:#001e5c;cursor:pointer}.stp:hover{background:#001e5c;color:#fff}
+.tour-at-welcome::before{content:"";position:fixed;inset:0;background:rgba(35,31,32,.5);z-index:85}
+.tour-card.tc-welcome{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:540px;border-top-width:6px}
+.tour-card.tc-welcome h2{font-size:24px !important;line-height:30px !important}
+.tour-card.tc-welcome .tc-b p:last-of-type{font-size:15px !important;line-height:23px !important}
+.tour-at-ufil [data-tour="ufil"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-unew [data-tour="unew"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-utab [data-tour="utab"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-onew [data-tour="onew"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-otab [data-tour="otab"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ofic [data-tour="ofic"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-cats [data-tour="cats"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-perm [data-tour="perm"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+</style>
+</helmet>
+<div class="{{tourRoot}}" style="min-height: 1420px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <aside class="rail" aria-label="Menú de administración" data-tour="menu">
+    <div class="rail-in">
+    <div class="rail-top">
+      <img class="rail-full" src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto;"><img class="rail-mini" src="img/057a508b1d34fc6221d223dc48842844.svg" alt="" style="width: 36px; height: auto;">
+      <div style="height: 1px; background: rgba(210,210,210,.5); margin: 24px 0 16px;"></div>
+      <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Administración del sistema</p>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
+      <a class="{{nav.top}}" href="Admin.dc.html" onClick="{{go.top}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
+      <a class="{{nav.usuarios}}" href="#usuarios" onClick="{{go.usuarios}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"></path></svg><span class="rail-lbl">Usuarios y roles</span></a>
+      <a class="{{nav.oficinas}}" href="#oficinas" onClick="{{go.oficinas}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"></path></svg><span class="rail-lbl">Oficinas y responsables</span></a>
+      <a class="{{nav.ajustes}}" href="#catalogos" onClick="{{go.ajustes}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span class="rail-lbl">Catálogos y permisos</span></a>
+      <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
+    </nav>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; border-bottom: 1px solid #d2d2d2;">
+      <p class="lbl" style="margin: 0;">Administración del sistema <span class="mut">/ {{vTitle}}</span></p>
+      <div data-tour="buscar" style="display: flex; align-items: center; gap: 12px; position: relative;">
+        <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
+        <button class="{{icoS}}" type="button" aria-label="Buscar" aria-expanded="{{sOpen}}" onClick="{{toggleS}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+        <button class="{{icoA}}" type="button" aria-label="Alertas del sistema" aria-expanded="{{aOpen}}" onClick="{{toggleA}}" style="position: relative;"><span class="badge {{ovOn}}">{{aCount}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg></button>
+        <sc-if value="{{sOpen}}" hint-placeholder-val="{{false}}">
+        <div class="dd {{ovOn}}" role="dialog" aria-label="Búsqueda general">
+          <input class="sel" type="search" placeholder="Buscar usuario, correo u oficina" value="{{gq}}" onInput="{{setGq}}" onChange="{{setGq}}" style="width: 100%;">
+          <sc-if value="{{gHint}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 10px 2px 0; font-size: 13px;">Escriba al menos 2 letras.</p></sc-if>
+          <sc-if value="{{gNone}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 10px 2px 0; font-size: 13px;">Sin resultados.</p></sc-if>
+          <ul class="dd-list">
+            <sc-for list="{{gRes}}" as="r" hint-placeholder-count="3">
+            <li><button class="dd-item" type="button" onClick="{{r.open}}"><span class="lbl" style="font-size: 11px;">{{r.kind}}</span><span>{{r.title}}</span><span class="mut" style="font-size: 13px;">{{r.sub}}</span></button></li>
+            </sc-for>
+          </ul>
+        </div>
+        </sc-if>
+        <sc-if value="{{aOpen}}" hint-placeholder-val="{{false}}">
+        <div class="dd {{ovOn}}" role="dialog" aria-label="Alertas del sistema">
+          <p class="lbl" style="margin: 0 2px 8px;">Alertas del sistema · {{aCount}}</p>
+          <ul class="dd-list">
+            <sc-for list="{{alerts}}" as="a" hint-placeholder-count="3">
+            <li><button class="dd-item" type="button" onClick="{{a.open}}"><span class="{{a.cls}}" style="font-size: 14px;">{{a.title}}</span><span class="mut" style="font-size: 13px;">{{a.sub}}</span></button></li>
+            </sc-for>
+          </ul>
+          <sc-if value="{{aEmpty}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 4px 2px; font-size: 14px;">No hay alertas pendientes.</p></sc-if>
+        </div>
+        </sc-if>
+        <div style="text-align: right; padding-left: 8px;">
+          <p style="margin: 0; font-size: 15px;">Roberto Alfaro Mejía</p>
+          <p class="lbl mut" style="margin: 2px 0 0;">Administrador total</p>
+        </div>
+        <a href="Main.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #d2d2d2; color: #313945; font-size: 13px; text-decoration: none; white-space: nowrap;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</a>
+      </div>
+    </header>
+
+    <div style="padding: 40px; display: flex; flex-direction: column; gap: 32px; max-width: 1280px; width: 100%;">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+        <div>
+          <p class="lbl" style="margin: 0 0 8px; color: #001e5c;">Martes 3 de noviembre de 2026</p>
+          <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">{{vTitle}}</h1>
+          <p class="mut" style="margin: 8px 0 0; font-size: 16px;">{{vDesc}}</p>
+        </div>
+        <div data-tour="acciones" style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="btn2" href="#sistema" onClick="{{openCfg}}">Configuración</a>
+          <button class="btn" type="button" onClick="{{newUser}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nuevo usuario</button>
+        </div>
+      </section>
+
+      <sc-if value="{{v.top}}" hint-placeholder-val="{{true}}">
+      <section aria-label="Indicadores" data-tour="ind" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: 1px solid #d2d2d2;">
+        <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
+          <p class="lbl" style="margin: 0;">Usuarios activos</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">48</p>
+          <p class="mut" style="margin: 0; font-size: 14px;">4 inactivos · 1 bloqueado</p>
+        </div>
+        <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
+          <p class="lbl" style="margin: 0;">Accesos fallidos · 24 h</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">3</p>
+          <p class="mut" style="margin: 0; font-size: 14px;">desde 2 cuentas</p>
+        </div>
+        <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
+          <p class="lbl" style="margin: 0;">Capacidad de bodega</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">84 %</p>
+          <p class="mut" style="margin: 0; font-size: 14px;">2,416 de 2,880 espacios</p>
+        </div>
+        <div style="padding: 24px; color: #ffffff; background-color: var(--acento, #001e5c)">
+          <p class="lbl" style="margin: 0; color: #d2d2d2;">Último respaldo</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">02:00</p>
+          <p style="margin: 0; font-size: 14px; color: #d2d2d2;">Hoy · completado sin errores</p>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{v.sistema}}" hint-placeholder-val="{{true}}">
+      <section class="{{pc.sistema}}" id="sistema">
+        <div class="ph" style="background-color: var(--acento, #001e5c)">
+          <div>
+            <h2 class="h2" style="color: var(--blanco, #ffffff)">Estado del sistema</h2>
+            <p class="mut" style="margin: 4px 0 0; font-size: 14px; color: var(--blanco, #ffffff)">Versión 1.4.2 · Actualizado el 28/10/2026</p>
+          </div>
+          <a href="#sistema" onClick="{{openCfg}}" style="font-size: 14px; color: var(--gris-plata, #d2d2d2)">Ver configuración</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div style="padding: 20px 24px; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 10px;">Aplicación</p><span class="ok">Operativo</span></div>
+          <div style="padding: 20px 24px; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 10px;">Base de datos</p><span class="ok">Operativo</span></div>
+          <div style="padding: 20px 24px; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 10px;">Correo de notificaciones</p><span class="warn">Revisar · 2 envíos fallidos</span></div>
+          <div style="padding: 20px 24px; border-bottom: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 10px;">Respaldo automático</p><span class="ok">Diario, 02:00</span></div>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{v.usuarios}}" hint-placeholder-val="{{true}}">
+      <section class="{{pc.usuarios}}" id="usuarios">
+        <div class="ph ph-az">
+          <div>
+            <h2 class="h2">Usuarios y roles</h2>
+            
+          </div>
+          <div data-tour="ufil" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span class="lbl">Buscar</span><input class="sel" type="search" placeholder="Nombre o correo" style="width: 220px;" value="{{q}}" onInput="{{setQ}}" onChange="{{setQ}}"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span class="lbl">Rol</span><select class="sel" value="{{fRol}}" onChange="{{setRol}}"><option>Todos los roles</option><option>Administrador total</option><option>Encargado de archivo</option><option>Enlace documental</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span class="lbl">Estado</span><select class="sel" value="{{fEst}}" onChange="{{setEst}}"><option>Todos</option><option>Activo</option><option>Inactivo</option><option>Bloqueado</option></select></label>
+            <button class="btn btn-w" data-tour="unew" type="button" onClick="{{newUser}}" style="align-self: flex-end;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nuevo usuario</button>
+          </div>
+        </div>
+        <div data-tour="utab" style="overflow-x: auto;">
+          <table class="tbl" style="min-width: 900px;">
+            <thead><tr><th>Usuario</th><th>Rol<span class="hint" tabindex="0" data-tip="Administrador total: gestiona la plataforma. Encargado de archivo: maneja la bodega, las transferencias y las solicitudes. Enlace documental: representa a su oficina.">?</span></th><th>Oficina</th><th>Último acceso</th><th>Estado</th><th><span style="position: absolute; left: -9999px;">Acciones</span></th></tr></thead>
+            <tbody>
+              <sc-for list="{{users}}" as="u" hint-placeholder-count="5">
+              <tr><td><p style="margin: 0;">{{u.nombre}}</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{u.correo}}</p></td><td><span class="{{u.tagCls}}">{{u.rol}}</span></td><td>{{u.oficina}}</td><td class="mut">{{u.acceso}}</td><td><span class="{{u.estCls}}">{{u.estTxt}}</span></td><td style="text-align: right; white-space: nowrap; font-size: 14px;"><button class="lnk" type="button" onClick="{{u.edit}}">Editar</button><sc-if value="{{u.canAct}}" hint-placeholder-val="{{false}}"><span class="mut"> · </span><button class="lnk" type="button" onClick="{{u.act}}">{{u.actTxt}}</button></sc-if></td></tr>
+              </sc-for>
+              <sc-if value="{{noUsers}}" hint-placeholder-val="{{false}}"><tr><td colspan="6" class="mut" style="text-align: center; padding: 24px;">No hay usuarios que coincidan con los filtros.</td></tr></sc-if>
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 24px; font-size: 14px;">
+          <span class="mut">{{userCount}}</span>
+          <a href="#usuarios" onClick="{{verTodos}}">Ver todos los usuarios →</a>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{v.grid}}" hint-placeholder-val="{{true}}">
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 32px;">
+        <sc-if value="{{v.bodega}}" hint-placeholder-val="{{true}}">
+        <article class="{{pc.bodega}}" id="bodega">
+          <div class="ph" style="background-color: var(--acento, #001e5c)">
+            <div>
+              <h2 class="h2" style="color: var(--blanco, #ffffff)">Capacidad de bodega</h2>
+              <p class="mut" style="margin: 4px 0 0; font-size: 14px; color: var(--blanco, #ffffff)">Solo consulta. La estructura, localización y espacio los gestiona el encargado de archivo.</p>
+            </div>
+            
+          </div>
+          <div style="padding: 8px 24px 24px; display: flex; flex-direction: column;">
+            <div style="padding: 16px 0; border-bottom: 1px solid #d2d2d2;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>Bodega 1 <span class="mut" style="font-size: 13px;">· 12 estantes · 48 anaqueles</span></span><span style="font-variant-numeric: tabular-nums;">1,382 / 1,536</span></div>
+              <div class="bar"><div style="width: 90%;"></div></div>
+            </div>
+            <div style="padding: 16px 0; border-bottom: 1px solid #d2d2d2;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>Bodega 2 <span class="mut" style="font-size: 13px;">· 10 estantes · 40 anaqueles</span></span><span style="font-variant-numeric: tabular-nums;">1,034 / 1,280</span></div>
+              <div class="bar"><div style="width: 81%;"></div></div>
+            </div>
+            <div style="padding: 16px 0;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>Bodega 3 <span class="mut" style="font-size: 13px;">· en habilitación</span></span><span style="font-variant-numeric: tabular-nums;">0 / 64</span></div>
+              <div class="bar"><div style="width: 0%;"></div></div>
+            </div>
+            <p class="mut" style="margin: 8px 0 0; font-size: 13px; line-height: 19px;">Datos actualizados por el encargado de archivo desde “Bodega y ubicaciones”.</p>
+          </div>
+        </article>
+        </sc-if>
+
+        <sc-if value="{{v.bitacora}}" hint-placeholder-val="{{true}}">
+        <article class="{{pc.bitacora}}" id="bitacora">
+          <div class="ph" style="background-color: var(--acento, #001e5c)">
+            <h2 class="h2" style="color: var(--blanco, #ffffff)">Bitácora de auditoría</h2>
+            <a href="#bitacora" onClick="{{go.bitacora}}" style="font-size: 14px; color: var(--blanco, #ffffff)">Ver bitácora completa</a>
+          </div>
+          <ol style="list-style: none; margin: 0; padding: 8px 24px 24px;">
+            <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">09:20</span><span style="font-size: 15px; line-height: 22px;">Cuenta de Luis Castro bloqueada por 3 intentos fallidos de acceso.</span></li>
+            <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">08:12</span><span style="font-size: 15px; line-height: 22px;">Roberto Alfaro asignó el rol Enlace documental a Ricardo Mena (UJ).</span></li>
+            <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">07:30</span><span style="font-size: 15px; line-height: 22px;">2 notificaciones por correo no se entregaron. Servidor SMTP sin respuesta.</span></li>
+            <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">02:00</span><span style="font-size: 15px; line-height: 22px;">Respaldo automático completado (1.8 GB).</span></li>
+            <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">Ayer</span><span style="font-size: 15px; line-height: 22px;">Se agregó la serie documental “Conciliaciones bancarias” al catálogo.</span></li>
+          </ol>
+        </article>
+        </sc-if>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{v.oficinas}}" hint-placeholder-val="{{true}}">
+      <section class="{{pc.oficinas}}" id="oficinas">
+        <div class="ph ph-az">
+          <div>
+            <h2 class="h2">Oficinas y responsables</h2>
+            <p style="margin: 4px 0 0; font-size: 14px;">Estos nombres se imprimen en las firmas del formulario de inventario de transferencia de cada oficina.</p>
+          </div>
+          <button class="btn btn-w" data-tour="onew" type="button" onClick="{{newOfi}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Registrar oficina</button>
+        </div>
+        <div data-tour="otab" style="overflow-x: auto;">
+          <table class="tbl" style="min-width: 900px;">
+            <thead><tr><th>Código</th><th>Oficina</th><th>Director(a)</th><th>Enlace documental<span class="hint" tabindex="0" data-tip="Persona de la oficina que hace las solicitudes y transferencias. Su nombre se imprime en las firmas del formulario de transferencia.">?</span></th><th>Enlace adicional <span style="font-weight: 400; text-transform: none; letter-spacing: 0;">(opcional)</span></th><th><span style="position: absolute; left: -9999px;">Acciones</span></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ofis}}" as="o" hint-placeholder-count="5">
+              <tr><td style="font-weight: 600;">{{o.cod}}</td><td>{{o.nombre}}</td><td>{{o.dir}}</td><td>{{o.enl}}</td><td class="{{o.extraCls}}">{{o.extraTxt}}</td><td style="text-align: right;"><button class="lnk" type="button" onClick="{{o.edit}}" style="font-size: 14px;">Editar</button></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div data-tour="ofic" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; border-top: 2px solid #313945; background: rgba(0,30,92,.04);">
+          <div>
+            <p class="lbl" style="margin: 0;">Oficial de archivo · firma en todos los formularios</p>
+            <p style="margin: 4px 0 0; font-size: 15px;"><strong style="font-weight: 600;">{{encargado}}</strong> <span class="mut">· Encargado del Archivo Central</span></p>
+          </div>
+          <a href="#oficinas" onClick="{{openEnc}}" style="font-size: 14px;">Cambiar encargado</a>
+        </div>
+        <p class="mut" style="margin: 0; padding: 12px 24px 16px; font-size: 13px;">{{ofiCount}} El enlace y el enlace adicional (opcional, si la dirección lo designa) se eligen entre los usuarios con rol de enlace; el oficial de archivo es único para toda la institución.</p>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{v.catalogos}}" hint-placeholder-val="{{true}}">
+      <section class="{{pc.catalogos}}" id="catalogos">
+        <div class="ph">
+          <div>
+            <h2 class="h2">Catálogos y parámetros</h2>
+            <p class="mut" style="margin: 4px 0 0; font-size: 14px;">Valores que usa toda la aplicación.</p>
+          </div>
+        </div>
+        <div data-tour="cats" style="padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+          <a class="cat" href="#oficinas" onClick="{{go.oficinas}}"><span class="lbl">Oficinas</span><span style="font-size: 28px; font-weight: 600;">14</span><span class="mut" style="font-size: 13px;">Director y enlace de cada oficina</span></a>
+          <a class="cat" href="#catalogos" onClick="{{openSer}}"><span class="lbl">Series documentales</span><span style="font-size: 28px; font-weight: 600;">{{serCount}}</span><span class="mut" style="font-size: 13px;">Generales y por dirección</span></a>
+          <div class="cat" style="cursor: default;"><span class="lbl">Plazo de préstamo</span>
+            <span style="display: flex; align-items: center; gap: 8px;">
+              <button class="stp" type="button" onClick="{{plMinus}}" aria-label="Restar un día">−</button>
+              <input type="number" min="1" max="90" value="{{plDraft.dias}}" onInput="{{setPlDias}}" onChange="{{setPlDias}}" aria-label="Días hábiles de préstamo" style="width: 64px; min-height: 40px; border: 1px solid #313945; text-align: center; font: inherit; font-size: 22px; font-weight: 600;">
+              <button class="stp" type="button" onClick="{{plPlus}}" aria-label="Sumar un día">+</button>
+              <span style="font-size: 14px;">días hábiles</span>
+            </span>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;"><input type="checkbox" checked="{{plDraft.prov}}" onChange="{{togPlProv}}" style="width: 16px; height: 16px;">Valor provisional, por definir</label>
+            <sc-if value="{{plDirty}}" hint-placeholder-val="{{false}}"><span style="display: flex; gap: 8px;"><button class="btn" type="button" onClick="{{savePl}}" style="min-height: 36px; padding: 0 14px;">Guardar plazo</button><button class="btn2" type="button" onClick="{{resetPl}}" style="min-height: 36px; padding: 0 14px;">Cancelar</button></span></sc-if>
+            <sc-if value="{{plClean}}" hint-placeholder-val="{{true}}"><span class="mut" style="font-size: 12px;">Se aplica a los préstamos nuevos y al formulario de préstamo.</span></sc-if>
+          </div>
+        </div>
+<sc-if value="{{serOpen}}" hint-placeholder-val="{{false}}">
+<div class="md inl" role="region" aria-label="Series documentales">
+  <div class="md-h"><h2 class="h2" style="font-size: 20px;">Series documentales · {{serCount}}</h2><button class="lnk" type="button" onClick="{{closeSer}}">Cerrar</button></div>
+  <div style="padding: 16px 24px; display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;"><label style="display: flex; align-items: center; gap: 8px;"><span class="lbl">Ver</span><select class="sel" value="{{serOfi}}" onChange="{{setSerOfi}}" style="min-height: 38px;"><option value="">Todas las series</option><option value="GENERAL">Solo generales</option><sc-for list="{{serOfis}}" as="o" hint-placeholder-count="5"><option value="{{o}}">{{o}} (propias + generales)</option></sc-for></select></label><span class="mut" style="font-size: 13px;">Las series generales aplican a todas las direcciones; las específicas, solo a su dirección.</span></div>
+    <p style="margin: 0; padding: 10px 12px; border-left: 4px solid #001e5c; background: rgba(0,30,92,.05); font-size: 13px; line-height: 19px;"><strong style="font-weight: 600;">Detalle con dos puntos.</strong> Al usar una serie, el enlace o el encargado pueden precisarla escribiendo dos puntos y el detalle, por ejemplo <em>Correspondencia: Secretaría Ejecutiva</em>. El sistema solo valida la serie (lo que va antes de los dos puntos), así que no hace falta registrar aquí cada detalle.</p>
+    <div style="max-height: 260px; overflow: auto; border: 1px solid #d2d2d2;">
+      <table class="tbl"><thead><tr><th>Código</th><th>Serie</th><th>Aplica a</th><th></th></tr></thead><tbody>
+        <sc-for list="{{series}}" as="x" hint-placeholder-count="5"><tr><td style="font-weight: 600; white-space: nowrap;">{{x.cod}}</td><td>{{x.nombre}}</td><td><span class="{{x.ofiCls}}">{{x.ofiTxt}}</span></td><td style="text-align: right; white-space: nowrap;"><sc-if value="{{x.ask}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #a1261d; font-weight: 600;">¿Quitar esta serie? </span><button class="lnk" type="button" onClick="{{x.del}}" style="color: #a1261d; font-size: 13px;">Sí, quitar</button> · <button class="lnk" type="button" onClick="{{x.no}}" style="font-size: 13px;">No</button></sc-if><sc-if value="{{x.noAsk}}" hint-placeholder-val="{{true}}"><button class="lnk" type="button" onClick="{{x.ask1}}" style="color: #a1261d; font-size: 13px;">Quitar</button></sc-if></td></tr></sc-for>
+      </tbody></table>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 190px auto; gap: 8px; align-items: end; border-top: 1px solid #d2d2d2; padding-top: 12px;">
+      <label style="display: flex; flex-direction: column; gap: 4px;"><span class="lbl">Nueva serie</span><input class="sel" placeholder="Ej. Expedientes de pago" value="{{newSer}}" onInput="{{setNewSer}}" onChange="{{setNewSer}}"></label>
+      <label style="display: flex; flex-direction: column; gap: 4px;"><span class="lbl">Aplica a</span><select class="sel" value="{{newSerOfi}}" onChange="{{setNewSerOfi}}"><option value="GENERAL">General (todas)</option><sc-for list="{{serOfis}}" as="o" hint-placeholder-count="5"><option value="{{o}}">Solo {{o}}</option></sc-for></select></label>
+      <button class="btn" type="button" onClick="{{addSer}}">Agregar</button>
+    </div>
+    <sc-if value="{{hasSerErr}}" hint-placeholder-val="{{false}}"><p style="margin: 0; color: #a1261d; font-size: 14px;">{{serErr}}</p></sc-if>
+  </div>
+</div>
+</sc-if>
+
+
+      </section>
+      </sc-if>
+
+      <sc-if value="{{v.permisos}}" hint-placeholder-val="{{true}}">
+      <section class="{{pc.permisos}}" id="permisos" data-tour="perm">
+        <div class="ph"><h2 class="h2">Permisos por rango</h2><a href="#permisos" onClick="{{go.permisos}}" style="font-size: 14px;">Editar permisos</a></div>
+        <div style="overflow-x: auto;">
+          <table class="tbl" style="min-width: 760px;">
+            <thead><tr><th>Función</th><th>Administrador total</th><th>Encargado de archivo</th><th>Enlace documental</th></tr></thead>
+            <tbody>
+              <tr><td>Gestionar usuarios, roles y oficinas</td><td>Sí</td><td class="mut">No</td><td class="mut">No</td></tr>
+              <tr><td>Configurar catálogos y parámetros</td><td>Sí</td><td class="mut">No</td><td class="mut">No</td></tr>
+              <tr><td>Gestionar bodega: estructura, localización y espacio</td><td>Solo consulta</td><td>Sí</td><td class="mut">No</td></tr>
+              <tr><td>Atender, poner en espera y finalizar solicitudes</td><td class="mut">No</td><td>Sí</td><td class="mut">No</td></tr>
+              <tr><td>Registrar cajas y ubicación topográfica</td><td class="mut">No</td><td>Sí</td><td class="mut">No</td></tr>
+              <tr><td>Crear solicitudes</td><td class="mut">No</td><td class="mut">No</td><td>Sí, de su oficina</td></tr>
+              <tr><td>Consultar inventario</td><td>Totales y capacidad</td><td>Todas las oficinas</td><td>Solo su oficina</td></tr>
+              <tr><td>Consultar bitácora</td><td>Completa</td><td>De su operación</td><td class="mut">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      </sc-if>
+    </div>
+  </main>
+</div>
+<sc-if value="{{uOpen}}" hint-placeholder-val="{{false}}">
+<div class="ov {{ovOn}}"><div class="md" role="dialog" aria-modal="true" aria-label="{{uTitle}}">
+  <div class="md-h"><h2 class="h2" style="font-size: 20px;">{{uTitle}}</h2><button class="lnk" type="button" onClick="{{closeU}}">Cerrar</button></div>
+  <div class="md-b">
+    <label class="full"><span class="lbl">Nombre completo</span><input class="sel" value="{{fu.nombre}}" onInput="{{fuNombre}}" onChange="{{fuNombre}}"></label>
+    <label class="full"><span class="lbl">Correo institucional</span><input class="sel" type="email" value="{{fu.correo}}" onInput="{{fuCorreo}}" onChange="{{fuCorreo}}" placeholder="nombre@seguridad.gob.sv"></label>
+    <label><span class="lbl">Rol</span><select class="sel" value="{{fu.rol}}" onChange="{{fuRol}}"><option>Enlace documental</option><option>Encargado de archivo</option><option>Administrador total</option></select></label>
+    <label><span class="lbl">Oficina</span><select class="sel" value="{{fu.oficina}}" onChange="{{fuOfi}}"><sc-for list="{{ofiNames}}" as="n" hint-placeholder-count="5"><option>{{n}}</option></sc-for></select></label>
+    <sc-if value="{{uErr}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; color: #a1261d; font-size: 14px;">Complete el nombre y un correo válido.</p></sc-if>
+  </div>
+  <div class="md-f"><button class="btn2" type="button" onClick="{{closeU}}">Cancelar</button><button class="btn" type="button" onClick="{{saveU}}">{{uSave}}</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{oOpen}}" hint-placeholder-val="{{false}}">
+<div class="ov {{ovOn}}"><div class="md" role="dialog" aria-modal="true" aria-label="{{oTitle}}">
+  <div class="md-h"><h2 class="h2" style="font-size: 20px;">{{oTitle}}</h2><button class="lnk" type="button" onClick="{{closeO}}">Cerrar</button></div>
+  <div class="md-b">
+    <label><span class="lbl">Código</span><input class="sel" value="{{fo.cod}}" onInput="{{foCod}}" onChange="{{foCod}}"></label>
+    <label><span class="lbl">Oficina</span><input class="sel" value="{{fo.nombre}}" onInput="{{foNombre}}" onChange="{{foNombre}}"></label>
+    <label class="full"><span class="lbl">Director(a)</span><input class="sel" value="{{fo.dir}}" onInput="{{foDir}}" onChange="{{foDir}}"></label>
+    <label><span class="lbl">Enlace documental</span><select class="sel" value="{{fo.enl}}" onChange="{{foEnl}}"><sc-for list="{{enlNames}}" as="n" hint-placeholder-count="4"><option>{{n}}</option></sc-for></select></label>
+    <label><span class="lbl">Enlace adicional (opcional)</span><select class="sel" value="{{fo.extra}}" onChange="{{foExtra}}"><option value="">Ninguno</option><sc-for list="{{enlNames}}" as="n" hint-placeholder-count="4"><option>{{n}}</option></sc-for></select></label>
+    <sc-if value="{{oErr}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; color: #a1261d; font-size: 14px;">Complete código, oficina y director(a).</p></sc-if>
+  </div>
+  <div class="md-f"><button class="btn2" type="button" onClick="{{closeO}}">Cancelar</button><button class="btn" type="button" onClick="{{saveO}}">{{oSave}}</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{cfgOpen}}" hint-placeholder-val="{{false}}">
+<div class="ov {{ovOn}}"><div class="md" role="dialog" aria-modal="true" aria-label="Configuración del sistema">
+  <div class="md-h"><h2 class="h2" style="font-size: 20px;">Configuración del sistema</h2><button class="lnk" type="button" onClick="{{closeCfg}}">Cerrar</button></div>
+  <div class="md-b">
+    <label class="full"><span class="lbl">Correo remitente de notificaciones</span><input class="sel" value="{{cfg.correo}}" onInput="{{cfgCorreo}}" onChange="{{cfgCorreo}}"></label>
+    <label><span class="lbl">Hora del respaldo diario</span><input class="sel" type="time" value="{{cfg.hora}}" onChange="{{cfgHora}}"></label>
+    <label><span class="lbl">Intentos antes de bloquear</span><select class="sel" value="{{cfg.intentos}}" onChange="{{cfgInt}}"><option>3</option><option>5</option><option>10</option></select></label>
+    <label><span class="lbl">Cierre de sesión por inactividad</span><select class="sel" value="{{cfg.sesion}}" onChange="{{cfgSes}}"><option>15 minutos</option><option>30 minutos</option><option>60 minutos</option></select></label>
+  </div>
+  <div class="md-f"><button class="btn2" type="button" onClick="{{closeCfg}}">Cancelar</button><button class="btn" type="button" onClick="{{saveCfg}}">Guardar configuración</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{encOpen}}" hint-placeholder-val="{{false}}">
+<div class="ov {{ovOn}}"><div class="md" role="dialog" aria-modal="true" aria-label="Cambiar encargado de archivo">
+  <div class="md-h"><h2 class="h2" style="font-size: 20px;">Cambiar encargado de archivo</h2><button class="lnk" type="button" onClick="{{closeEnc}}">Cerrar</button></div>
+  <div class="md-b">
+    <p class="full mut" style="margin: 0; font-size: 14px;">El encargado es el único oficial de archivo y firma todos los formularios de inventario de transferencia.</p>
+    <label class="full"><span class="lbl">Nuevo encargado</span><select class="sel" value="{{encSel}}" onChange="{{setEnc}}"><sc-for list="{{encOpts}}" as="n" hint-placeholder-count="3"><option>{{n}}</option></sc-for></select></label>
+  </div>
+  <div class="md-f"><button class="btn2" type="button" onClick="{{closeEnc}}">Cancelar</button><button class="btn" type="button" onClick="{{saveEnc}}">Asignar encargado</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div class="toast {{ovOn}}" role="status">{{toast}}<button class="lnk" type="button" onClick="{{hideToast}}" style="color: #fff;">Cerrar</button></div></sc-if>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{false}}">
+<div class="tour-card {{tourOn}}" style="{{tourPos}}" role="dialog" aria-label="Recorrido guiado">
+  <div class="tc-b">
+    <p class="lbl" style="margin: 0 0 6px; color: #8a5a00;">Recorrido guiado · paso {{tour.n}} de {{tour.total}}</p>
+    <h2 style="margin: 0 0 8px; font-size: 19px; line-height: 25px; font-weight: 700;">{{tour.title}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 21px;">{{tour.text}}</p>
+    <div class="tour-dots"><sc-for list="{{tour.dots}}" as="d" hint-placeholder-count="5"><span class="{{d.cls}}"></span></sc-for></div>
+  </div>
+  <div class="tc-f">
+    <button class="tc-skip" type="button" onClick="{{tourSkip}}">Omitir recorrido</button>
+    <div style="display: flex; gap: 8px;">
+      <sc-if value="{{tour.hasPrev}}" hint-placeholder-val="{{false}}"><button class="btn2" type="button" onClick="{{tourPrev}}" style="min-height: 38px; padding: 0 14px;">Anterior</button></sc-if>
+      <button class="btn" type="button" onClick="{{tourNext}}" style="min-height: 38px; padding: 0 16px;">{{tour.nextLbl}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+const VIEWS = {
+  top: ['Monitoreo', 'Consulta del estado de la plataforma, la capacidad de bodega y la actividad reciente.'],
+  usuarios: ['Usuarios y roles', 'Altas, cambios de rol, bloqueos y reactivación de cuentas.'],
+  oficinas: ['Oficinas y responsables', 'Director(a), enlace documental y enlace adicional de cada oficina.'],
+  ajustes: ['Catálogos y permisos', 'Series documentales, plazo de préstamo y permisos de cada rango.'],
+};
+const GROUP = { top: 'top', sistema: 'top', bodega: 'top', bitacora: 'top', usuarios: 'usuarios', oficinas: 'oficinas', ajustes: 'ajustes', catalogos: 'ajustes', permisos: 'ajustes' };
+class Component extends DCLogic {
+  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  _tourVals() {
+    const view = (this.state && this.state.active) || 'top';
+    const VIEWS_T = {"usuarios": [{"at": "utab", "title": "Usuarios del sistema", "text": "Cada fila es una cuenta: rol, oficina, último acceso y estado (verde activo, ámbar bloqueado, gris inactivo). Use \"Editar\" para cambiar sus datos, o \"Desbloquear\" y \"Reactivar\" cuando corresponda."}, {"at": "ufil", "title": "Buscar y filtrar", "text": "Busque por nombre o correo, sin importar mayúsculas ni tildes, y filtre por rol o estado."}, {"at": "unew", "title": "Crear un usuario", "text": "\"Nuevo usuario\" pide nombre, correo institucional, rol y oficina. El sistema valida el correo antes de crearlo."}], "oficinas": [{"at": "otab", "title": "Oficinas y responsables", "text": "Cada oficina tiene su director(a), su enlace documental y, si la dirección lo designa, un enlace adicional. Estos nombres se imprimen en las firmas de los formularios."}, {"at": "onew", "title": "Registrar una oficina", "text": "\"Registrar oficina\" pide código, nombre y director(a), y permite asignar el enlace. Use \"Editar\" en una fila para cambiar a sus responsables."}, {"at": "ofic", "title": "Oficial de archivo", "text": "Es uno solo para toda la institución y firma todos los formularios. \"Cambiar encargado\" lo reasigna."}], "ajustes": [{"at": "cats", "title": "Catálogos", "text": "Series documentales (generales y por dirección) y plazo de préstamo. Haga clic en Series para ver, agregar o quitar series; el plazo se ajusta directo en su tarjeta con − y +."}, {"at": "perm", "title": "Permisos por rango", "text": "Resume qué puede hacer cada rol en la aplicación: el administrador gestiona la plataforma, el encargado opera el archivo y el enlace trabaja con su oficina."}]};
+    const K = view === 'top' ? 'ugda-t2-admin' : 'ugda-t2-admin-' + view;
+    const STEPS_TOP = [{"at": "welcome", "title": "¡Bienvenido al Sistema de Gestión Documental!", "text": "Como Administrador total, usted mantiene la plataforma funcionando: crea y gestiona los usuarios y sus roles, registra las oficinas con sus responsables, define los catálogos y permisos, y vigila el estado del sistema."}, {"at": "menu", "title": "Menú de administración", "text": "Cuatro secciones: Monitoreo, Usuarios y roles, Oficinas y responsables, y Catálogos y permisos. Pase el mouse sobre la barra para ver los nombres."}, {"at": "buscar", "title": "Buscar y alertas", "text": "La lupa busca usuarios, correos y oficinas. La campana muestra alertas del sistema, como cuentas bloqueadas o envíos fallidos."}, {"at": "acciones", "title": "Acciones rápidas", "text": "Desde aquí crea un usuario nuevo o abre la configuración del sistema."}, {"at": "ind", "title": "Estado de la plataforma", "text": "Estos indicadores resumen usuarios activos, accesos fallidos, capacidad de bodega y último respaldo."}, {"at": "ayuda", "title": "¿Dudas? Abra Ayuda", "text": "En Ayuda están los procesos de cada rol y un glosario. Desde ahí también puede repetir este recorrido."}];
+    const STEPS = view === 'top' ? STEPS_TOP : (VIEWS_T[view] || []);
+    let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
+    const tv = (this.state && this.state.tourV) || {};
+    const st = !STEPS.length ? -1 : tv[view] !== undefined ? tv[view] : (seen ? -1 : 0);
+    const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tourV: { ...tv, [view]: -1 } }); };
+    const go = (i) => { this.setState({ tourV: { ...tv, [view]: i } }); setTimeout(() => { const el = document.querySelector('[data-tour="' + STEPS[i].at + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 60); };
+    const cur = st >= 0 ? STEPS[st] : null;
+    const posKey = K + ':' + st;
+    if (cur && cur.at !== 'welcome' && this._posKey !== posKey) {
+      this._posKey = posKey; this._pos = '';
+      setTimeout(() => {
+        const el = document.querySelector('[data-tour="' + cur.at + '"]'); const card = document.querySelector('.tour-card');
+        if (!el || !card) return;
+        const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+        const cw = Math.min(cur.demo ? 720 : 380, W - 32); const ch = card.offsetHeight || 260; const g = 14;
+        let top, left;
+        if (r.bottom + g + ch <= H - 8) { top = r.bottom + g; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.top - g - ch >= 8) { top = r.top - g - ch; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.left - g - cw >= 16) { left = r.left - g - cw; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else if (r.right + g + cw <= W - 16) { left = r.right + g; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else { top = Math.max(16, H - ch - 16); left = W - cw - 16; }
+        this._pos = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;right:auto;bottom:auto;width:' + cw + 'px;'; this.forceUpdate();
+      }, 140);
+    }
+    return {
+      tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: cur && cur.at === 'welcome' ? 'on tc-welcome' : 'on',
+      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : STEPS[st].at === 'welcome' ? 'Comenzar recorrido' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
+      tourPrev: () => go(Math.max(0, st - 1)),
+      tourSkip: end,
+      tourRestart: () => { if (STEPS.length) go(0); }
+    };
+  }
+
+  _rol = (() => { try { localStorage.setItem('ugda-rol', 'admin'); } catch (e) {} })();
+  constructor(p) {
+    super(p);
+    this.state = {
+      q: '', fRol: 'Todos los roles', fEst: 'Todos', toast: '',
+      users: [
+        { nombre: 'Roberto Alfaro Mejía', correo: 'r.alfaro@seguridad.gob.sv', rol: 'Administrador total', oficina: 'Archivo Central', acceso: 'Hoy, 08:12', est: 'Activo' },
+        { nombre: 'Marta Elena Quintanilla', correo: 'm.quintanilla@seguridad.gob.sv', rol: 'Encargado de archivo', oficina: 'Archivo Central', acceso: 'Hoy, 07:55', est: 'Activo' },
+        { nombre: 'Karla Patricia Menjívar', correo: 'k.menjivar@seguridad.gob.sv', rol: 'Enlace documental', oficina: 'Dirección Financiera Institucional', acceso: 'Hoy, 09:03', est: 'Activo' },
+        { nombre: 'Luis Fernando Castro', correo: 'l.castro@seguridad.gob.sv', rol: 'Enlace documental', oficina: 'Unidad de Adquisiciones y Contrataciones', acceso: '02/11/2026', est: 'Bloqueado' },
+        { nombre: 'Sandra Beatriz Ayala', correo: 's.ayala@seguridad.gob.sv', rol: 'Enlace documental', oficina: 'Dirección de Recursos Humanos', acceso: '28/10/2026', est: 'Inactivo' },
+      ],
+      ofis: [
+        { cod: 'DPMC', nombre: 'Dirección de Proyectos y Mejora Continua', dir: 'Ing. Roberto Carlos Molina', enl: 'Licda. Ana María Pineda', extra: 'Lic. Mario Ernesto Ramos' },
+        { cod: 'DFI', nombre: 'Dirección Financiera Institucional', dir: 'Lic. Mauricio Henríquez', enl: 'Karla Patricia Menjívar', extra: '' },
+        { cod: 'UACI', nombre: 'Unidad de Adquisiciones y Contrataciones', dir: 'Lic. Patricia Orellana', enl: 'Luis Fernando Castro', extra: 'Claudia Beatriz Rivas' },
+        { cod: 'DRH', nombre: 'Dirección de Recursos Humanos', dir: 'Licda. Gloria Campos', enl: 'Sandra Beatriz Ayala', extra: '' },
+        { cod: 'UJ', nombre: 'Unidad Jurídica', dir: 'Lic. Ernesto Villalta', enl: 'Ricardo Mena Portillo', extra: '' },
+      ],
+      uIdx: null, uOpen: false, fu: {}, uErr: false,
+      oIdx: null, oOpen: false, fo: {}, oErr: false,
+      sOpen: false, aOpen: false, gq: '', seen: [],
+      active: 'top', hl: '', cfgOpen: false, cfg: { correo: 'notificaciones.archivo@seguridad.gob.sv', hora: '02:00', intentos: '3', sesion: '30 minutos' }, fc: {},
+      encargado: 'Marta Elena Quintanilla', encOpen: false, encSel: '',
+    };
+  }
+  norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3500); }
+  goTo(id) {
+    return (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const grp = GROUP[id] || id, sub = grp !== id;
+      this.setState({ active: grp, hl: sub ? id : '' });
+      setTimeout(() => { const el = sub && document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); }, 30);
+      clearTimeout(this._h); this._h = setTimeout(() => this.setState({ hl: '' }), 1200);
+    };
+  }
+  _rv() {
+    const st = this.state, q = this.norm(st.q).trim();
+    const words = q ? q.split(/\s+/) : [];
+    const all = st.users.map((u, i) => ({ u, i }));
+    const list = all.filter(({ u }) => {
+      if (st.fRol !== 'Todos los roles' && u.rol !== st.fRol) return false;
+      if (st.fEst !== 'Todos' && u.est !== st.fEst) return false;
+      const hay = this.norm(u.nombre + ' ' + u.correo);
+      return words.every(w => hay.includes(w));
+    });
+    const tag = { 'Administrador total': 'tag az', 'Encargado de archivo': 'tag pz', 'Enlace documental': 'tag' };
+    const users = list.map(({ u, i }) => ({
+      ...u, tagCls: tag[u.rol] || 'tag',
+      estCls: u.est === 'Activo' ? 'ok' : u.est === 'Bloqueado' ? 'warn' : 'off',
+      estTxt: u.est === 'Bloqueado' ? 'Bloqueado · 3 intentos' : u.est,
+      canAct: u.est !== 'Activo', actTxt: u.est === 'Bloqueado' ? 'Desbloquear' : 'Reactivar',
+      edit: () => this.setState({ uIdx: i, uOpen: true, uErr: false, fu: { ...u } }),
+      act: () => {
+        const us = st.users.slice(); us[i] = { ...u, est: 'Activo' };
+        this.setState({ users: us }); this.flash((u.est === 'Bloqueado' ? 'Usuario desbloqueado: ' : 'Usuario reactivado: ') + u.nombre);
+      },
+    }));
+    const ofis = st.ofis.map((o, i) => ({
+      ...o, extraCls: o.extra ? '' : 'mut', extraTxt: o.extra || '—',
+      edit: () => this.setState({ oIdx: i, oOpen: true, oErr: false, fo: { ...o } }),
+    }));
+    const enlNames = Array.from(new Set(st.users.filter(u => u.rol === 'Enlace documental').map(u => u.nombre).concat(st.ofis.map(o => o.enl), st.ofis.map(o => o.extra).filter(Boolean))));
+    const setF = (k, f) => (e) => this.setState({ [k]: { ...this.state[k], [f]: e.target.value } });
+    const isNewU = st.uIdx === null, isNewO = st.oIdx === null;
+    const gqn = this.norm(st.gq).trim();
+    const close = { sOpen: false, aOpen: false };
+    const gRes = gqn.length < 2 ? [] : [].concat(
+      st.users.filter(u => this.norm(u.nombre + ' ' + u.correo).includes(gqn)).map(u => ({ kind: 'Usuario', title: u.nombre, sub: u.rol + ' · ' + u.oficina,
+        open: () => { this.setState({ ...close, q: u.nombre, fRol: 'Todos los roles', fEst: 'Todos' }); this.goTo('usuarios')(); } })),
+      st.ofis.filter(o => this.norm(o.cod + ' ' + o.nombre + ' ' + o.dir + ' ' + o.enl).includes(gqn)).map(o => ({ kind: 'Oficina', title: o.cod + ' · ' + o.nombre, sub: 'Enlace: ' + o.enl,
+        open: () => { this.setState(close); this.goTo('oficinas')(); } }))
+    ).slice(0, 8);
+    const blocked = st.users.filter(u => u.est === 'Bloqueado');
+    const alerts = [].concat(
+      blocked.map(u => ({ cls: 'warn', title: 'Cuenta bloqueada · ' + u.nombre, sub: '3 intentos fallidos de acceso. Revise y desbloquee si corresponde.',
+        open: () => { this.setState({ ...close, q: u.nombre, fRol: 'Todos los roles', fEst: 'Todos' }); this.goTo('usuarios')(); } })),
+      [{ cls: 'warn', title: 'Correo de notificaciones · 2 envíos fallidos', sub: 'Verifique el correo remitente en la configuración.',
+         open: () => this.setState({ ...close, cfgOpen: true, fc: { ...st.cfg } }) },
+       { cls: 'warn', title: 'Capacidad de bodega al 84 %', sub: '2,416 de 2,880 espacios ocupados.',
+         open: () => { this.setState(close); this.goTo('bodega')(); } }]
+    );
+    return {
+      q: st.q, fRol: st.fRol, fEst: st.fEst,
+      setQ: (e) => this.setState({ q: e.target.value }),
+      setRol: (e) => this.setState({ fRol: e.target.value }),
+      setEst: (e) => this.setState({ fEst: e.target.value }),
+      users, noUsers: users.length === 0,
+      userCount: 'Mostrando ' + users.length + ' de ' + (47 + st.users.length) + ' usuarios',
+      ofis, ofiCount: 'Mostrando ' + st.ofis.length + ' de ' + (9 + st.ofis.length) + ' oficinas.',
+      ofiNames: ['Archivo Central'].concat(st.ofis.map(o => o.nombre)), enlNames,
+      newUser: () => this.setState({ uIdx: null, uOpen: true, uErr: false, fu: { nombre: '', correo: '', rol: 'Enlace documental', oficina: st.ofis[0].nombre } }),
+      uOpen: st.uOpen, fu: st.fu, uErr: st.uErr,
+      uTitle: isNewU ? 'Nuevo usuario' : 'Editar usuario', uSave: isNewU ? 'Crear usuario' : 'Guardar cambios',
+      fuNombre: setF('fu', 'nombre'), fuCorreo: setF('fu', 'correo'), fuRol: setF('fu', 'rol'), fuOfi: setF('fu', 'oficina'),
+      closeU: () => this.setState({ uOpen: false }),
+      saveU: () => {
+        const f = st.fu;
+        if (!f.nombre || !f.nombre.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo || '')) return this.setState({ uErr: true });
+        const us = st.users.slice();
+        if (isNewU) us.unshift({ ...f, acceso: 'Sin acceso aún', est: 'Activo' }); else us[st.uIdx] = { ...us[st.uIdx], ...f };
+        this.setState({ users: us, uOpen: false }); this.flash((isNewU ? 'Usuario creado: ' : 'Cambios guardados: ') + f.nombre.trim());
+      },
+      newOfi: () => this.setState({ oIdx: null, oOpen: true, oErr: false, fo: { cod: '', nombre: '', dir: '', enl: enlNames[0], extra: '' } }),
+      oOpen: st.oOpen, fo: st.fo, oErr: st.oErr,
+      oTitle: isNewO ? 'Registrar oficina' : 'Editar oficina', oSave: isNewO ? 'Registrar oficina' : 'Guardar cambios',
+      foCod: setF('fo', 'cod'), foNombre: setF('fo', 'nombre'), foDir: setF('fo', 'dir'), foEnl: setF('fo', 'enl'), foExtra: setF('fo', 'extra'),
+      closeO: () => this.setState({ oOpen: false }),
+      saveO: () => {
+        const f = st.fo;
+        if (![f.cod, f.nombre, f.dir].every(v => v && v.trim())) return this.setState({ oErr: true });
+        const os = st.ofis.slice(), o = { ...f, cod: f.cod.trim().toUpperCase() };
+        if (isNewO) os.push(o); else os[st.oIdx] = o;
+        this.setState({ ofis: os, oOpen: false }); this.flash((isNewO ? 'Oficina registrada: ' : 'Oficina actualizada: ') + o.cod);
+      },
+      nav: Object.fromEntries(['top','usuarios','oficinas','ajustes'].map(k => [k, st.active === k ? 'nav on' : 'nav'])),
+      go: Object.fromEntries(['top','ajustes','sistema','usuarios','oficinas','catalogos','permisos','bodega','bitacora'].map(k => [k, this.goTo(k)])),
+      pc: Object.fromEntries(['sistema','usuarios','oficinas','catalogos','permisos','bodega','bitacora'].map(k => [k, st.hl === k ? 'panel hl' : 'panel'])),
+      verTodos: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ q: '', fRol: 'Todos los roles', fEst: 'Todos' }); this.flash('Filtros limpiados: se muestran todos los usuarios.'); },
+      openCfg: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ cfgOpen: true, fc: { ...st.cfg } }); },
+      cfgOpen: st.cfgOpen, cfg: st.fc,
+      cfgCorreo: setF('fc', 'correo'), cfgHora: setF('fc', 'hora'), cfgInt: setF('fc', 'intentos'), cfgSes: setF('fc', 'sesion'),
+      closeCfg: () => this.setState({ cfgOpen: false }),
+      saveCfg: () => { this.setState({ cfg: { ...st.fc }, cfgOpen: false }); this.flash('Configuración guardada.'); },
+      encargado: st.encargado, encOpen: st.encOpen, encSel: st.encSel,
+      encOpts: Array.from(new Set([st.encargado].concat(st.users.filter(u => u.rol !== 'Administrador total' && u.est === 'Activo').map(u => u.nombre)))),
+      openEnc: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ encOpen: true, encSel: st.encargado }); },
+      setEnc: (e) => this.setState({ encSel: e.target.value }),
+      closeEnc: () => this.setState({ encOpen: false }),
+      saveEnc: () => { this.setState({ encargado: st.encSel, encOpen: false }); this.flash('Encargado de archivo asignado: ' + st.encSel); },
+      v: { top: st.active === 'top', sistema: st.active === 'top', bodega: st.active === 'top', bitacora: st.active === 'top', grid: st.active === 'top',
+           usuarios: st.active === 'usuarios', oficinas: st.active === 'oficinas', catalogos: st.active === 'ajustes', permisos: st.active === 'ajustes' },
+      vTitle: VIEWS[st.active][0], vDesc: VIEWS[st.active][1],
+      ovOn: 'on',
+      icoS: st.sOpen ? 'ico on' : 'ico', icoA: st.aOpen ? 'ico on' : 'ico', sOpen: st.sOpen, aOpen: st.aOpen,
+      toggleS: () => this.setState({ sOpen: !st.sOpen, aOpen: false }),
+      toggleA: () => this.setState({ aOpen: !st.aOpen, sOpen: false }),
+      gq: st.gq, setGq: (e) => this.setState({ gq: e.target.value }),
+      gRes, gHint: gqn.length > 0 && gqn.length < 2, gNone: gqn.length >= 2 && gRes.length === 0,
+      alerts, aCount: alerts.length, aEmpty: alerts.length === 0,
+      ...(() => {
+        const SER0 = [['SD-01', 'Expedientes de pago', 'DFI'], ['SD-02', 'Planillas de remuneraciones', 'DFI'], ['SD-03', 'Conciliaciones bancarias', 'DFI'], ['SD-14', 'Liquidaciones presupuestarias', 'DFI'], ['SD-15', 'Auditorías internas', 'DFI'], ['SD-16', 'Presupuesto', 'DFI'], ['SD-04', 'Procesos de licitación', 'UACI'], ['SD-05', 'Contratos', 'UACI'], ['SD-06', 'Expedientes de personal', 'DRH'], ['SD-07', 'Dictámenes jurídicos', 'UJ'], ['SD-08', 'Procesos judiciales', 'UJ'], ['SD-09', 'Proyectos', 'DPMC'], ['SD-10', 'Informes de gestión', 'GENERAL'], ['SD-11', 'Correspondencia', 'GENERAL'], ['SD-12', 'Memorandos', 'GENERAL'], ['SD-13', 'Actas', 'GENERAL']].map(([cod, nombre, ofi]) => ({ cod, nombre, ofi }));
+        const ser = st.series || SER0;
+        const ofis = Array.from(new Set(st.ofis.map((o) => o.cod)));
+        const pl = st.plazo || { dias: 15, prov: true };
+        return {
+          serCount: ser.length, serOpen: !!st.serOpen, serOfis: ofis, serOfi: st.serOfi || '',
+          series: ser.filter((x) => !st.serOfi || x.ofi === st.serOfi || (st.serOfi !== 'GENERAL' && x.ofi === 'GENERAL')).sort((a, b) => (a.ofi === 'GENERAL') - (b.ofi === 'GENERAL') || a.cod.localeCompare(b.cod)).map((x) => ({ ...x, ofiTxt: x.ofi === 'GENERAL' ? 'General · todas las direcciones' : x.ofi, ofiCls: x.ofi === 'GENERAL' ? 'tag az' : 'tag', ask: st.serDel === x.cod, noAsk: st.serDel !== x.cod, ask1: () => this.setState({ serDel: x.cod }), no: () => this.setState({ serDel: null }), del: () => { this.setState({ series: ser.filter((y) => y.cod !== x.cod), serDel: null }); this.flash('Serie quitada: ' + x.nombre); } })),
+          openSer: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ serOpen: true, serErr: '' }); },
+          closeSer: () => this.setState({ serOpen: false }),
+          setSerOfi: (e) => this.setState({ serOfi: e.target.value }),
+          newSer: st.newSer || '', setNewSer: (e) => this.setState({ newSer: e.target.value, serErr: '' }),
+          newSerOfi: st.newSerOfi || 'GENERAL', setNewSerOfi: (e) => this.setState({ newSerOfi: e.target.value }),
+          hasSerErr: !!st.serErr, serErr: st.serErr || '',
+          addSer: () => { const n = (st.newSer || '').trim(); const o = st.newSerOfi || 'GENERAL';
+            if (!n) return this.setState({ serErr: 'Escriba el nombre de la serie.' });
+            if (ser.some((x) => (x.ofi === o || x.ofi === 'GENERAL') && x.nombre.toLowerCase() === n.toLowerCase())) return this.setState({ serErr: 'Esa serie ya existe' + (o === 'GENERAL' ? '.' : ' para ' + o + ' o como serie general.') });
+            const num = ser.reduce((m, x) => Math.max(m, parseInt(x.cod.slice(3), 10) || 0), 0) + 1;
+            this.setState({ series: ser.concat([{ cod: 'SD-' + String(num).padStart(2, '0'), nombre: n, ofi: o }]), newSer: '', serErr: '' }); this.flash('Serie agregada: ' + n); },
+          plDias: pl.dias, plTxt: 'Hábiles' + (pl.prov ? ' · valor provisional, por definir' : ' · valor definido'),
+          plDraft: st.plDraft || pl,
+          plDirty: !!st.plDraft && (st.plDraft.dias !== pl.dias || st.plDraft.prov !== pl.prov), plClean: !(st.plDraft && (st.plDraft.dias !== pl.dias || st.plDraft.prov !== pl.prov)),
+          plMinus: () => { const d = this.state.plDraft || pl; this.setState({ plDraft: { ...d, dias: Math.max(1, d.dias - 1) } }); },
+          plPlus: () => { const d = this.state.plDraft || pl; this.setState({ plDraft: { ...d, dias: Math.min(90, d.dias + 1) } }); },
+          resetPl: () => this.setState({ plDraft: null }),
+          openPl: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ plOpen: true, plDraft: { ...pl } }); },
+          closePl: () => this.setState({ plOpen: false }),
+          setPlDias: (e) => { const v = parseInt(e.target.value, 10); this.setState({ plDraft: { ...(this.state.plDraft || pl), dias: isNaN(v) ? '' : Math.max(1, Math.min(90, v)) } }); },
+          togPlProv: () => { const d = this.state.plDraft || pl; this.setState({ plDraft: { ...d, prov: !d.prov } }); },
+          savePl: () => { const d = this.state.plDraft || pl; if (!d.dias) return this.flash('Indique un número de días entre 1 y 90.'); this.setState({ plazo: { ...d }, plDraft: null }); this.flash('Plazo de préstamo actualizado: ' + d.dias + ' días hábiles' + (d.prov ? ' (provisional).' : '.')); }
+        };
+      })(),
+      hasToast: !!st.toast, toast: st.toast, hideToast: () => this.setState({ toast: '' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

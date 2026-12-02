@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ayuda</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;font-family:'Public Sans',Arial,sans-serif;color:#313945}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn-w{background:#fff;border-color:#fff;color:#001e5c;font-weight:600}.btn-w:hover{background:#d2d2d2;border-color:#d2d2d2;color:#001e5c}
+.btn-o{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}.btn-o:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.tab{min-height:48px;padding:0 20px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:15px;color:#313945;cursor:pointer}
+.tab:hover{border-color:#313945}.tab.on{background:#001e5c;border-color:#001e5c;color:#fff;font-weight:600}
+.role-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding:24px 28px;background:#001e5c;color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.side{flex:0 0 260px;position:sticky;top:16px;border:1px solid #d2d2d2;background:#fff}
+.stab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-bottom:1px solid #d2d2d2;border-left:4px solid transparent;background:#fff;font:inherit;color:#313945;text-align:left;cursor:pointer}
+.stab:hover{background:rgba(0,30,92,.04)}.stab.on{background:#001e5c;border-left-color:#e0a100;color:#fff}
+.stab-t{font-size:15px;font-weight:600}.stab-d{font-size:12px;line-height:16px;opacity:.8}
+.hide{display:none !important}
+.stab-g{display:block;padding:12px 16px;font-size:14px;font-weight:600}
+.pc{border:1px solid #d2d2d2;background:#fff}
+.pc-h{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-bottom:1px solid #d2d2d2;background:rgba(0,30,92,.04)}
+.pc-h h3{margin:0;font-size:18px;line-height:24px;font-weight:700}
+.pc-n{flex:none;width:32px;height:32px;border-radius:50%;background:#001e5c;color:#fff;display:grid;place-items:center;font-weight:700}
+.pc-link{display:inline-block;margin-top:4px;font-size:13px}
+.pc-steps{margin:0;padding:16px 20px 18px 42px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:21px}
+.pc-steps li::marker{font-weight:700;color:#001e5c}
+.glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0;margin:0;border:1px solid #d2d2d2}
+.gl{padding:14px 18px;border-bottom:1px solid #d2d2d2;border-right:1px solid #d2d2d2}
+.gl dt{font-weight:700;font-size:15px;color:#001e5c}.gl dd{margin:4px 0 0;font-size:14px;line-height:20px}
+</style>
+</helmet>
+<div style="min-height: 1600px; background: #ffffff; font-family: 'Public Sans', Arial, sans-serif; color: #313945;">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 40px; background: #001e5c;">
+    <img src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto; display: block;">
+    <p style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2;">Archivo Central · Gestión documental</p>
+  </header>
+  <div style="padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1320px; margin: 0 auto;">
+    <section>
+      <p class="lbl" style="margin: 0 0 8px; color: #001e5c;">Centro de ayuda</p>
+      <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">¿Cómo funciona el sistema?</h1>
+      <p class="mut" style="margin: 8px 0 0; font-size: 16px; line-height: 24px; max-width: 760px;">Elija su rol para ver sus procesos explicados paso a paso. Al final encontrará el significado de los términos que se usan en el sistema.</p>
+    </section>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+    <nav class="side" aria-label="Ayuda por rol">
+      <p class="lbl" style="margin: 0; padding: 14px 16px; border-bottom: 2px solid #313945;">Ayuda disponible</p>
+      <div role="tablist" aria-orientation="vertical" aria-label="Rol">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="1"><button class="stab {{t.on}}" type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><span class="stab-t">{{t.label}}</span><span class="stab-d">{{t.desc}}</span></button></sc-for>
+      </div>
+      <a class="stab-g" href="#glosario">Glosario de términos</a>
+      <p class="mut" style="margin: 0; padding: 12px 16px; font-size: 12px; line-height: 17px; border-top: 1px solid #d2d2d2;">{{accesoTxt}}</p>
+    </nav>
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+
+      <sc-if value="{{is_enlace}}" hint-placeholder-val="{{true}}">
+        <section aria-label="Ayuda para Enlace documental" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="role-hd">
+            <div><p class="lbl" style="margin: 0 0 6px; color: #d2d2d2;">{{rolLbl}}</p><h2 style="margin: 0; font-size: 26px; font-weight: 700;">Enlace documental</h2><p style="margin: 8px 0 0; font-size: 15px; line-height: 22px; color: rgba(255,255,255,.9); max-width: 720px;">Usted representa a su oficina ante el Archivo Central: pide información o cajas y envía las cajas de su oficina a la bodega.</p></div>
+            <div class="{{linkCls}}" style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-w" href="Enlace.dc.html" onClick="{{reset_enlace}}">Repetir recorridos guiados</a>
+              <a class="btn btn-o" href="Enlace.dc.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg>Volver a mi panel</a>
+            </div>
+          </div>
+          <h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600;">Procesos paso a paso</h2>
+          <div class="pgrid">
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">1</span><div><h3>Pedir información o cajas</h3><a href="Enlace-Solicitud.dc.html" class="pc-link {{linkCls}}">Ir a Nueva solicitud →</a></div></div>
+            <ol class="pc-steps"><li>Pulse "Nueva solicitud" en la parte de arriba de cualquier pantalla.</li><li>Elija el tipo: Apoyo (el Archivo busca la información y se la envía en digital), Revisión (usted va a la bodega a revisar las cajas) o Préstamo (se le entrega la caja por 15 días hábiles).</li><li>Seleccione la caja y los ampos que necesita y describa lo que busca.</li><li>Envíe la solicitud. Su avance se ve en "Mis solicitudes": Recibida, En proceso, En espera o Finalizada.</li><li>Si el Encargado le escribe, responda en el seguimiento de la misma solicitud.</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">2</span><div><h3>Enviar cajas a la bodega</h3><a href="Enlace-Transferencia.dc.html" class="pc-link {{linkCls}}">Ir a Nueva transferencia →</a></div></div>
+            <ol class="pc-steps"><li>Pulse "Nueva transferencia". Los datos de la oficina y las firmas se llenan solos.</li><li>Agregue sus cajas. El número de caja lo asigna el sistema; usted llena los ampos: tipo de expediente, período, contenido, folios y observaciones.</li><li>Puede "Guardar borrador" y continuar después. Cuando esté completo, pulse "Enviar a aprobación".</li><li>El Archivo Central le confirmará la fecha y hora de entrega.</li><li>Imprima el formulario ("Vista de impresión"), fírmelo y entréguelo junto con las cajas.</li><li>Cuando el Archivo aprueba, las cajas aparecen en su "Inventario de la oficina".</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">3</span><div><h3>Devolver un préstamo</h3><a href="Enlace-Solicitudes.dc.html" class="pc-link {{linkCls}}">Ir a Mis solicitudes →</a></div></div>
+            <ol class="pc-steps"><li>En "Mis solicitudes" abra el préstamo (estado "En préstamo") y revise la fecha límite de devolución.</li><li>Cuando termine, elija la fecha en que llevará las cajas y pulse "Avisar devolución al Archivo".</li><li>Entregue las cajas completas. El Encargado registra la devolución y ambos firman el formulario de devolución.</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">4</span><div><h3>Consultar el inventario de su oficina</h3><a href="Enlace-Inventario.dc.html" class="pc-link {{linkCls}}">Ir a Inventario de la oficina →</a></div></div>
+            <ol class="pc-steps"><li>Abra "Inventario de la oficina" en el menú.</li><li>Haga clic en una caja para ver sus ampos y su contenido.</li><li>Desde una caja puede iniciar una solicitud sobre sus ampos.</li></ol>
+          </article>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{is_encargado}}" hint-placeholder-val="{{false}}">
+        <section aria-label="Ayuda para Encargado de archivo" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="role-hd">
+            <div><p class="lbl" style="margin: 0 0 6px; color: #d2d2d2;">{{rolLbl}}</p><h2 style="margin: 0; font-size: 26px; font-weight: 700;">Encargado de archivo</h2><p style="margin: 8px 0 0; font-size: 15px; line-height: 22px; color: rgba(255,255,255,.9); max-width: 720px;">Usted administra la bodega: recibe las transferencias, atiende las solicitudes y préstamos y mantiene ubicada cada caja.</p></div>
+            <div class="{{linkCls}}" style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-w" href="Archivo-Inicio.dc.html" onClick="{{reset_encargado}}">Repetir recorridos guiados</a>
+              <a class="btn btn-o" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg>Volver a mi panel</a>
+            </div>
+          </div>
+          <h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600;">Procesos paso a paso</h2>
+          <div class="pgrid">
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">1</span><div><h3>Recibir una transferencia</h3><a href="Archivo-Transferencias.dc.html" class="pc-link {{linkCls}}">Ir a Transferencias →</a></div></div>
+            <ol class="pc-steps"><li>Abra "Transferencias" y elija una en estado "Por programar".</li><li>Indique la fecha y hora de entrega y pulse "Confirmar fecha y hora".</li><li>El día acordado pulse "Registrar llegada de las cajas".</li><li>Marque cada caja verificada. Con "Ver contenido del formulario" revisa los ampos.</li><li>Pulse "Aprobar y guardar en inventario". Las cajas quedan "Por ubicar".</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">2</span><div><h3>Ubicar cajas en la bodega</h3><a href="Archivo-Bodega.dc.html" class="pc-link {{linkCls}}">Ir a Bodega y ubicaciones →</a></div></div>
+            <ol class="pc-steps"><li>Desde Inventario pulse "Ubicar en bodega", o abra "Bodega y ubicaciones".</li><li>En el mapa elija la bodega, el estante y el anaquel con espacio libre.</li><li>En "Cajas por ubicar" pulse "Asignar aquí". La caja queda "En bodega" con su ubicación.</li><li>Para mover una caja use "Reubicar caja", elija la caja y el anaquel de destino y confirme.</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">3</span><div><h3>Atender solicitudes y préstamos</h3><a href="Archivo-Bandeja.dc.html" class="pc-link {{linkCls}}">Ir a Solicitudes y préstamos →</a></div></div>
+            <ol class="pc-steps"><li>Abra una solicitud haciendo clic en su fila.</li><li>Pulse "Iniciar atención". Si falta algo del enlace use "Poner en espera" y escríbale en el seguimiento.</li><li>Al terminar pulse "Finalizar solicitud" y confirme (no se puede deshacer).</li><li>Préstamo: "Preparar préstamo", luego "Registrar entrega de cajas" (imprima el formulario de préstamo) y, al recibirlas, "Registrar devolución" (imprima el formulario de devolución). Revisión: al finalizar imprima el formulario de revisión en sitio. Apoyo: queda anotado solo en el Registro de apoyos.</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">4</span><div><h3>Registrar las cajas antiguas</h3><a href="Archivo-Registro.dc.html" class="pc-link {{linkCls}}">Ir a Registro de cajas existentes →</a></div></div>
+            <ol class="pc-steps"><li>Elija la oficina dueña de las cajas.</li><li>Paso 1: registre una caja o un rango con el número que ya tiene y su ubicación.</li><li>Paso 2: abra cada caja cuando la revise y agregue sus ampos.</li><li>Pulse "Guardar avance" o, cuando esté todo, "Marcar detalle completo".</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">5</span><div><h3>Ajustar la estructura de la bodega</h3><a href="Archivo-Bodega.dc.html" class="pc-link {{linkCls}}">Ir a Bodega y ubicaciones →</a></div></div>
+            <ol class="pc-steps"><li>"Agregar estante" suma un estante con 4 anaqueles a la bodega que está viendo.</li><li>"Editar estructura" cambia el nombre de cada bodega y su cantidad de estantes.</li><li>Solo se puede quitar el último estante y si está vacío; el sistema pide confirmación.</li></ol>
+          </article>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{is_admin}}" hint-placeholder-val="{{false}}">
+        <section aria-label="Ayuda para Administrador total" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="role-hd">
+            <div><p class="lbl" style="margin: 0 0 6px; color: #d2d2d2;">{{rolLbl}}</p><h2 style="margin: 0; font-size: 26px; font-weight: 700;">Administrador total</h2><p style="margin: 8px 0 0; font-size: 15px; line-height: 22px; color: rgba(255,255,255,.9); max-width: 720px;">Usted mantiene la plataforma funcionando: usuarios, oficinas y sus responsables, catálogos y permisos.</p></div>
+            <div class="{{linkCls}}" style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-w" href="Admin.dc.html" onClick="{{reset_admin}}">Repetir recorridos guiados</a>
+              <a class="btn btn-o" href="Admin.dc.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg>Volver a mi panel</a>
+            </div>
+          </div>
+          <h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600;">Procesos paso a paso</h2>
+          <div class="pgrid">
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">1</span><div><h3>Crear o editar un usuario</h3><a href="Admin.dc.html" class="pc-link {{linkCls}}">Ir a Usuarios y roles →</a></div></div>
+            <ol class="pc-steps"><li>Pulse "Nuevo usuario" e indique nombre, correo institucional, rol y oficina.</li><li>Para cambiar datos use "Editar" en la fila del usuario.</li><li>Si una cuenta se bloquea por intentos fallidos use "Desbloquear"; para una inactiva, "Reactivar".</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">2</span><div><h3>Registrar una oficina y sus responsables</h3><a href="Admin.dc.html" class="pc-link {{linkCls}}">Ir a Oficinas y responsables →</a></div></div>
+            <ol class="pc-steps"><li>Pulse "Registrar oficina" e indique código, nombre y director(a).</li><li>Asigne el enlace documental y, si la dirección lo designa, un enlace adicional.</li><li>Estos nombres se imprimen en las firmas del formulario de transferencia.</li></ol>
+          </article>
+          <article class="pc">
+            <div class="pc-h"><span class="pc-n">3</span><div><h3>Revisar el estado del sistema</h3><a href="Admin.dc.html" class="pc-link {{linkCls}}">Ir a Monitoreo →</a></div></div>
+            <ol class="pc-steps"><li>En Monitoreo vea servicios, capacidad de bodega y la bitácora.</li><li>La campana muestra alertas; cada una lleva a donde se resuelve.</li></ol>
+          </article>
+          </div>
+        </section>
+      </sc-if>
+    <section id="glosario" aria-label="Glosario" style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Glosario de términos</h2>
+      <p class="mut" style="margin: 0; font-size: 14px;">En las pantallas, el ícono <span style="display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #d2d2d2; color: #231f20; font-size: 11px; font-weight: 700;">?</span> junto a un término muestra esta misma explicación al hacer clic sobre él; se cierra al hacer clic en cualquier otro lugar.</p>
+      <dl class="glos"><div class="gl"><dt>Ampo</dt><dd>Carpeta archivadora de palanca donde se guardan los documentos. Cada caja contiene varios ampos.</dd></div><div class="gl"><dt>Caja</dt><dd>Caja de archivo guardada en bodega. Su número es único por oficina y lo asigna el sistema.</dd></div><div class="gl"><dt>Folio</dt><dd>Cada hoja de un ampo. Se cuentan para saber si un ampo está completo.</dd></div><div class="gl"><dt>Transferencia</dt><dd>Envío de cajas de una oficina al Archivo Central con su formulario de inventario.</dd></div><div class="gl"><dt>Formulario de inventario de transferencia</dt><dd>Documento impreso y firmado que acompaña las cajas: lista cada caja y sus ampos.</dd></div><div class="gl"><dt>Bodega · estante · anaquel</dt><dd>La bodega tiene estantes; cada estante tiene 4 anaqueles (A a D); cuántas cajas caben en cada anaquel se define por bodega (por defecto 32).</dd></div><div class="gl"><dt>Ubicación topográfica</dt><dd>Dirección exacta de una caja: bodega, estante y anaquel.</dd></div><div class="gl"><dt>Por ubicar</dt><dd>Caja aprobada que todavía no tiene estante y anaquel asignados.</dd></div><div class="gl"><dt>Caja antigua / actual</dt><dd>Antigua: ya estaba en bodega antes del sistema. Actual: entró por una transferencia.</dd></div><div class="gl"><dt>Solicitud de apoyo</dt><dd>El Archivo Central busca la información y la envía en digital.</dd></div><div class="gl"><dt>Solicitud de revisión</dt><dd>El enlace acude a la bodega a revisar las cajas.</dd></div><div class="gl"><dt>Solicitud de préstamo</dt><dd>Se entrega la caja a la oficina por 15 días hábiles y luego se devuelve.</dd></div><div class="gl"><dt>En espera</dt><dd>La solicitud está detenida porque falta algo del enlace (un dato, una fecha o una autorización).</dd></div><div class="gl"><dt>Enlace documental</dt><dd>Persona de cada oficina que hace las solicitudes y transferencias.</dd></div><div class="gl"><dt>Oficial de archivo</dt><dd>El Encargado del Archivo Central; firma todos los formularios de transferencia.</dd></div></dl>
+    </section>
+    </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let rol = 'enlace'; try { rol = localStorage.getItem('ugda-rol') || 'enlace'; } catch (e) {}
+    this.state = { yo: rol, rol };
+  }
+  renderVals() {
+    const s = this.state;
+    const NAMES = { enlace: 'Enlace documental', encargado: 'Encargado de archivo', admin: 'Administrador total' };
+    const VE = { enlace: ['enlace'], encargado: ['encargado', 'enlace'], admin: ['admin', 'encargado', 'enlace'] };
+    const allowed = VE[s.yo] || ['enlace'];
+    const rol = allowed.includes(s.rol) ? s.rol : allowed[0];
+    const R = allowed.map((k) => [k, NAMES[k], k === s.yo ? 'Su rol' : 'Consulta, para orientar a este rol']);
+    const reset = (k) => () => { try { Object.keys(localStorage).filter((x) => x.indexOf('ugda-t2-' + k) === 0).forEach((x) => localStorage.removeItem(x)); } catch (e) {} };
+    return {
+      tabs: R.map(([k, label, desc]) => ({ label, desc, on: rol === k ? 'on' : '', sel: rol === k ? 'true' : 'false', pick: () => this.setState({ rol: k }) })),
+      accesoTxt: s.yo === 'admin' ? 'Como administrador puede consultar la ayuda de los tres roles.' : s.yo === 'encargado' ? 'Puede consultar su ayuda y la del enlace documental, para orientar a las oficinas.' : 'Esta es la ayuda de su rol.',
+      rolLbl: rol === s.yo ? 'Su rol' : 'Ayuda de otro rol (consulta)',
+      linkCls: rol === s.yo ? '' : 'hide',
+      is_enlace: rol === 'enlace', is_encargado: rol === 'encargado', is_admin: rol === 'admin',
+      reset_enlace: reset('enlace'), reset_encargado: reset('encargado'), reset_admin: reset('admin')
+    };
+  }
+}
+</script>
+</body>
+</html>

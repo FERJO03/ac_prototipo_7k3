@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registro de cajas existentes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;color:#ffffff;text-decoration:none;font-size:15px;border-left:3px solid transparent}
+.nav:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav.on{border-left-color:#ffffff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid #d2d2d2;background:#fff;color:#313945;cursor:pointer;border-radius:0}
+.tab{min-height:44px;padding:0 18px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:14px;color:#313945;cursor:pointer;border-radius:0}
+.tab:hover{border-color:#313945}
+.tab.on{background:#001e5c;border-color:#001e5c;color:#fff}
+.panel{border:1px solid #d2d2d2;background:#fff}
+.est{border:1px solid #d2d2d2;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ana{display:grid;grid-template-columns:22px 1fr 44px;align-items:center;gap:8px;width:100%;min-height:32px;padding:4px 6px;border:1px solid transparent;background:#fff;font:inherit;font-size:12px;color:#313945;text-align:left;cursor:pointer;border-radius:0}
+.ana:hover{border-color:#313945}
+.ana.on{border-color:#001e5c;box-shadow:inset 0 0 0 1px #001e5c}
+.meter{height:10px;background:#ffffff;border:1px solid #313945;position:relative}
+.meter>span{position:absolute;left:0;top:0;bottom:0;background:#001e5c}
+.meter.full>span{background:#231f20}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px;border-bottom:2px solid #313945;white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid #d2d2d2;vertical-align:middle}
+.sel{min-height:44px;padding:0 12px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;border-radius:0}
+.pend{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #d2d2d2;font-size:14px}
+.mini{min-height:36px;padding:0 12px;border:1px solid #001e5c;background:#fff;color:#001e5c;font:inherit;font-size:13px;cursor:pointer;border-radius:0}
+.mini:hover{background:#001e5c;color:#fff}
+.mini.done{border-color:#d2d2d2;color:rgba(49,57,69,.8);cursor:default;background:#fff}
+.rail{flex:0 0 76px;position:relative;z-index:40;background:#001e5c;align-self:stretch}
+.rail-in{position:sticky;top:0;height:100vh;max-height:100vh;width:76px;overflow:hidden auto;background:#001e5c;color:#fff;display:flex;flex-direction:column;gap:32px;padding:32px 0;transition:width .18s ease}
+.rail:hover .rail-in,.rail:focus-within .rail-in{width:272px;box-shadow:8px 0 24px rgba(35,31,32,.18)}
+.rail-top{padding:0 20px;min-height:72px}
+.rail-full{display:none}.rail-mini{display:block}
+.rail:hover .rail-full,.rail:focus-within .rail-full{display:block}.rail:hover .rail-mini,.rail:focus-within .rail-mini{display:none}
+.rail-lbl{opacity:0;transition:opacity .12s}.rail:hover .rail-lbl,.rail:focus-within .rail-lbl{opacity:1}
+.nav{position:relative;white-space:nowrap;padding:0 26px !important;gap:14px !important}.nav svg{flex:none}
+.rail .cnt{position:absolute;left:40px;top:6px;margin:0}.rail:hover .cnt,.rail:focus-within .cnt{position:static;margin-left:auto}
+.inp{min-height:40px;padding:0 10px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;border-radius:0;width:100%}
+.ta{min-height:64px;padding:8px 10px;border:1px solid #313945;font:inherit;font-size:14px;width:100%;resize:vertical}
+.fg{display:flex;flex-direction:column;gap:6px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.st.sin{color:rgba(49,57,69,.8)}.st.sin::before{background:#a7a9ac}
+.st.rev{color:#8a5a00}.st.rev::before{background:#e0a100}
+.st.ok{color:#1e6b34}.st.ok::before{background:#2e8b47}
+.tag{display:inline-block;padding:2px 8px;border:1px solid #313945;font-size:12px;white-space:nowrap}.tag.h{border-style:dashed}
+.tbl tr.row{cursor:pointer}.tbl tr.row:hover td{background:rgba(0,30,92,.04)}.tbl tr.cur td{background:rgba(0,30,92,.06)}.tbl tr.cur td:first-child{box-shadow:inset 3px 0 0 #001e5c}
+.msg-ok{padding:10px 14px;border-left:4px solid #2e8b47;background:rgba(46,139,71,.08);font-size:14px}
+.msg-err{padding:10px 14px;border-left:4px solid #c8372d;background:rgba(200,55,45,.07);font-size:14px;color:#a1261d}
+.note{padding:12px 16px;border:1px dashed #313945;font-size:14px;line-height:21px}
+.amp td{padding:6px}.amp .inp{min-height:34px;font-size:13px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#001e5c;text-decoration:underline;cursor:pointer}
+.prog{height:8px;background:#d2d2d2;position:relative}.prog>span{position:absolute;left:0;top:0;bottom:0;background:#2e8b47}
+details.bell{position:relative}details.bell>summary{list-style:none;position:relative}details.bell>summary::-webkit-details-marker{display:none}details.bell[open]>summary{background:#d2d2d2;border-color:#313945}
+.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0a100;color:#231f20;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.bell-dd{position:absolute;right:0;top:52px;width:340px;z-index:45;background:#fff;border:1px solid #313945;border-top:4px solid #001e5c;padding:12px;box-shadow:0 12px 28px rgba(35,31,32,.16)}
+.bell-it{display:flex;flex-direction:column;gap:2px;padding:10px;border-bottom:1px solid #d2d2d2;color:#313945;text-decoration:none;font-size:14px}.bell-it:hover{background:rgba(0,30,92,.06);color:#001e5c}.bell-it span{font-size:13px;color:rgba(49,57,69,.8)}.bell-it strong{font-weight:600}
+.hint{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#d2d2d2;color:#231f20;font-size:11px;font-weight:700;line-height:1;cursor:pointer;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:'Public Sans',Arial,sans-serif}
+.hint:hover,.hint:focus{background:#313945;color:#fff;outline:none}
+.hint:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:10px 12px;background:#313945;color:#fff;font-size:12.5px;font-weight:400;line-height:18px;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;z-index:80;box-shadow:0 8px 20px rgba(35,31,32,.2)}
+.steps-strip{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border:1px solid #d2d2d2;background:#fff}
+.steps-strip li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;line-height:18px;border-right:1px solid #d2d2d2;color:rgba(49,57,69,.85)}
+.steps-strip li:last-child{border-right:0}
+.steps-strip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #313945;font-weight:700;font-size:12px}
+.steps-strip li.now{background:rgba(0,30,92,.06);color:#001e5c;font-weight:600}.steps-strip li.now .n{background:#001e5c;border-color:#001e5c;color:#fff}
+.empty-guide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 20px}.empty-guide strong{font-weight:600;color:#313945;font-size:15px}
+.tour-at-menu [data-tour="menu"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-nuevo [data-tour="nuevo"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ind [data-tour="ind"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-aviso [data-tour="aviso"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ayuda [data-tour="ayuda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pasos [data-tour="pasos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tabla [data-tour="tabla"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-detalle [data-tour="detalle"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-acciones [data-tour="acciones"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-buscar [data-tour="buscar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-filtros [data-tour="filtros"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-form [data-tour="form"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-mapa [data-tour="mapa"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pend [data-tour="pend"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso1 [data-tour="paso1"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso2 [data-tour="paso2"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tipos [data-tour="tipos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-enviar [data-tour="enviar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-menu .rail-in,.tour-at-ayuda .rail-in{width:272px}.tour-at-menu .rail-lbl,.tour-at-ayuda .rail-lbl{opacity:1}.tour-at-menu .rail-full,.tour-at-ayuda .rail-full{display:block}.tour-at-menu .rail-mini,.tour-at-ayuda .rail-mini{display:none}
+.tour-at-menu [data-tour="menu"],.tour-at-ayuda [data-tour="ayuda"]{box-shadow:none}
+.tour-card{display:none;position:fixed;right:24px;bottom:24px;max-height:calc(100vh - 32px);overflow:auto;animation:tcIn .15s ease-out;z-index:90;width:380px;max-width:calc(100% - 32px);background:#fff;border:1px solid #313945;border-top:5px solid #e0a100;box-shadow:0 16px 40px rgba(35,31,32,.3);font-family:'Public Sans',Arial,sans-serif;color:#313945}.tour-card.on{display:block}@keyframes tcIn{from{opacity:0}to{opacity:1}}
+.tour-card .tc-b{padding:18px 20px 8px}.tour-card .tc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px}
+.tour-dots{display:flex;gap:5px;margin-top:12px}.tour-dots span{width:22px;height:4px;background:#d2d2d2}.tour-dots span.on{background:#001e5c}
+.tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
+
+.guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+</style>
+</helmet>
+<div class="{{tourRoot}}" style="min-height: 1100px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <aside class="rail" aria-label="Menú del encargado de archivo">
+    <div class="rail-in">
+    <div class="rail-top">
+      <img class="rail-full" src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto;"><img class="rail-mini" src="img/057a508b1d34fc6221d223dc48842844.svg" alt="" style="width: 36px; height: auto;">
+      <div style="height: 1px; background: rgba(210,210,210,.5); margin: 24px 0 16px;"></div>
+      <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Archivo Central · UGDA</p>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
+      <a class="nav" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
+      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">3</span></a>
+      <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
+      <a class="nav" href="Archivo-Bodega.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"></path></svg><span class="rail-lbl">Bodega y ubicaciones</span></a>
+      <a class="nav" href="Archivo-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario por oficina</span></a>
+      <a class="nav on" href="Archivo-Registro.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path><path d="M17 14v4M15 16h4"></path></svg><span class="rail-lbl">Registro de cajas existentes</span></a>
+      <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
+    </nav>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; border-bottom: 1px solid #d2d2d2;">
+      <p class="lbl" style="margin: 0;">Operación de archivo <span class="mut">/ Registro de cajas existentes</span></p>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
+        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="bdg">4</span></summary>
+          <div class="bell-dd" role="menu" aria-label="Notificaciones">
+            <p class="lbl" style="margin: 0 4px 8px;">Notificaciones</p>
+            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>3 transferencias en curso</strong><span>1 por programar · 1 programada · 1 por verificar</span></a>
+            <a class="bell-it" href="Archivo-Bodega.dc.html"><strong>3 cajas por ubicar</strong><span>Transferencia N.º 15 · DPMC</span></a>
+            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>2 solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
+            <a class="bell-it" href="Archivo-Registro.dc.html"><strong>Cajas antiguas sin detalle</strong><span>Continúe el registro por caja</span></a>
+          </div>
+        </details>
+        <div style="text-align: right; padding-left: 8px;">
+          <p style="margin: 0; font-size: 15px;">Marta Elena Quintanilla</p>
+          <p class="lbl mut" style="margin: 2px 0 0;">Encargado de archivo</p>
+        </div>
+        <a href="Main.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #d2d2d2; color: #313945; font-size: 13px; text-decoration: none; white-space: nowrap;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</a>
+      </div>
+    </header>
+
+    <div style="padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px; width: 100%;">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+        <div style="max-width: 760px;">
+          <p class="lbl" style="margin: 0 0 8px; color: #001e5c;">Carga inicial del archivo en bodega</p>
+          <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">Registro de cajas existentes</h1>
+          <p class="mut" style="margin: 8px 0 0; font-size: 16px; line-height: 24px;">Registre primero las cajas que ya están en bodega con su ubicación. El detalle de ampos se completa después, caja por caja, a medida que se revisan. Cada caja registrada ocupa su espacio en <a href="Archivo-Bodega.dc.html">Bodega y ubicaciones</a>.</p>
+        </div>
+        <button class="lnk" type="button" onClick="{{resetDemo}}" style="font-size: 13px;">Restablecer datos de ejemplo</button>
+      </section>
+
+      <section aria-label="Avance" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid #d2d2d2;">
+        <div style="padding: 20px 24px; border-right: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 8px;">Cajas registradas</p><p style="margin: 0; font-size: 30px; font-weight: 600;">{{k.total}}</p><p class="mut" style="margin: 4px 0 0; font-size: 13px;">{{k.hist}} antiguas · {{k.trans}} actuales</p></div>
+        <div style="padding: 20px 24px; border-right: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 8px;">Sin detalle</p><p style="margin: 0; font-size: 30px; font-weight: 600;">{{k.sin}}</p><p class="mut" style="margin: 4px 0 0; font-size: 13px;">Solo caja y ubicación</p></div>
+        <div style="padding: 20px 24px; border-right: 1px solid #d2d2d2;"><p class="lbl" style="margin: 0 0 8px;">En revisión</p><p style="margin: 0; font-size: 30px; font-weight: 600;">{{k.rev}}</p><p class="mut" style="margin: 4px 0 0; font-size: 13px;">Detalle parcial guardado</p></div>
+        <div style="padding: 20px 24px;"><p class="lbl" style="margin: 0 0 8px;">Detalle completo</p><p style="margin: 0; font-size: 30px; font-weight: 600;">{{k.pct}}</p><div class="prog" style="margin-top: 10px;"><span style="{{k.bar}}"></span></div></div>
+      </section>
+
+      <section data-tour="filtros" aria-label="Dirección u oficina en registro" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 16px 24px; background: #e8eef7; border: 1px solid #c5d1e3; border-left: 6px solid #001e5c;">
+        <div style="min-width: 0;">
+          <p class="lbl" style="margin: 0 0 4px; color: #001e5c;">Registrando cajas de</p>
+          <p style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: #001e5c;">{{ofi}} · {{ofiNombre}}</p>
+          <p class="mut" style="margin: 4px 0 0; font-size: 13px;">Las cajas del paso 1 y la tabla del paso 2 corresponden a esta dirección u oficina.</p>
+        </div>
+        <label class="fg" style="min-width: 320px;"><span class="lbl" style="color: #001e5c;">Cambiar dirección / oficina</span><select class="sel" value="{{ofi}}" onChange="{{setOfi}}" style="background-color: #fff;"><sc-for list="{{ofiOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+        <section data-tour="paso1" class="panel" aria-label="Paso 1: registrar cajas" style="flex: 1 1 360px; max-width: 440px;">
+          <div style="padding: 20px 24px; background: #001e5c; color: #fff;">
+            <p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #d2d2d2;">Paso 1</p>
+            <h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 600;">Registrar cajas y ubicación</h2>
+          </div>
+          <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+            <div role="tablist" aria-label="Cantidad" style="display: flex;">
+              <button class="tab {{modo1}}" type="button" onClick="{{setUna}}" style="flex: 1;">Una caja</button>
+              <button class="tab {{modoR}}" type="button" onClick="{{setRango}}" style="flex: 1;">Rango de cajas</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <label class="fg"><span class="lbl">{{desdeLbl}}</span><input class="inp" type="number" min="1" value="{{f.desde}}" onInput="{{setDesde}}" onChange="{{setDesde}}"></label>
+              <sc-if value="{{esRango}}" hint-placeholder-val="{{true}}"><label class="fg"><span class="lbl">Hasta caja N.º</span><input class="inp" type="number" min="1" value="{{f.hasta}}" onInput="{{setHasta}}" onChange="{{setHasta}}"></label></sc-if>
+            </div>
+            <p class="mut" style="margin: -6px 0 0; font-size: 13px;">Use el número que ya tiene la caja. Siguiente libre en esta oficina: <strong style="font-weight: 600;">{{nextNum}}</strong>.</p>
+            <fieldset style="border: 1px solid #d2d2d2; margin: 0; padding: 12px 14px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+              <legend class="lbl" style="padding: 0 6px;">Ubicación en bodega · {{libresTxt}}</legend>
+              <label class="fg"><span class="lbl" style="font-size: 11px;">Bodega</span><select class="sel" value="{{f.bod}}" onChange="{{setBod}}" style="min-height: 40px;"><sc-for list="{{bodOpts}}" as="b" hint-placeholder-count="3"><option value="{{b.v}}">{{b.t}}</option></sc-for></select></label>
+              <label class="fg"><span class="lbl" style="font-size: 11px;">Estante</span><select class="sel" value="{{f.est}}" onChange="{{setEst}}" style="min-height: 40px;"><sc-for list="{{estOpts}}" as="e" hint-placeholder-count="6"><option>{{e}}</option></sc-for></select></label>
+              <label class="fg"><span class="lbl" style="font-size: 11px;">Anaquel</span><select class="sel" value="{{f.ana}}" onChange="{{setAna}}" style="min-height: 40px;"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+            </fieldset>
+            <label class="fg"><span class="lbl">Período aproximado <span style="text-transform: none; letter-spacing: 0; font-weight: 400;">(opcional)</span></span><input class="inp" placeholder="Ej. 2008 – 2011" value="{{f.periodo}}" onInput="{{setPeriodo}}" onChange="{{setPeriodo}}"></label>
+            <label class="fg"><span class="lbl">Observación <span style="text-transform: none; letter-spacing: 0; font-weight: 400;">(opcional)</span></span><textarea class="ta" placeholder="Ej. caja deteriorada, rotulación ilegible" value="{{f.obs}}" onChange="{{setObs}}"></textarea></label>
+            <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="msg-err" style="margin: 0;">{{err}}</p></sc-if>
+            <sc-if value="{{hasOk}}" hint-placeholder-val="{{false}}"><p class="msg-ok" style="margin: 0;">{{ok}}</p></sc-if>
+            <button class="btn" type="button" onClick="{{registrar}}">{{regLabel}}</button>
+          </div>
+        </section>
+
+        <section data-tour="paso2" class="panel" aria-label="Paso 2: cajas de la oficina" style="flex: 999 1 560px; min-width: 0;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #d2d2d2;">
+            <div>
+              <p class="lbl" style="margin: 0 0 4px;">Paso 2</p>
+              <h2 style="margin: 0; font-size: 20px; font-weight: 600; color: #001e5c;">Cajas de {{ofiNombre}}</h2>
+            </div>
+            <div role="tablist" aria-label="Filtrar por detalle" style="display: flex; flex-wrap: wrap;">
+              <sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="tab {{c.on}}" type="button" onClick="{{c.pick}}" style="min-height: 36px; font-size: 13px;">{{c.t}}</button></sc-for>
+            </div>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="tbl">
+              <thead><tr><th>Caja</th><th>Oficina</th><th>Ubicación<span class="hint" tabindex="0" data-tip="Lugar exacto de la caja en bodega: bodega, estante y anaquel (A a D).">?</span></th><th>Origen<span class="hint" tabindex="0" data-tip="Antiguo: la caja ya estaba en bodega antes del sistema. Actual: entró por una transferencia.">?</span></th><th>Ampos<span class="hint" tabindex="0" data-tip="Carpeta archivadora (de palanca) donde se guardan los documentos. Cada caja contiene varios ampos y cada ampo tiene un número único dentro de la oficina.">?</span></th><th>Detalle<span class="hint" tabindex="0" data-tip="Avance del registro de los ampos de la caja: sin detalle, en revisión o completo.">?</span></th><th></th></tr></thead>
+              <tbody>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+                <tr class="row {{r.cls}}" onClick="{{r.pick}}">
+                  <td style="font-weight: 600; white-space: nowrap;">Caja {{r.num}}</td>
+                  <td style="white-space: nowrap;" title="{{r.ofiNombre}}">{{r.ofi}}</td>
+                  <td style="white-space: nowrap;">{{r.ubi}}</td>
+                  <td><span class="{{r.tagCls}}">{{r.origen}}</span></td>
+                  <td>{{r.amposTxt}}</td>
+                  <td><span class="st {{r.stCls}}">{{r.stTxt}}</span></td>
+                  <td style="text-align: right; white-space: nowrap;"><sc-if value="{{r.isAct}}" hint-placeholder-val="{{false}}"><a href="Archivo-Inventario.dc.html" style="font-size: 14px;">Ver en inventario</a></sc-if><sc-if value="{{r.isAnt}}" hint-placeholder-val="{{true}}"><button class="lnk" type="button" onClick="{{r.pick}}" style="font-size: 14px;">{{r.accion}}</button></sc-if></td>
+                </tr>
+                </sc-for>
+                <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><tr><td colspan="7"><div class="empty-guide"><strong>{{emptyTitle}}</strong><span class="mut" style="font-size: 14px;">{{emptyText}}</span></div></td></tr></sc-if>
+              </tbody>
+            </table>
+          </div>
+
+          <sc-if value="{{hasCur}}" hint-placeholder-val="{{true}}">
+          <div style="border-top: 2px solid #313945; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; background: rgba(0,30,92,.03);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div>
+                <p class="lbl" style="margin: 0 0 4px;">Detalle de la caja</p>
+                <h3 style="margin: 0; font-size: 20px; font-weight: 600;">{{cur.ofi}} · Caja {{cur.num}} · {{cur.ubi}}</h3>
+                <p class="mut" style="margin: 4px 0 0; font-size: 14px;">{{cur.meta}}</p>
+              </div>
+              <span class="st {{cur.stCls}}" style="margin-top: 4px;">{{cur.stTxt}}</span>
+            </div>
+            <sc-if value="{{cur.locked}}" hint-placeholder-val="{{false}}"><p class="note" style="margin: 0;">Esta caja es actual: entró por el formulario de transferencia aprobado. Su detalle se consulta en <a href="Archivo-Inventario.dc.html">Inventario por oficina</a>.</p></sc-if>
+            <sc-if value="{{cur.editable}}" hint-placeholder-val="{{true}}">
+            <div style="overflow-x: auto;">
+              <table class="tbl amp" style="min-width: 760px;">
+                <thead><tr><th style="width: 80px;">N.º ampo<span class="hint" tabindex="0" data-tip="Carpeta archivadora (de palanca) donde se guardan los documentos. Cada caja contiene varios ampos y cada ampo tiene un número único dentro de la oficina.">?</span></th><th style="width: 150px;">Tipo de expediente</th><th style="width: 120px;">Período</th><th>Contenido</th><th style="width: 80px;">Folios<span class="hint" tabindex="0" data-tip="Cantidad de hojas que contiene el ampo.">?</span></th><th style="width: 140px;">Observaciones</th><th style="width: 40px;"></th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ampos}}" as="a" hint-placeholder-count="2">
+                  <tr><td><input class="inp" type="number" value="{{a.n}}" onChange="{{a.setN}}" aria-label="Número de ampo"></td><td><input class="inp" list="dl-series" value="{{a.tipo}}" onChange="{{a.setTipo}}" placeholder="Serie: detalle" aria-label="Tipo de expediente (serie y detalle opcional)"></td><td><input class="inp" value="{{a.periodo}}" onChange="{{a.setPeriodo}}" aria-label="Período"></td><td><input class="inp" value="{{a.contenido}}" onChange="{{a.setContenido}}" aria-label="Contenido"></td><td><input class="inp" type="number" value="{{a.folios}}" onChange="{{a.setFolios}}" aria-label="Folios"></td><td><input class="inp" value="{{a.obs}}" onChange="{{a.setObs}}" aria-label="Observaciones"></td><td><button class="lnk" type="button" onClick="{{a.remove}}" aria-label="Quitar ampo">Quitar</button></td></tr>
+                  </sc-for>
+                  <sc-if value="{{noAmpos}}" hint-placeholder-val="{{false}}"><tr><td colspan="7" class="mut" style="padding: 16px; text-align: center;">Esta caja aún no tiene ampos registrados. Agréguelos a medida que la revise.</td></tr></sc-if>
+                </tbody>
+              </table>
+            </div>
+            <sc-if value="{{hasDErr}}" hint-placeholder-val="{{false}}"><p class="msg-err" style="margin: 0;">{{dErr}}</p></sc-if>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
+              <button class="btn2" type="button" onClick="{{addAmpo}}">+ Agregar ampo (N.º {{nextAmpo}})</button>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button class="btn2" type="button" onClick="{{guardar}}">Guardar avance</button>
+                <button class="btn" type="button" onClick="{{completar}}">Marcar detalle completo</button>
+              </div>
+            </div>
+            </sc-if>
+          </div>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{false}}">
+<div class="tour-card {{tourOn}}" style="{{tourPos}}" role="dialog" aria-label="Recorrido guiado">
+  <div class="tc-b">
+    <p class="lbl" style="margin: 0 0 6px; color: #8a5a00;">Recorrido guiado · paso {{tour.n}} de {{tour.total}}</p>
+    <h2 style="margin: 0 0 8px; font-size: 19px; line-height: 25px; font-weight: 700;">{{tour.title}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 21px;">{{tour.text}}</p>
+    <div class="tour-dots"><sc-for list="{{tour.dots}}" as="d" hint-placeholder-count="5"><span class="{{d.cls}}"></span></sc-for></div>
+  </div>
+  <div class="tc-f">
+    <button class="tc-skip" type="button" onClick="{{tourSkip}}">Omitir recorrido</button>
+    <div style="display: flex; gap: 8px;">
+      <sc-if value="{{tour.hasPrev}}" hint-placeholder-val="{{false}}"><button class="btn2" type="button" onClick="{{tourPrev}}" style="min-height: 38px; padding: 0 14px;">Anterior</button></sc-if>
+      <button class="btn" type="button" onClick="{{tourNext}}" style="min-height: 38px; padding: 0 16px;">{{tour.nextLbl}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+<datalist id="dl-series"><option value="Auditorías internas" label="Específica · DFI"></option><option value="Conciliaciones bancarias" label="Específica · DFI"></option><option value="Expedientes de pago" label="Específica · DFI"></option><option value="Liquidaciones presupuestarias" label="Específica · DFI"></option><option value="Planillas de remuneraciones" label="Específica · DFI"></option><option value="Presupuesto" label="Específica · DFI"></option><option value="Proyectos" label="Específica · DPMC"></option><option value="Expedientes de personal" label="Específica · DRH"></option><option value="Contratos" label="Específica · UACI"></option><option value="Procesos de licitación" label="Específica · UACI"></option><option value="Dictámenes jurídicos" label="Específica · UJ"></option><option value="Procesos judiciales" label="Específica · UJ"></option><option value="Actas" label="General · todas las direcciones"></option><option value="Correspondencia" label="General · todas las direcciones"></option><option value="Informes de gestión" label="General · todas las direcciones"></option><option value="Memorandos" label="General · todas las direcciones"></option></datalist>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+const UGDA_KEY = 'ugda-bodega-v3';
+const UGDA_SEED = () => {
+  const A = (n, tipo, periodo, contenido, folios) => ({ n, tipo, periodo, contenido, folios, obs: '' });
+  const c = (ofi, num, bod, est, ana, origen, extra) => ({ ofi, num, bod, est, ana, origen, tr: '', periodo: '', obs: '', ampos: [], st: 'sin', ...(extra || {}) });
+  return {
+    v: 3, cap: 32,
+    estructura: [{ n: 1, nombre: 'Bodega 1', estantes: 12 }, { n: 2, nombre: 'Bodega 2', estantes: 10 }, { n: 3, nombre: 'Bodega 3', estantes: 2 }],
+    cajas: [
+      c('DFI', 1, 1, 4, 'C', 'act', { tr: 'T18', st: 'ok' }),
+      c('DFI', 2, 1, 3, 'B', 'act', { tr: 'T18', st: 'ok' }),
+      c('DFI', 3, 1, 5, 'A', 'act', { tr: 'T22', st: 'ok' }),
+      c('UAIP', 1, 1, 2, 'A', 'ant', { periodo: '2011 – 2012', st: 'ok', ampos: [A(1, 'Solicitudes de información', '2011', 'Solicitudes de acceso y respuestas', 380), A(2, 'Solicitudes de información', '2012', 'Solicitudes de acceso y respuestas', 402), A(3, 'Índices de reserva', '2012', 'Índices de información reservada', 210)] }),
+      c('UAIP', 2, 1, 2, 'A', 'ant', { periodo: '2013 – 2014', st: 'rev', ampos: [A(4, 'Solicitudes de información', '2013', 'Solicitudes de acceso y respuestas', 450)] }),
+      c('UAIP', 3, 1, 2, 'A', 'ant', { periodo: '2015' }),
+      c('UAIP', 4, 1, 2, 'B', 'ant', { obs: 'Rotulación ilegible' }),
+      c('UAIP', 5, 1, 2, 'B', 'ant'),
+      c('UAIP', 6, 1, 2, 'B', 'ant')
+    ],
+    pend: [
+      { ofi: 'DPMC', num: 1, tr: 'T15', desc: 'Ampos 1 a 5 · Proyectos, auditorías, CV' },
+      { ofi: 'DPMC', num: 2, tr: 'T15', desc: 'Ampos 6 a 10 · Informes de gestión' },
+      { ofi: 'DPMC', num: 3, tr: 'T15', desc: 'Ampos 11 a 15 · Correspondencia' },
+      { ofi: 'DFI', num: 4, tr: 'T22', desc: 'Ampos 13 a 14 · Correspondencia, contratos' }
+    ]
+  };
+};
+const ugdaLoad = () => { try { const v = JSON.parse(localStorage.getItem(UGDA_KEY) || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) return v; } catch (e) {} return UGDA_SEED(); };
+const ugdaSave = (d) => { try { localStorage.setItem(UGDA_KEY, JSON.stringify(d)); } catch (e) {} };
+class Component extends DCLogic {
+  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  _tourVals() {
+    const K = 'ugda-t2-encargado-registro';
+    const STEPS = [{"at": "filtros", "title": "Elija la oficina", "text": "Las cajas antiguas se registran por oficina, con el número que ya tienen."}, {"at": "paso1", "title": "Paso 1: registrar cajas", "text": "Registre una caja o un rango y su ubicación (bodega, estante y anaquel). El sistema avisa si el anaquel no tiene espacio o si el número ya existe."}, {"at": "paso2", "title": "Paso 2: detalle por caja", "text": "Abra una caja cuando la revise y agregue sus ampos. En Tipo de expediente use una serie del catálogo (puede precisarla con dos puntos). \"Guardar avance\" la deja en revisión; \"Marcar detalle completo\" la cierra."}];
+    let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
+    const st = this.state && this.state.tour !== undefined ? this.state.tour : (seen ? -1 : 0);
+    const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tour: -1 }); };
+    const go = (i) => { this.setState({ tour: i }); setTimeout(() => { const el = document.querySelector('[data-tour="' + STEPS[i].at + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 60); };
+    const cur = st >= 0 ? STEPS[st] : null;
+    const posKey = K + ':' + st;
+    if (cur && cur.at !== 'welcome' && this._posKey !== posKey) {
+      this._posKey = posKey; this._pos = '';
+      setTimeout(() => {
+        const el = document.querySelector('[data-tour="' + cur.at + '"]'); const card = document.querySelector('.tour-card');
+        if (!el || !card) return;
+        const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+        const cw = Math.min(cur.demo ? 720 : 380, W - 32); const ch = card.offsetHeight || 260; const g = 14;
+        let top, left;
+        if (r.bottom + g + ch <= H - 8) { top = r.bottom + g; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.top - g - ch >= 8) { top = r.top - g - ch; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.left - g - cw >= 16) { left = r.left - g - cw; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else if (r.right + g + cw <= W - 16) { left = r.right + g; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else { top = Math.max(16, H - ch - 16); left = W - cw - 16; }
+        this._pos = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;right:auto;bottom:auto;width:' + cw + 'px;'; this.forceUpdate();
+      }, 140);
+    }
+    return {
+      tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: 'on',
+      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
+      tourPrev: () => go(Math.max(0, st - 1)),
+      tourSkip: end,
+      tourRestart: () => { if (STEPS.length) go(0); }
+    };
+  }
+
+  _rol = (() => { try { localStorage.setItem('ugda-rol', 'encargado'); } catch (e) {} })();
+  constructor(p) {
+    super(p);
+    this.state = {
+      db: ugdaLoad(), ofi: 'UAIP', modo: 'rango', filtro: 'todas', sel: 'UAIP-3', err: '', ok: '', dErr: '',
+      f: { desde: 7, hasta: 10, bod: '1', est: '2', ana: 'B', periodo: '', obs: '' }
+    };
+  }
+  componentDidMount() {
+    this._sync = (e) => { if (!e || !e.key || e.key === UGDA_KEY) this.setState({ db: ugdaLoad() }); };
+    window.addEventListener('storage', this._sync); window.addEventListener('focus', this._sync);
+  }
+  componentWillUnmount() { window.removeEventListener('storage', this._sync); window.removeEventListener('focus', this._sync); }
+  commit(db, extra) { ugdaSave(db); this.setState({ db, ...(extra || {}) }); }
+  _rv() {
+    const s = this.state, db = s.db, CAP = db.cap;
+    const OF = { DFI: 'Dirección Financiera Institucional', UACI: 'Unidad de Adquisiciones y Contrataciones', DRH: 'Dirección de Recursos Humanos', UJ: 'Unidad Jurídica', DPMC: 'Dirección de Proyectos y Mejora Continua', UAIP: 'Unidad de Acceso a la Información Pública' };
+    const ST = { sin: 'Sin detalle', rev: 'En revisión', ok: 'Detalle completo' };
+    const ubi = (c) => 'B' + c.bod + ' · E' + c.est + ' · ' + c.ana;
+    const list = db.cajas.filter((c) => c.ofi === s.ofi);
+    const maxNum = list.reduce((m, c) => Math.max(m, c.num), 0);
+    const allAmpos = list.flatMap((c) => c.ampos.map((a) => +a.n || 0));
+    const nextAmpo = (allAmpos.length ? Math.max(...allAmpos) : 0) + 1;
+    const idxOf = (c) => db.cajas.findIndex((x) => x.ofi === c.ofi && x.num === c.num);
+    const updBox = (c, fn) => { const cajas = db.cajas.map((x) => ({ ...x, ampos: x.ampos.slice() })); fn(cajas[idxOf(c)]); this.commit({ ...db, cajas }); };
+    const setF = (k) => (e) => this.setState({ f: { ...this.state.f, [k]: e.target.value }, err: '', ok: '' });
+    const n = (x) => list.filter((c) => c.st === x).length;
+    const pct = list.length ? Math.round((n('ok') / list.length) * 100) : 0;
+    const vis = list.filter((c) => s.filtro === 'todas' || c.st === s.filtro).sort((a, b) => a.num - b.num);
+    const rows = vis.map((c) => ({
+      num: c.num, ofi: c.ofi, ofiNombre: OF[c.ofi] || c.ofi, ubi: ubi(c), origen: c.origen === 'ant' ? 'Antiguo' : 'Actual · ' + c.tr,
+      tagCls: c.origen === 'ant' ? 'tag h' : 'tag', isAct: c.origen !== 'ant', isAnt: c.origen === 'ant',
+      amposTxt: c.ampos.length ? c.ampos.length + ' (' + Math.min(...c.ampos.map((a) => +a.n)) + '–' + Math.max(...c.ampos.map((a) => +a.n)) + ')' : '—',
+      stCls: c.st, stTxt: ST[c.st], cls: s.sel === c.ofi + '-' + c.num ? 'cur' : '',
+      accion: c.st === 'ok' ? 'Revisar' : 'Agregar detalle',
+      pick: () => this.setState({ sel: c.ofi + '-' + c.num, dErr: '' })
+    }));
+    const c = list.find((x) => s.sel === x.ofi + '-' + x.num) || null;
+    const esRango = s.modo === 'rango';
+    const f = s.f;
+    const bodE = db.estructura.find((b) => String(b.n) === String(f.bod)) || db.estructura[0];
+    const enAna = db.cajas.filter((x) => String(x.bod) === String(f.bod) && String(x.est) === String(f.est) && x.ana === f.ana).length;
+    const CAPB = bodE && +bodE.cap > 0 ? +bodE.cap : CAP;
+    const libres = Math.max(0, CAPB - enAna);
+    return {
+      ofi: s.ofi, ofiNombre: OF[s.ofi],
+      ofiOpts: Object.keys(OF).map((k) => ({ v: k, t: k + ' · ' + OF[k] })),
+      setOfi: (e) => { const v = e.target.value; const mx = this.state.db.cajas.filter((x) => x.ofi === v).reduce((m, x) => Math.max(m, x.num), 0); this.setState({ ofi: v, sel: '', err: '', ok: '', f: { ...this.state.f, desde: mx + 1, hasta: '' } }); },
+      k: { total: list.length, hist: list.filter((x) => x.origen === 'ant').length, trans: list.filter((x) => x.origen !== 'ant').length, sin: n('sin'), rev: n('rev'), pct: pct + ' %', bar: 'width:' + pct + '%' },
+      modo1: esRango ? '' : 'on', modoR: esRango ? 'on' : '', esRango, desdeLbl: esRango ? 'Desde caja N.º' : 'Caja N.º',
+      setUna: () => this.setState({ modo: 'una', err: '', ok: '' }), setRango: () => this.setState({ modo: 'rango', err: '', ok: '' }),
+      f, nextNum: maxNum + 1, bodOpts: db.estructura.map((b) => ({ v: String(b.n), t: (b.nombre || 'Bodega ' + b.n) })),
+      estOpts: Array.from({ length: bodE.estantes }, (_, i) => String(i + 1)),
+      libresTxt: libres + ' de ' + CAPB + ' espacios libres',
+      setDesde: setF('desde'), setHasta: setF('hasta'), setBod: (e) => this.setState({ f: { ...this.state.f, bod: e.target.value, est: '1' }, err: '', ok: '' }), setEst: setF('est'), setAna: setF('ana'), setPeriodo: setF('periodo'), setObs: setF('obs'),
+      hasErr: !!s.err, err: s.err, hasOk: !!s.ok, ok: s.ok,
+      regLabel: esRango ? 'Registrar cajas' : 'Registrar caja',
+      registrar: () => {
+        const d = parseInt(f.desde, 10), h = esRango ? parseInt(f.hasta, 10) : d;
+        if (!d || d < 1 || !h || h < d) return this.setState({ err: 'Revise los números de caja: el rango debe ir de menor a mayor.', ok: '' });
+        const cnt = h - d + 1;
+        const dup = list.filter((x) => x.num >= d && x.num <= h).map((x) => x.num);
+        if (dup.length) return this.setState({ err: 'Ya existen en ' + s.ofi + ': caja ' + dup.join(', ') + '. Cada número de caja es único por oficina.', ok: '' });
+        if (cnt > libres) return this.setState({ err: 'El anaquel B' + f.bod + ' · E' + f.est + ' · ' + f.ana + ' solo tiene ' + libres + ' espacios libres. Registre menos cajas o elija otro anaquel.', ok: '' });
+        const nuevas = [];
+        for (let x = d; x <= h; x++) nuevas.push({ ofi: s.ofi, num: x, bod: +f.bod, est: +f.est, ana: f.ana, origen: 'ant', tr: '', periodo: f.periodo, obs: f.obs, ampos: [], st: 'sin' });
+        this.commit({ ...db, cajas: db.cajas.concat(nuevas) }, { err: '', ok: (cnt === 1 ? s.ofi + ' · Caja ' + d + ' registrada' : cnt + ' cajas de ' + s.ofi + ' registradas (' + d + '–' + h + ')') + ' en ' + (bodE.nombre || 'Bodega ' + f.bod) + ', estante ' + f.est + ', anaquel ' + f.ana + '. Ya ocupan su espacio en Bodega y ubicaciones.', sel: s.ofi + '-' + d, f: { ...f, desde: h + 1, hasta: '' } });
+      },
+      resetDemo: () => { const d0 = UGDA_SEED(); this.commit(d0, { ofi: 'UAIP', sel: 'UAIP-3', err: '', ok: 'Se restablecieron los datos de ejemplo.', f: { ...f, desde: 7, hasta: 10 } }); },
+      chips: [['todas', 'Todas (' + list.length + ')'], ['sin', 'Sin detalle (' + n('sin') + ')'], ['rev', 'En revisión (' + n('rev') + ')'], ['ok', 'Completo (' + n('ok') + ')']].map(([id, t]) => ({ t, on: s.filtro === id ? 'on' : '', pick: () => this.setState({ filtro: id }) })),
+      rows, noRows: rows.length === 0,
+      emptyTitle: list.length ? 'No hay cajas en este filtro.' : 'Esta oficina aún no tiene cajas registradas.',
+      emptyText: list.length ? 'Cambie el filtro para ver las demás cajas.' : 'Comience con el Paso 1: indique el número de caja (o un rango) y dónde está en la bodega. El detalle de ampos se agrega después.',
+      hasCur: !!c,
+      cur: c ? { num: c.num, ofi: c.ofi, ubi: ubi(c), stCls: c.st, stTxt: ST[c.st], locked: c.origen !== 'ant', editable: c.origen === 'ant',
+        meta: (OF[c.ofi] || c.ofi) + ' · ' + (c.origen === 'ant' ? 'Antiguo' : 'Actual · ' + c.tr) + (c.periodo ? ' · Período ' + c.periodo : '') + (c.obs ? ' · ' + c.obs : '') } : {},
+      ampos: c ? c.ampos.map((a, i) => {
+        const set = (k) => (e) => updBox(c, (b) => { b.ampos[i] = { ...b.ampos[i], [k]: e.target.value }; });
+        return { ...a, setN: set('n'), setTipo: set('tipo'), setPeriodo: set('periodo'), setContenido: set('contenido'), setFolios: set('folios'), setObs: set('obs'),
+          remove: () => updBox(c, (b) => { b.ampos.splice(i, 1); }) };
+      }) : [],
+      noAmpos: !!c && c.ampos.length === 0, nextAmpo,
+      addAmpo: () => updBox(c, (b) => { b.ampos.push({ n: nextAmpo, tipo: '', periodo: '', contenido: '', folios: '', obs: '' }); }),
+      hasDErr: !!s.dErr, dErr: s.dErr,
+      guardar: () => { updBox(c, (b) => { b.st = b.ampos.length ? 'rev' : 'sin'; }); this.setState({ dErr: '' }); },
+      completar: () => {
+        if (!c.ampos.length) return this.setState({ dErr: 'Agregue al menos un ampo antes de marcar el detalle como completo.' });
+        if (c.ampos.some((a) => !a.tipo || !a.contenido)) return this.setState({ dErr: 'Complete el tipo de expediente y el contenido de todos los ampos.' });
+        const nums = list.flatMap((x) => x.ampos.map((a) => +a.n));
+        if (new Set(nums).size !== nums.length) return this.setState({ dErr: 'Hay números de ampo repetidos en esta oficina. Cada ampo debe tener un número único.' });
+        updBox(c, (b) => { b.st = 'ok'; }); this.setState({ dErr: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

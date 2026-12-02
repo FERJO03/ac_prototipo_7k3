@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Enlace documental — Nueva transferencia</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;color:#ffffff;text-decoration:none;font-size:15px;border-left:3px solid transparent}
+.nav:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav.on{border-left-color:#ffffff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid #d2d2d2;background:#fff;color:#313945;cursor:pointer;border-radius:0}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;font-size:12px;line-height:18px;letter-spacing:.04em;border:1px solid #313945;white-space:nowrap;background:#fff;color:#313945}
+.tag.az{background:#001e5c;border-color:#001e5c;color:#fff}
+.tag.pz{background:#313945;color:#fff}
+.tag.gr{background:#d2d2d2;border-color:#d2d2d2;color:#231f20}
+.tag.ds{border-style:dashed}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;border-bottom:2px solid #313945;white-space:nowrap}
+.tbl td{padding:14px;border-bottom:1px solid #d2d2d2;vertical-align:top}
+.tbl tr.open>td{background:rgba(0,30,92,.06)}
+.sub{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.sub th{background:#d2d2d2;color:#231f20;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;border:1px solid #313945;text-align:center}
+.sub th.grp{background:#313945;color:#fff}
+.sub td{padding:8px 10px;border:1px solid #313945;vertical-align:middle}
+.panel{border:1px solid #d2d2d2;background:#fff}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid #d2d2d2}
+.h2{margin:0;font-size:22px;line-height:28px;font-weight:600}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:120px}
+.mini span{height:5px;background:#d2d2d2}
+.mini span.d{background:#001e5c}
+.mini span.c{background:#313945}
+.tr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:64px;padding:12px 16px;border:0;border-bottom:1px solid #d2d2d2;background:#fff;font:inherit;color:#313945;text-align:left;cursor:pointer}
+.tr:hover{color:#001e5c}
+.tr.on{background:#001e5c;color:#fff}
+.tr.on .mut{color:#d2d2d2}
+.num{width:60px;min-height:32px;padding:0 4px;border:1px solid #313945;background:#fff;font:inherit;font-size:13px;font-weight:600;text-align:center;color:#313945;border-radius:0}
+.num:focus{outline:2px solid #001e5c;outline-offset:1px}
+.num.err{border:2px dashed #231f20}
+.exp{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#001e5c;cursor:pointer;white-space:nowrap;border-radius:0}
+.exp:hover{border-color:#001e5c}
+
+.hdbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:13px;letter-spacing:.03em;text-decoration:none;border-radius:0;white-space:nowrap}
+.hdbtn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.hdbtn.alt{background:#fff;color:#001e5c}
+.hdbtn.alt:hover{background:#001e5c;color:#fff}
+
+.ttab{min-height:44px;padding:0 16px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:14px;color:#313945;cursor:pointer;border-radius:0}
+.ttab:hover{border-color:#313945}
+.ttab.on{background:#001e5c;border-color:#001e5c;color:#fff}
+.tbl tr.cur>td{background:rgba(0,30,92,.06)}
+.tbl tr.cur>td:first-child{box-shadow:inset 3px 0 0 #001e5c}
+.lnk{border:0;background:none;padding:0;min-height:24px;font:inherit;font-size:14px;font-weight:600;color:#001e5c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.msg{padding:12px 14px;border:1px solid #d2d2d2;font-size:14px;line-height:21px}
+.msg.mine{background:rgba(0,30,92,.06);border-color:rgba(0,30,92,.25);margin-left:32px}
+.msg.them{margin-right:32px}
+.ta{width:100%;min-height:72px;padding:10px 12px;border:1px solid #313945;font:inherit;font-size:14px;color:#313945;border-radius:0;resize:vertical}
+.dl{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin:0;font-size:14px}
+.dl dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(49,57,69,.8);padding-top:2px}
+.dl dd{margin:0}
+
+.fi{width:100%;min-height:34px;padding:6px 8px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:13px;color:#313945;border-radius:0}
+.serpop{position:fixed;z-index:60;width:480px;background:#fff;border:1px solid #313945;border-top:3px solid #001e5c;box-shadow:0 12px 28px rgba(35,31,32,.18);font-family:'Public Sans',Arial,sans-serif;color:#313945}.sp-cols{display:grid;grid-template-columns:1fr 1fr}.sp-col{padding:8px 0;min-width:0}.sp-col+.sp-col{border-left:1px solid #d2d2d2}.sp-h{margin:0;padding:4px 12px 6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#001e5c}.sp-o{display:block;width:100%;text-align:left;padding:7px 12px;border:0;background:none;font:inherit;font-size:13.5px;color:#313945;cursor:pointer}.sp-o:hover{background:#e8eef7;color:#001e5c}.sp-n{margin:0;padding:7px 12px;font-size:13px;color:rgba(49,57,69,.7)}.sp-f{margin:0;padding:8px 12px;border-top:1px solid #d2d2d2;font-size:12px;color:rgba(49,57,69,.8);background:#f6f7f9}
+.fi:focus{outline:2px solid #001e5c;outline-offset:0;border-color:#001e5c}
+.fi.err{border:2px dashed #231f20}
+.ro{padding:10px 12px;border:1px solid #d2d2d2;background:rgba(49,57,69,.04);font-size:14px;min-height:42px}
+.add{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px dashed #001e5c;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#001e5c;cursor:pointer;border-radius:0}
+.add:hover{background:rgba(0,30,92,.06)}
+.x{width:32px;height:32px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:16px;color:#313945;cursor:pointer;border-radius:0}
+.x:hover{border-color:#231f20}
+.rail{flex:0 0 76px;position:relative;z-index:40;background:#001e5c;align-self:stretch}
+.rail-in{position:sticky;top:0;height:100vh;max-height:100vh;width:76px;overflow:hidden auto;background:#001e5c;color:#fff;display:flex;flex-direction:column;gap:32px;padding:32px 0;transition:width .18s ease}
+.rail:hover .rail-in,.rail:focus-within .rail-in{width:272px;box-shadow:8px 0 24px rgba(35,31,32,.18)}
+.rail-top{padding:0 20px;min-height:72px}
+.rail-full{display:none}.rail-mini{display:block}
+.rail:hover .rail-full,.rail:focus-within .rail-full{display:block}.rail:hover .rail-mini,.rail:focus-within .rail-mini{display:none}
+.rail-lbl{opacity:0;transition:opacity .12s}.rail:hover .rail-lbl,.rail:focus-within .rail-lbl{opacity:1}
+.nav{position:relative;white-space:nowrap;padding:0 26px !important;gap:14px !important}.nav svg{flex:none}
+.hint{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#d2d2d2;color:#231f20;font-size:11px;font-weight:700;line-height:1;cursor:pointer;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:'Public Sans',Arial,sans-serif}
+.hint:hover,.hint:focus{background:#313945;color:#fff;outline:none}
+.hint:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:10px 12px;background:#313945;color:#fff;font-size:12.5px;font-weight:400;line-height:18px;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;z-index:80;box-shadow:0 8px 20px rgba(35,31,32,.2)}
+.steps-strip{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border:1px solid #d2d2d2;background:#fff}
+.steps-strip li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;line-height:18px;border-right:1px solid #d2d2d2;color:rgba(49,57,69,.85)}
+.steps-strip li:last-child{border-right:0}
+.steps-strip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #313945;font-weight:700;font-size:12px}
+.steps-strip li.now{background:rgba(0,30,92,.06);color:#001e5c;font-weight:600}.steps-strip li.now .n{background:#001e5c;border-color:#001e5c;color:#fff}
+.empty-guide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 20px}.empty-guide strong{font-weight:600;color:#313945;font-size:15px}
+.tour-at-menu [data-tour="menu"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-nuevo [data-tour="nuevo"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ind [data-tour="ind"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-aviso [data-tour="aviso"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ayuda [data-tour="ayuda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pasos [data-tour="pasos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tabla [data-tour="tabla"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-detalle [data-tour="detalle"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-acciones [data-tour="acciones"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-buscar [data-tour="buscar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-filtros [data-tour="filtros"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-form [data-tour="form"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-mapa [data-tour="mapa"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pend [data-tour="pend"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso1 [data-tour="paso1"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso2 [data-tour="paso2"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tipos [data-tour="tipos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-enviar [data-tour="enviar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-menu .rail-in,.tour-at-ayuda .rail-in{width:272px}.tour-at-menu .rail-lbl,.tour-at-ayuda .rail-lbl{opacity:1}.tour-at-menu .rail-full,.tour-at-ayuda .rail-full{display:block}.tour-at-menu .rail-mini,.tour-at-ayuda .rail-mini{display:none}
+.tour-at-menu [data-tour="menu"],.tour-at-ayuda [data-tour="ayuda"]{box-shadow:none}
+.tour-card{display:none;position:fixed;right:24px;bottom:24px;max-height:calc(100vh - 32px);overflow:auto;animation:tcIn .15s ease-out;z-index:90;width:380px;max-width:calc(100% - 32px);background:#fff;border:1px solid #313945;border-top:5px solid #e0a100;box-shadow:0 16px 40px rgba(35,31,32,.3);font-family:'Public Sans',Arial,sans-serif;color:#313945}.tour-card.on{display:block}@keyframes tcIn{from{opacity:0}to{opacity:1}}
+.tour-card .tc-b{padding:18px 20px 8px}.tour-card .tc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px}
+.tour-dots{display:flex;gap:5px;margin-top:12px}.tour-dots span{width:22px;height:4px;background:#d2d2d2}.tour-dots span.on{background:#001e5c}
+.tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
+
+.guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+.tour-card.tc-wide{width:720px}
+.demo{margin-top:12px;border:1px solid #d2d2d2;background:#f7f8fa;padding:12px 14px;font-size:13px}
+.demo-t{margin:0 0 10px;font-weight:700;font-size:13px;color:#001e5c;text-transform:uppercase;letter-spacing:.06em}
+.demo-g{display:grid;grid-template-columns:76px 1fr;border:1px solid #313945;background:#fff}
+.demo-c{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:6px;border-right:1px solid #313945;position:relative}
+.demo-l{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.demo-f{display:flex;flex-direction:column}
+.demo-r{display:grid;grid-template-columns:64px 1.5fr 1fr 1.5fr 62px;border-bottom:1px solid #d2d2d2}.demo-r:last-child{border-bottom:0}
+.demo-r>span{padding:7px 7px 7px 7px;border-right:1px solid #d2d2d2;position:relative;line-height:17px}.demo-r>span:last-child{border-right:0}
+.demo-h>span{background:#d2d2d2;font-size:10.5px;font-weight:700;text-transform:uppercase}
+.demo-v{color:#231f20}.demo-v.auto{display:grid;place-items:center;width:48px;height:36px;background:rgba(0,30,92,.08);border:1px solid #d2d2d2;font-size:15px;font-weight:700;color:#001e5c}
+.demo-v.vac{color:rgba(49,57,69,.5);font-style:italic}
+.demo-n{position:absolute;top:-8px;left:-8px;width:16px;height:16px;border-radius:50%;background:#e0a100;color:#231f20;font-size:10px;font-weight:700;display:grid;place-items:center;font-style:normal}
+.demo-k{list-style:none;margin:10px 0 0;font-size:13px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.demo-k b{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#e0a100;font-size:10px;margin-right:4px}
+.demo-p{margin:10px 0 0;font-size:13px;line-height:19px}
+.demo-r .demo-n{position:static;flex:none;order:-1;margin:1px 5px 0 0}.demo-r>span.demo-v{display:flex;align-items:flex-start}
+.demo-c,.ds-b{padding-left:14px !important}
+</style>
+</helmet>
+<div class="{{tourRoot}}" style="min-height: 1300px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <aside class="rail" aria-label="Menú del enlace documental">
+    <div class="rail-in">
+    <div class="rail-top">
+      <img class="rail-full" src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto;"><img class="rail-mini" src="img/057a508b1d34fc6221d223dc48842844.svg" alt="" style="width: 36px; height: auto;">
+      <div style="height: 1px; background: rgba(210,210,210,.5); margin: 24px 0 16px;"></div>
+      <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Gestión documental</p>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
+      <a class="nav" href="Enlace.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg><span class="rail-lbl">Resumen</span></a>
+      <a class="nav" href="Enlace-Solicitudes.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Mis solicitudes</span></a>
+      <a class="nav on" href="Enlace-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario de la oficina</span></a>
+      <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
+    </nav>
+    <div class="rail-full" style="margin: auto 24px 0; border-top: 1px solid rgba(210,210,210,.5); padding-top: 16px; white-space: nowrap;">
+      <p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #d2d2d2;">Oficina</p>
+      <p style="margin: 6px 0 0; font-size: 15px; line-height: 21px;">Dirección Financiera Institucional</p>
+    </div>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 40px; border-bottom: 1px solid #d2d2d2;">
+      <p class="lbl" style="margin: 0;">DFI <span class="mut">/ Inventario de la oficina / Nueva transferencia</span></p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
+        <a class="hdbtn alt" href="Enlace-Transferencia.dc.html"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nueva transferencia</a>
+        <a class="hdbtn" href="Enlace-Solicitud.dc.html"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nueva solicitud</a>
+        <div style="text-align: right; padding-left: 10px; border-left: 1px solid #d2d2d2;">
+          <p style="margin: 0; font-size: 15px;">Karla Patricia Menjívar</p>
+          <p class="lbl mut" style="margin: 2px 0 0;">Enlace documental</p>
+        </div>
+        <a href="Main.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #d2d2d2; color: #313945; font-size: 13px; text-decoration: none; white-space: nowrap;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</a>
+      </div>
+    </header>
+
+    <div style="padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px; max-width: 1280px; width: 100%;">
+      <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+        <div>
+          <a href="Enlace-Inventario.dc.html" style="font-size: 14px;">← Volver al inventario</a>
+          <h1 style="margin: 8px 0 0; font-size: 36px; line-height: 42px; font-weight: 600;">Nueva transferencia</h1>
+          <p class="mut" style="margin: 8px 0 0; font-size: 16px;">Llene el formulario de inventario. Al enviarlo, el encargado de archivo lo revisa físicamente y lo aprueba.</p>
+        </div>
+        <span class="tag ds">{{estadoLbl}}</span>
+      </section>
+      <section aria-label="Cómo funciona una transferencia"><p class="lbl" style="margin: 0 0 8px;">Cómo funciona una transferencia<span class="hint" tabindex="0" data-tip="Envío de cajas de una oficina al Archivo Central, acompañado del formulario de inventario de transferencia.">?</span></p><ol data-tour="pasos" class="steps-strip" aria-label="Pasos del proceso"><li class="now"><span class="n">1</span>Llene el formulario con sus cajas y ampos</li><li class=""><span class="n">2</span>Envíelo a aprobación</li><li class=""><span class="n">3</span>Archivo Central acuerda fecha y hora de entrega</li><li class=""><span class="n">4</span>Entregue las cajas y el formulario impreso</li><li class=""><span class="n">5</span>Archivo verifica y aprueba: quedan en su inventario</li></ol></section>
+
+      <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+        <section class="panel" style="padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+          <p class="lbl" style="margin: 0; color: #001e5c;">Enviada a aprobación</p>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 600;">Transferencia N.º 23</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 23px;">Se enviaron {{totCajas}} caja(s) y {{totAmpos}} ampo(s) al Archivo Central. Imprima el formulario, recoja las firmas y entréguelo junto con las cajas.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn" href="Formato-Inventario.dc.html">Imprimir formulario</a>
+            <a class="btn2" href="Enlace-Inventario.dc.html">Volver al inventario</a>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{editing}}" hint-placeholder-val="{{true}}">
+        <section data-tour="form" class="panel">
+          <div class="ph"><h2 class="h2">Datos generales</h2><span class="mut" style="font-size: 13px;">Se llenan automáticamente</span></div>
+          <div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Unidad remitente</span><div class="ro">Dirección Financiera Institucional</div></div>
+            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Transferencia N.º</span><div class="ro" style="font-weight: 600;">23</div></div>
+            <label><span class="lbl" style="display: block; margin-bottom: 6px;">Fecha</span><input class="fi" type="date" value="{{fecha}}" onChange="{{setFecha}}" style="min-height: 42px;"></label>
+          </div>
+          <div style="padding: 0 24px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Firma · Director(a)</span><div class="ro">Lic. Mauricio Henríquez</div></div>
+            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Firma · Enlace documental</span><div class="ro">Karla Patricia Menjívar</div></div>
+            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Firma · Oficial de archivo</span><div class="ro">Marta Elena Quintanilla</div></div>
+          </div>
+        </section>
+
+        <section data-tour="tabla" class="panel">
+          <div class="ph">
+            <div><h2 class="h2">Cajas y ampos</h2><p class="mut" style="margin: 4px 0 0; font-size: 14px;">El número de caja lo asigna el sistema según la última caja de la oficina en bodega. Los ampos se pueden ajustar, sin repetirse.</p></div>
+            <span class="mut" style="font-size: 14px;">{{totCajas}} cajas · {{totAmpos}} ampos con datos · {{totFolios}} folios</span>
+          </div>
+          <p style="margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid #001e5c; background: rgba(0,30,92,.05); font-size: 13px; line-height: 19px;"><strong style="font-weight: 600;">Numeración automática.</strong> La última caja de la DFI registrada en bodega es la {{lastCaja}}; esta transferencia continúa desde la {{firstCaja}}. El número de caja no se edita para que nunca se repita. Los ampos continúan desde el {{firstAmpo}} y se pueden ajustar si ya traen numeración.</p>
+          <sc-for list="{{cajas}}" as="c" hint-placeholder-count="1">
+            <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 2px solid #313945;">
+              <div style="padding: 16px 12px; border-right: 1px solid #313945; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+                <div><span class="lbl" style="display: block; margin-bottom: 6px;">N.º caja</span><span title="Número asignado por el sistema" style="display: inline-grid; place-items: center; width: 80px; min-height: 44px; border: 1px solid #d2d2d2; background: rgba(0,30,92,.06); font-size: 20px; font-weight: 700; color: #001e5c;">{{c.num}}</span><span class="mut" style="display: block; margin-top: 4px; font-size: 11px;">Automático</span></div>
+                <sc-if value="{{c.canRemove}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{c.remove}}" style="border: 0; background: none; padding: 0; min-height: 28px; font: inherit; font-size: 12px; color: #231f20; text-decoration: underline; cursor: pointer;">Quitar caja</button></sc-if>
+              </div>
+              <div style="padding: 12px; overflow-x: auto;">
+                <table class="sub" style="min-width: 820px;">
+                  <thead><tr><th style="width: 70px;">N.º ampo<span class="hint" tabindex="0" data-tip="Carpeta archivadora (de palanca) donde se guardan los documentos. Cada caja contiene varios ampos y cada ampo tiene un número único dentro de la oficina.">?</span></th><th style="width: 170px;">Tipo de expediente<span class="hint" tabindex="0" data-tip="Elija una serie del catálogo. Si necesita más detalle, agregue dos puntos y el detalle, por ejemplo: Correspondencia: Secretaría Ejecutiva.">?</span></th><th style="width: 130px;">Período<span class="hint" tabindex="0" data-tip="Fechas que abarcan los documentos (por ejemplo, enero a marzo de 2024).">?</span></th><th>Contenido<span class="hint" tabindex="0" data-tip="Descripción breve de lo que contiene el ampo.">?</span></th><th style="width: 80px;">Folios<span class="hint" tabindex="0" data-tip="Cantidad de hojas que contiene el ampo.">?</span></th><th style="width: 150px;">Observaciones</th><th style="width: 44px;"><span style="position: absolute; left: -9999px;">Quitar</span></th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{c.ampos}}" as="a" hint-placeholder-count="5">
+                      <tr>
+                        <td><input class="fi {{a.err}}" type="number" min="1" value="{{a.n}}" onChange="{{a.setN}}" aria-label="Número de ampo" style="text-align: center; font-weight: 600;"></td>
+                        <td><input class="fi" autocomplete="off" value="{{a.tipo}}" onFocus="{{a.openSer}}" onClick="{{a.openSer}}" onInput="{{a.typeSer}}" onChange="{{a.setTipo}}" onBlur="{{closeSerSoon}}" onKeyDown="{{serKey}}" placeholder="Ej. Correspondencia: Secretaría Ejecutiva" aria-label="Tipo de expediente (serie y detalle opcional)"></td>
+                        <td><input class="fi" value="{{a.periodo}}" onChange="{{a.setPeriodo}}" placeholder="Ej. Ene – mar 2025" aria-label="Período"></td>
+                        <td><input class="fi" value="{{a.contenido}}" onChange="{{a.setContenido}}" placeholder="Descripción del contenido" aria-label="Contenido"></td>
+                        <td><input class="fi" type="number" min="0" value="{{a.folios}}" onChange="{{a.setFolios}}" aria-label="Folios" style="text-align: center;"></td>
+                        <td><input class="fi" value="{{a.obs}}" onChange="{{a.setObs}}" aria-label="Observaciones"></td>
+                        <td style="text-align: center;"><button class="x" type="button" onClick="{{a.remove}}" aria-label="Quitar ampo {{a.n}}">×</button></td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+                <button class="add" type="button" onClick="{{c.addAmpo}}" style="margin-top: 10px;">+ Agregar ampo</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="padding: 16px 24px; border-top: 2px solid #313945;"><button class="add" type="button" onClick="{{addCaja}}">+ Agregar caja</button></div>
+        </section>
+
+        <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}">
+          <p role="alert" style="margin: 0; padding: 12px 16px; border: 2px dashed #231f20; font-size: 14px;">{{msg}}</p>
+        </sc-if>
+        <sc-if value="{{hasInfo}}" hint-placeholder-val="{{false}}">
+          <p role="status" style="margin: 0; padding: 12px 16px; border: 1px solid #001e5c; font-size: 14px;">{{info}}</p>
+        </sc-if>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;">
+          <a href="Enlace-Inventario.dc.html" style="font-size: 14px;">Cancelar</a>
+          <div data-tour="enviar" style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button class="btn2" type="button" onClick="{{saveDraft}}">Guardar borrador</button>
+            <a class="btn2" href="Formato-Inventario.dc.html">Vista de impresión</a>
+            <button class="btn" type="button" onClick="{{submit}}">Enviar a aprobación</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{false}}">
+<div class="tour-card {{tourOn}}" style="{{tourPos}}" role="dialog" aria-label="Recorrido guiado">
+  <div class="tc-b">
+    <p class="lbl" style="margin: 0 0 6px; color: #8a5a00;">Recorrido guiado · paso {{tour.n}} de {{tour.total}}</p>
+    <h2 style="margin: 0 0 8px; font-size: 19px; line-height: 25px; font-weight: 700;">{{tour.title}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 21px;">{{tour.text}}</p>
+    <sc-if value="{{tour.demo}}" hint-placeholder-val="{{false}}">
+    <div class="demo" aria-label="Ejemplo de cómo se llena el formulario">
+      <p class="demo-t">Así se llena cada caja del formulario</p>
+      <div class="demo-g">
+        <div class="demo-c"><span class="demo-l">N.º caja</span><span class="demo-v auto">5</span><span class="demo-n">1</span></div>
+        <div class="demo-f">
+          <div class="demo-r demo-h"><span>N.º ampo</span><span>Tipo de expediente</span><span>Período</span><span>Contenido</span><span>Folios</span></div>
+          <div class="demo-r"><span class="demo-v">15<span class="demo-n">2</span></span><span class="demo-v">Correspondencia: Secretaría<span class="demo-n">3</span></span><span class="demo-v">Ene – jun 2025</span><span class="demo-v">Notas enviadas y recibidas<span class="demo-n">4</span></span><span class="demo-v">380</span></div>
+          <div class="demo-r"><span class="demo-v">16</span><span class="demo-v vac">Ej. Actas</span><span class="demo-v vac"></span><span class="demo-v vac"></span><span class="demo-v vac"></span></div>
+        </div>
+      </div>
+      <ol class="demo-k">
+        <li><b>1</b> El número de caja lo pone el sistema.</li>
+        <li><b>2</b> Los ampos siguen su numeración; puede ajustarlos sin repetir.</li>
+        <li><b>3</b> Elija una serie; para precisar use dos puntos.</li>
+        <li><b>4</b> Describa el contenido y anote los folios.</li>
+      </ol>
+      <p class="demo-p">Luego: <b>Guardar borrador</b> o <b>Enviar a aprobación</b> → el Archivo confirma la fecha → imprima, firme y entregue con las cajas.</p>
+    </div>
+    </sc-if>
+    <div class="tour-dots"><sc-for list="{{tour.dots}}" as="d" hint-placeholder-count="5"><span class="{{d.cls}}"></span></sc-for></div>
+  </div>
+  <div class="tc-f">
+    <button class="tc-skip" type="button" onClick="{{tourSkip}}">Omitir recorrido</button>
+    <div style="display: flex; gap: 8px;">
+      <sc-if value="{{tour.hasPrev}}" hint-placeholder-val="{{false}}"><button class="btn2" type="button" onClick="{{tourPrev}}" style="min-height: 38px; padding: 0 14px;">Anterior</button></sc-if>
+      <button class="btn" type="button" onClick="{{tourNext}}" style="min-height: 38px; padding: 0 16px;">{{tour.nextLbl}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{serOpen}}" hint-placeholder-val="{{false}}"><div class="serpop" style="{{serPos}}" role="listbox" aria-label="Series del catálogo">
+  <div class="sp-cols">
+    <div class="sp-col"><p class="sp-h">Específicas · DFI</p><sc-for list="{{serEsp}}" as="o" hint-placeholder-count="3"><button class="sp-o" type="button" onMouseDown="{{o.pick}}">{{o.t}}</button></sc-for><sc-if value="{{serEspNone}}" hint-placeholder-val="{{false}}"><p class="sp-n">Sin coincidencias</p></sc-if></div>
+    <div class="sp-col"><p class="sp-h">Generales</p><sc-for list="{{serGen}}" as="o" hint-placeholder-count="4"><button class="sp-o" type="button" onMouseDown="{{o.pick}}">{{o.t}}</button></sc-for><sc-if value="{{serGenNone}}" hint-placeholder-val="{{false}}"><p class="sp-n">Sin coincidencias</p></sc-if></div>
+  </div>
+  <p class="sp-f">Para más detalle agregue dos puntos después de la serie. Ej.: Correspondencia: Secretaría Ejecutiva</p>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  _tourVals() {
+    const K = 'ugda-t2-enlace-transferencia';
+    const STEPS = [{"at": "pasos", "title": "Cómo funciona", "text": "Una transferencia pasa por estos 5 pasos. Usted hace los dos primeros aquí; el Archivo Central le avisa la fecha de entrega."}, {"at": "form", "title": "Datos generales", "text": "La oficina, el número de transferencia y las firmas se llenan solos. Solo revise la fecha."}, {"at": "tabla", "title": "Cajas y ampos", "text": "El número de caja lo asigna el sistema. Llene cada ampo; en Tipo de expediente elija una serie de la lista y, si necesita precisar, agregue dos puntos y el detalle (por ejemplo, Correspondencia: Secretaría Ejecutiva). Use \"Agregar ampo\" o \"Agregar caja\" si necesita más.", "demo": true}, {"at": "enviar", "title": "Guardar o enviar", "text": "\"Guardar borrador\" para continuar después. \"Vista de impresión\" para imprimir y firmar. \"Enviar a aprobación\" cuando esté completo."}];
+    let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
+    const st = this.state && this.state.tour !== undefined ? this.state.tour : (seen ? -1 : 0);
+    const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tour: -1 }); };
+    const go = (i) => { this.setState({ tour: i }); setTimeout(() => { const el = document.querySelector('[data-tour="' + STEPS[i].at + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 60); };
+    const cur = st >= 0 ? STEPS[st] : null;
+    const posKey = K + ':' + st;
+    if (cur && cur.at !== 'welcome' && this._posKey !== posKey) {
+      this._posKey = posKey; this._pos = '';
+      setTimeout(() => {
+        const el = document.querySelector('[data-tour="' + cur.at + '"]'); const card = document.querySelector('.tour-card');
+        if (!el || !card) return;
+        const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+        const cw = Math.min(cur.demo ? 720 : 380, W - 32); const ch = card.offsetHeight || 260; const g = 14;
+        let top, left;
+        if (r.bottom + g + ch <= H - 8) { top = r.bottom + g; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.top - g - ch >= 8) { top = r.top - g - ch; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.left - g - cw >= 16) { left = r.left - g - cw; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else if (r.right + g + cw <= W - 16) { left = r.right + g; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else { top = Math.max(16, H - ch - 16); left = W - cw - 16; }
+        this._pos = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;right:auto;bottom:auto;width:' + cw + 'px;'; this.forceUpdate();
+      }, 140);
+    }
+    return {
+      tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: cur && cur.demo ? 'on tc-wide' : 'on',
+      tour: cur ? { demo: !!cur.demo, n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
+      tourPrev: () => go(Math.max(0, st - 1)),
+      tourSkip: end,
+      tourRestart: () => { if (STEPS.length) go(0); }
+    };
+  }
+
+  _rol = (() => { try { localStorage.setItem('ugda-rol', 'enlace'); } catch (e) {} })();
+  constructor(p) {
+    super(p);
+    const amp = (n) => ({ n, tipo: '', periodo: '', contenido: '', folios: '', obs: '' });
+    this.state = { fecha: '2026-11-04', cajas: [{ num: 5, ampos: [amp(15), amp(16), amp(17), amp(18), amp(19)] }], sent: false, msg: '', info: '' };
+  }
+  _rv() {
+    const s = this.state;
+    const EXIST_CAJAS = [1, 2, 3, 4];
+    const EXIST_AMPOS = Array.from({ length: 14 }, (_, i) => i + 1);
+    const amp = (n) => ({ n, tipo: '', periodo: '', contenido: '', folios: '', obs: '' });
+    const upd = (fn) => { const c = JSON.parse(JSON.stringify(this.state.cajas)); fn(c); this.setState({ cajas: c, msg: '', info: '' }); };
+    const maxAmpo = () => Math.max(14, ...s.cajas.flatMap((c) => c.ampos.map((a) => Number(a.n) || 0)));
+    const LAST_CAJA = 4;
+    const maxCaja = () => LAST_CAJA + s.cajas.length;
+    const cajaCount = {}; const ampoCount = {};
+    s.cajas.forEach((c) => { cajaCount[c.num] = (cajaCount[c.num] || 0) + 1; c.ampos.forEach((a) => { ampoCount[a.n] = (ampoCount[a.n] || 0) + 1; }); });
+    const cajaBad = (n) => cajaCount[n] > 1 || EXIST_CAJAS.includes(Number(n));
+    const ampoBad = (n) => ampoCount[n] > 1 || EXIST_AMPOS.includes(Number(n));
+    const field = (ci, ai, k) => (e) => { const v = e.target.value; upd((c) => { c[ci].ampos[ai][k] = v; }); };
+    const cajas = s.cajas.map((c, ci) => ({
+      num: LAST_CAJA + ci + 1, err: '', canRemove: s.cajas.length > 1,
+      setNum: (e) => { const v = e.target.value; upd((x) => { x[ci].num = v; }); },
+      remove: () => upd((x) => { x.splice(ci, 1); let n = 15; x.forEach((cj) => cj.ampos.forEach((a) => { a.n = n++; })); }),
+      addAmpo: () => { const n = maxAmpo() + 1; upd((x) => { x[ci].ampos.push(amp(n)); }); },
+      ampos: c.ampos.map((a, ai) => ({
+        ...a, err: ampoBad(a.n) ? 'err' : '',
+        openSer: (e) => { const r = e.target.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight; const l = Math.max(8, Math.min(r.left, W - 488)); const below = H - r.bottom > 300 || r.top < 300; clearTimeout(this._serT); if (this.state.ser && this.state.ser.ci === ci && this.state.ser.ai === ai && this.state.ser.l === l) return; this.setState({ ser: { ci, ai, l, t: below ? r.bottom + 4 : null, b: below ? null : H - r.top + 4, q: '' } }); },
+        typeSer: (e) => { const v = e.target.value; upd((c) => { c[ci].ampos[ai].tipo = v; }); const r = e.target.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, below = H - r.bottom > 300 || r.top < 300; this.setState({ ser: { ci, ai, l: Math.max(8, Math.min(r.left, W - 488)), t: below ? r.bottom + 4 : null, b: below ? null : H - r.top + 4, q: v } }); },
+        setN: field(ci, ai, 'n'), setTipo: field(ci, ai, 'tipo'), setPeriodo: field(ci, ai, 'periodo'),
+        setContenido: field(ci, ai, 'contenido'), setFolios: field(ci, ai, 'folios'), setObs: field(ci, ai, 'obs'),
+        remove: () => upd((x) => { x[ci].ampos.splice(ai, 1); })
+      }))
+    }));
+    const SER_ESP = ['Auditorías internas', 'Conciliaciones bancarias', 'Expedientes de pago', 'Liquidaciones presupuestarias', 'Planillas de remuneraciones', 'Presupuesto'];
+    const SER_GEN = ['Actas', 'Correspondencia', 'Informes de gestión', 'Memorandos'];
+    const sp = s.ser; const q = sp ? String(sp.q || '').split(':')[0].trim().toLowerCase() : '';
+    const pickSer = (n) => (e) => { if (e && e.preventDefault) e.preventDefault(); const cur = sp ? String((s.cajas[sp.ci].ampos[sp.ai] || {}).tipo || '') : ''; const det = cur.indexOf(':') >= 0 ? cur.slice(cur.indexOf(':')) : ''; upd((c) => { c[sp.ci].ampos[sp.ai].tipo = n + det; }); this.setState({ ser: null }); };
+    const serList = (L) => L.filter((x) => !q || x.toLowerCase().indexOf(q) >= 0 || SER_ESP.concat(SER_GEN).some((y) => y.toLowerCase() === q)).map((t) => ({ t, pick: pickSer(t) }));
+    const serEsp = sp ? serList(SER_ESP) : [], serGen = sp ? serList(SER_GEN) : [];
+    if (!this._serScroll) { this._serScroll = true; window.addEventListener('scroll', () => { if (this.state.ser) this.setState({ ser: null }); }, true); }
+    const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const fTxt = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.fecha || ''); return m ? (+m[3]) + ' de ' + MES[+m[2] - 1] + ' de ' + m[1] : (s.fecha || ''); })();
+    const printData = JSON.stringify({ num: 23, unidad: 'Dirección Financiera Institucional', fecha: fTxt, director: 'Lic. Mauricio Henríquez', enlace: 'Karla Patricia Menjívar',
+      rows: s.cajas.flatMap((c, ci) => c.ampos.map((a) => ({ caja: LAST_CAJA + ci + 1, n: a.n, tipo: a.tipo || '', periodo: a.periodo || '', contenido: a.contenido || '', folios: a.folios || '', obs: a.obs || '' }))) });
+    if (this._printData !== printData) { this._printData = printData; try { localStorage.setItem('ugda-print-inv', printData); } catch (e) {} }
+    const filled = s.cajas.flatMap((c) => c.ampos).filter((a) => String(a.tipo).trim());
+    const SERIES = ['Expedientes de pago', 'Planillas de remuneraciones', 'Conciliaciones bancarias', 'Liquidaciones presupuestarias', 'Auditorías internas', 'Presupuesto', 'Informes de gestión', 'Correspondencia', 'Memorandos', 'Actas'];
+    const serieOk = (t) => { const b = String(t || '').split(':')[0].trim().toLowerCase(); return !b || SERIES.some((x) => x.toLowerCase() === b); };
+    const validate = () => {
+      const bs = s.cajas.flatMap((c) => c.ampos).find((a) => String(a.tipo || '').trim() && !serieOk(a.tipo));
+      if (bs) return 'El tipo de expediente del ampo ' + bs.n + ' ("' + bs.tipo + '") debe empezar con una serie del catálogo. Para dar más detalle use dos puntos, por ejemplo: Correspondencia: Secretaría Ejecutiva.';
+      const ba = s.cajas.flatMap((c) => c.ampos).find((a) => ampoBad(a.n));
+      if (ba) return 'El ampo ' + ba.n + ' ya existe o está repetido. Los números de ampo no se pueden repetir.';
+      if (!filled.length) return 'Complete al menos un ampo (tipo de expediente) antes de enviar.';
+      return '';
+    };
+    return {
+      serOpen: !!sp && (serEsp.length + serGen.length > 0 || true), serPos: sp ? 'left:' + sp.l + 'px;' + (sp.t != null ? 'top:' + sp.t + 'px;' : 'bottom:' + sp.b + 'px;') : '',
+      serEsp, serGen, serEspNone: !!sp && !serEsp.length, serGenNone: !!sp && !serGen.length,
+      closeSerSoon: () => { clearTimeout(this._serT); this._serT = setTimeout(() => { if (this.state.ser) this.setState({ ser: null }); }, 150); },
+      serKey: (e) => { if (e.key === 'Escape' || e.key === 'Tab') this.setState({ ser: null }); },
+      lastCaja: LAST_CAJA, firstCaja: LAST_CAJA + 1, firstAmpo: 15,
+      cajas, fecha: s.fecha, sent: s.sent, editing: !s.sent,
+      estadoLbl: s.sent ? 'Enviada a aprobación' : 'Borrador',
+      totCajas: s.cajas.length, totAmpos: filled.length,
+      totFolios: s.cajas.flatMap((c) => c.ampos).reduce((x, a) => x + (Number(a.folios) || 0), 0).toLocaleString('en-US'),
+      msg: s.msg, hasMsg: !!s.msg, info: s.info, hasInfo: !!s.info,
+      setFecha: (e) => this.setState({ fecha: e.target.value }),
+      addCaja: () => { const num = maxCaja() + 1; const n0 = maxAmpo() + 1; upd((x) => { x.push({ num, ampos: [0, 1, 2, 3, 4].map((i) => amp(n0 + i)) }); }); },
+      saveDraft: () => this.setState({ info: 'Borrador guardado. Puede continuar más tarde desde Inventario de la oficina.', msg: '' }),
+      submit: () => { const m = validate(); if (m) this.setState({ msg: m, info: '' }); else this.setState({ sent: true, msg: '', info: '' }); }
+    };
+  }
+}</script>
+</body>
+</html>

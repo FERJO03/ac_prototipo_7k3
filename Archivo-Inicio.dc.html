@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Monitoreo del archivo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;color:#ffffff;text-decoration:none;font-size:15px;border-left:3px solid transparent}
+.nav:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav.on{border-left-color:#ffffff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid #d2d2d2;background:#fff;color:#313945;cursor:pointer;border-radius:0}
+.tab{min-height:44px;padding:0 18px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:14px;color:#313945;cursor:pointer;border-radius:0}
+.tab:hover{border-color:#313945}
+.tab.on{background:#001e5c;border-color:#001e5c;color:#fff}
+.panel{border:1px solid #d2d2d2;background:#fff}
+.est{border:1px solid #d2d2d2;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ana{display:grid;grid-template-columns:22px 1fr 44px;align-items:center;gap:8px;width:100%;min-height:32px;padding:4px 6px;border:1px solid transparent;background:#fff;font:inherit;font-size:12px;color:#313945;text-align:left;cursor:pointer;border-radius:0}
+.ana:hover{border-color:#313945}
+.ana.on{border-color:#001e5c;box-shadow:inset 0 0 0 1px #001e5c}
+.meter{height:10px;background:#ffffff;border:1px solid #313945;position:relative}
+.meter>span{position:absolute;left:0;top:0;bottom:0;background:#001e5c}
+.meter.full>span{background:#231f20}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px;border-bottom:2px solid #313945;white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid #d2d2d2;vertical-align:middle}
+.sel{min-height:44px;padding:0 12px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;border-radius:0}
+.pend{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #d2d2d2;font-size:14px}
+.mini{min-height:36px;padding:0 12px;border:1px solid #001e5c;background:#fff;color:#001e5c;font:inherit;font-size:13px;cursor:pointer;border-radius:0}
+.mini:hover{background:#001e5c;color:#fff}
+.mini.done{border-color:#d2d2d2;color:rgba(49,57,69,.8);cursor:default;background:#fff}
+.rail{flex:0 0 76px;position:relative;z-index:40;background:#001e5c;align-self:stretch}
+.rail-in{position:sticky;top:0;height:100vh;max-height:100vh;width:76px;overflow:hidden auto;background:#001e5c;color:#fff;display:flex;flex-direction:column;gap:32px;padding:32px 0;transition:width .18s ease}
+.rail:hover .rail-in,.rail:focus-within .rail-in{width:272px;box-shadow:8px 0 24px rgba(35,31,32,.18)}
+.rail-top{padding:0 20px;min-height:72px}
+.rail-full{display:none}.rail-mini{display:block}
+.rail:hover .rail-full,.rail:focus-within .rail-full{display:block}.rail:hover .rail-mini,.rail:focus-within .rail-mini{display:none}
+.rail-lbl{opacity:0;transition:opacity .12s}.rail:hover .rail-lbl,.rail:focus-within .rail-lbl{opacity:1}
+.nav{position:relative;white-space:nowrap;padding:0 26px !important;gap:14px !important}.nav svg{flex:none}
+.rail .cnt{position:absolute;left:40px;top:6px;margin:0}.rail:hover .cnt,.rail:focus-within .cnt{position:static;margin-left:auto}
+.inp{min-height:40px;padding:0 10px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;border-radius:0;width:100%}
+.ta{min-height:64px;padding:8px 10px;border:1px solid #313945;font:inherit;font-size:14px;width:100%;resize:vertical}
+.fg{display:flex;flex-direction:column;gap:6px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.st.sin{color:rgba(49,57,69,.8)}.st.sin::before{background:#a7a9ac}
+.st.rev{color:#8a5a00}.st.rev::before{background:#e0a100}
+.st.ok{color:#1e6b34}.st.ok::before{background:#2e8b47}
+.tag{display:inline-block;padding:2px 8px;border:1px solid #313945;font-size:12px;white-space:nowrap}.tag.h{border-style:dashed}
+.tbl tr.row{cursor:pointer}.tbl tr.row:hover td{background:rgba(0,30,92,.04)}.tbl tr.cur td{background:rgba(0,30,92,.06)}.tbl tr.cur td:first-child{box-shadow:inset 3px 0 0 #001e5c}
+.msg-ok{padding:10px 14px;border-left:4px solid #2e8b47;background:rgba(46,139,71,.08);font-size:14px}
+.msg-err{padding:10px 14px;border-left:4px solid #c8372d;background:rgba(200,55,45,.07);font-size:14px;color:#a1261d}
+.note{padding:12px 16px;border:1px dashed #313945;font-size:14px;line-height:21px}
+.amp td{padding:6px}.amp .inp{min-height:34px;font-size:13px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#001e5c;text-decoration:underline;cursor:pointer}
+.prog{height:8px;background:#d2d2d2;position:relative}.prog>span{position:absolute;left:0;top:0;bottom:0;background:#2e8b47}
+details.bell{position:relative}details.bell>summary{list-style:none;position:relative}details.bell>summary::-webkit-details-marker{display:none}details.bell[open]>summary{background:#d2d2d2;border-color:#313945}
+.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0a100;color:#231f20;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.bell-dd{position:absolute;right:0;top:52px;width:340px;z-index:45;background:#fff;border:1px solid #313945;border-top:4px solid #001e5c;padding:12px;box-shadow:0 12px 28px rgba(35,31,32,.16)}
+.bell-it{display:flex;flex-direction:column;gap:2px;padding:10px;border-bottom:1px solid #d2d2d2;color:#313945;text-decoration:none;font-size:14px}.bell-it:hover{background:rgba(0,30,92,.06);color:#001e5c}.bell-it span{font-size:13px;color:rgba(49,57,69,.8)}.bell-it strong{font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.steps li{display:flex;flex-direction:column;gap:8px;font-size:11px;line-height:14px;letter-spacing:.04em}
+.steps .bar{display:block;height:6px;background:#d2d2d2}.steps .done .bar{background:#001e5c}.steps .now .bar{background:#313945}.steps .now{font-weight:600}
+.chk{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:14px;color:#313945;cursor:pointer;text-align:left}
+.chk .bx{width:18px;height:18px;border:1.5px solid #313945;display:grid;place-items:center;font-size:12px;flex:none}.chk.on{border-color:#001e5c;background:rgba(0,30,92,.05)}.chk.on .bx{background:#001e5c;border-color:#001e5c;color:#fff}
+.tf{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}.tf::before{content:"";width:7px;height:7px;border-radius:50%}
+.tf.t-sol{color:#8a5a00}.tf.t-sol::before{background:#e0a100}.tf.t-prog{color:#001e5c}.tf.t-prog::before{background:#001e5c}.tf.t-rec{color:#313945}.tf.t-rec::before{background:#313945}.tf.t-apr{color:#1e6b34}.tf.t-apr::before{background:#2e8b47}
+.kp{background:#fff}.kp:hover{background:rgba(0,30,92,.04)}.kp.on{background:rgba(0,30,92,.08);box-shadow:inset 0 -3px 0 #001e5c}
+.hdr-tabs .tab{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}.hdr-tabs .tab:hover{border-color:#fff}.hdr-tabs .tab.on{background:#fff;border-color:#fff;color:#001e5c;font-weight:600}
+.hint{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#d2d2d2;color:#231f20;font-size:11px;font-weight:700;line-height:1;cursor:pointer;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:'Public Sans',Arial,sans-serif}
+.hint:hover,.hint:focus{background:#313945;color:#fff;outline:none}
+.hint:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:10px 12px;background:#313945;color:#fff;font-size:12.5px;font-weight:400;line-height:18px;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;z-index:80;box-shadow:0 8px 20px rgba(35,31,32,.2)}
+.steps-strip{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border:1px solid #d2d2d2;background:#fff}
+.steps-strip li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;line-height:18px;border-right:1px solid #d2d2d2;color:rgba(49,57,69,.85)}
+.steps-strip li:last-child{border-right:0}
+.steps-strip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #313945;font-weight:700;font-size:12px}
+.steps-strip li.now{background:rgba(0,30,92,.06);color:#001e5c;font-weight:600}.steps-strip li.now .n{background:#001e5c;border-color:#001e5c;color:#fff}
+.empty-guide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 20px}.empty-guide strong{font-weight:600;color:#313945;font-size:15px}
+.tour-at-menu [data-tour="menu"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-nuevo [data-tour="nuevo"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ind [data-tour="ind"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-aviso [data-tour="aviso"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ayuda [data-tour="ayuda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pasos [data-tour="pasos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tabla [data-tour="tabla"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-detalle [data-tour="detalle"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-acciones [data-tour="acciones"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-buscar [data-tour="buscar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-menu .rail-in,.tour-at-ayuda .rail-in{width:272px}.tour-at-menu .rail-lbl,.tour-at-ayuda .rail-lbl{opacity:1}.tour-at-menu .rail-full,.tour-at-ayuda .rail-full{display:block}.tour-at-menu .rail-mini,.tour-at-ayuda .rail-mini{display:none}
+.tour-at-menu [data-tour="menu"],.tour-at-ayuda [data-tour="ayuda"]{box-shadow:none}
+.tour-card{display:none;position:fixed;right:24px;bottom:24px;max-height:calc(100vh - 32px);overflow:auto;animation:tcIn .15s ease-out;z-index:90;width:380px;max-width:calc(100% - 32px);background:#fff;border:1px solid #313945;border-top:5px solid #e0a100;box-shadow:0 16px 40px rgba(35,31,32,.3);font-family:'Public Sans',Arial,sans-serif;color:#313945}.tour-card.on{display:block}@keyframes tcIn{from{opacity:0}to{opacity:1}}
+.tour-card .tc-b{padding:18px 20px 8px}.tour-card .tc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px}
+.tour-dots{display:flex;gap:5px;margin-top:12px}.tour-dots span{width:22px;height:4px;background:#d2d2d2}.tour-dots span.on{background:#001e5c}
+.tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
+
+.tour-at-welcome::before{content:"";position:fixed;inset:0;background:rgba(35,31,32,.5);z-index:85}
+.tour-card.tc-welcome{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:540px;border-top-width:6px}
+.tour-card.tc-welcome h2{font-size:24px !important;line-height:30px !important}
+.tour-card.tc-welcome .tc-b p:last-of-type{font-size:15px !important;line-height:23px !important}
+.kpi{display:block;padding:22px 24px;border-right:1px solid #d2d2d2;color:#313945;text-decoration:none}.kpi:hover{background:rgba(0,30,92,.04);color:#313945}.kv{margin:10px 0 2px;font-size:34px;font-weight:600}
+.todo{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid #d2d2d2;color:#313945;text-decoration:none;font-size:14px}.todo:hover{background:rgba(0,30,92,.04);color:#313945}.todo strong{display:block;font-weight:600}.todo .mut{font-size:13px}
+.sit{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}.sit::before{content:"";width:7px;height:7px;border-radius:50%}.sit.venc{color:#a1261d}.sit.venc::before{background:#c8372d}.sit.pronto{color:#8a5a00}.sit.pronto::before{background:#e0a100}.sit.ok{color:#001e5c}.sit.ok::before{background:#001e5c}
+.ag{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #d2d2d2;font-size:14px}.ag:last-child{border-bottom:0}.ag strong{display:block;font-weight:600}.ag .mut{font-size:13px}.ag-d{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #001e5c;color:#001e5c;font-size:11px;padding:4px}.ag-d strong{font-size:16px}
+.bar{height:8px;background:#d2d2d2;position:relative}.bar>span{position:absolute;left:0;top:0;bottom:0;background:#313945}
+.tour-at-hoy [data-tour="hoy"],.tour-at-agenda [data-tour="agenda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+</style>
+</helmet>
+<div class="{{tourRoot}}" style="min-height: 1100px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <aside class="rail" aria-label="Menú del encargado de archivo" data-tour="menu">
+    <div class="rail-in">
+    <div class="rail-top">
+      <img class="rail-full" src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto;"><img class="rail-mini" src="img/057a508b1d34fc6221d223dc48842844.svg" alt="" style="width: 36px; height: auto;">
+      <div style="height: 1px; background: rgba(210,210,210,.5); margin: 24px 0 16px;"></div>
+      <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Archivo Central · UGDA</p>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
+      <a class="nav on" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
+      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">3</span></a>
+      <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
+      <a class="nav" href="Archivo-Bodega.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"></path></svg><span class="rail-lbl">Bodega y ubicaciones</span></a>
+      <a class="nav" href="Archivo-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario por oficina</span></a>
+      <a class="nav" href="Archivo-Registro.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path><path d="M17 14v4M15 16h4"></path></svg><span class="rail-lbl">Registro de cajas existentes</span></a>
+      <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
+    </nav>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; border-bottom: 1px solid #d2d2d2;">
+      <p class="lbl" style="margin: 0;">Operación de archivo <span class="mut">/ Monitoreo</span></p>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
+        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="bdg">4</span></summary>
+          <div class="bell-dd" role="menu" aria-label="Notificaciones">
+            <p class="lbl" style="margin: 0 4px 8px;">Notificaciones</p>
+            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>3 transferencias en curso</strong><span>1 por programar · 1 programada · 1 por verificar</span></a>
+            <a class="bell-it" href="Archivo-Bodega.dc.html"><strong>3 cajas por ubicar</strong><span>Transferencia N.º 15 · DPMC</span></a>
+            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>2 solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
+            <a class="bell-it" href="Archivo-Registro.dc.html"><strong>Cajas antiguas sin detalle</strong><span>Continúe el registro por caja</span></a>
+          </div>
+        </details>
+        <div style="text-align: right; padding-left: 8px;">
+          <p style="margin: 0; font-size: 15px;">Marta Elena Quintanilla</p>
+          <p class="lbl mut" style="margin: 2px 0 0;">Encargado de archivo</p>
+        </div>
+        <a href="Main.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #d2d2d2; color: #313945; font-size: 13px; text-decoration: none; white-space: nowrap;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</a>
+      </div>
+    </header>
+
+    <div style="padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px; width: 100%;">
+      <section>
+        <p class="lbl" style="margin: 0 0 8px; color: #001e5c;">Archivo Central · {{hoy}}</p>
+        <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">{{saludo}}, Marta</h1>
+        <p class="mut" style="margin: 8px 0 0; font-size: 16px;">Bienvenida a su panel de monitoreo: lo que requiere su atención hoy y el estado general del archivo.</p>
+      </section>
+
+      <section aria-label="Indicadores" data-tour="ind" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: 1px solid #d2d2d2;">
+        <a href="Archivo-Transferencias.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Transferencias en curso</p><p class="kv">3</p><p class="mut" style="margin: 0; font-size: 13px;">1 por programar · 1 programada · 1 por verificar</p></a>
+        <a href="Archivo-Bandeja.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Solicitudes abiertas</p><p class="kv">10</p><p class="mut" style="margin: 0; font-size: 13px;">2 recibidas sin atender</p></a>
+        <a href="Archivo-Bandeja.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Préstamos activos</p><p class="kv">3</p><p style="margin: 0; font-size: 13px; color: #a1261d; font-weight: 600;">1 vencido</p></a>
+        <a href="Archivo-Bodega.dc.html" class="kpi" style="border-right: 0;"><p class="lbl" style="margin: 0;">Bodega</p><p class="kv">{{pct}} %</p><p class="mut" style="margin: 0; font-size: 13px;">{{ocup}} de {{cap}} espacios · {{pend}} cajas por ubicar</p></a>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; align-items: start;">
+        <section class="panel" data-tour="hoy">
+          <div style="padding: 16px 20px; background: #001e5c; color: #fff;"><h2 style="margin: 0; font-size: 20px; font-weight: 600;">Para atender hoy</h2><p style="margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,.85);">Ordenado por urgencia. Haga clic para ir a resolverlo.</p></div>
+          <ul style="list-style: none; margin: 0; padding: 0;">
+            <li><a class="todo" href="Archivo-Bandeja.dc.html"><span class="sit venc">Vencido</span><span><strong>Préstamo SOL-2026-0184 · DFI</strong><span class="mut">Debía devolverse el 14/11/2026 · Caja 2</span></span></a></li>
+            <li><a class="todo" href="Archivo-Transferencias.dc.html"><span class="sit pronto">Por verificar</span><span><strong>Transferencia N.º 15 · DPMC</strong><span class="mut">5 cajas recibidas esperan verificación y aprobación</span></span></a></li>
+            <li><a class="todo" href="Archivo-Transferencias.dc.html"><span class="sit pronto">Por programar</span><span><strong>Transferencia N.º 21 · DRH</strong><span class="mut">Acordar fecha y hora de entrega de 4 cajas</span></span></a></li>
+            <li><a class="todo" href="Archivo-Bandeja.dc.html"><span class="sit ok">Recibida</span><span><strong>2 solicitudes nuevas</strong><span class="mut">Préstamo SOL-2026-0187 (DFI) · Apoyo SOL-2026-0183 (UAIP)</span></span></a></li>
+            <li><a class="todo" href="Archivo-Bodega.dc.html"><span class="sit ok">Bodega</span><span><strong>{{pend}} cajas por ubicar</strong><span class="mut">Asigne estante y anaquel en Bodega y ubicaciones</span></span></a></li>
+          </ul>
+        </section>
+        <section class="panel" data-tour="agenda">
+          <div class="ph" style="padding: 16px 20px; border-bottom: 1px solid #d2d2d2;"><h2 style="margin: 0; font-size: 20px; font-weight: 600;">Próximas entregas y devoluciones</h2></div>
+          <ul style="list-style: none; margin: 0; padding: 0 20px;">
+            <li class="ag"><span class="ag-d"><strong>24/11</strong>mañana · 14:00</span><span><strong>Llegan 2 cajas · UJ</strong><span class="mut">Transferencia N.º 9 · Ricardo Mena Portillo</span></span></li>
+            <li class="ag"><span class="ag-d"><strong>25/11</strong>miércoles</span><span><strong>Devolución avisada · DRH</strong><span class="mut">Préstamo SOL-2026-0176 · Sandra Beatriz Ayala</span></span></li>
+            <li class="ag"><span class="ag-d"><strong>27/11</strong>vence</span><span><strong>Devolución de préstamo · UJ</strong><span class="mut">SOL-2026-0180 · Caja 3, ampo 11</span></span></li>
+          </ul>
+          <div style="padding: 14px 20px; border-top: 1px solid #d2d2d2;">
+            <p class="lbl" style="margin: 0 0 10px;">Ocupación por bodega</p>
+            <sc-for list="{{bods}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 140px 1fr 56px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px;"><span>{{b.nombre}}</span><span class="bar"><span style="{{b.w}}"></span></span><span style="text-align: right;">{{b.pct}} %</span></div></sc-for>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{false}}">
+<div class="tour-card {{tourOn}}" style="{{tourPos}}" role="dialog" aria-label="Recorrido guiado">
+  <div class="tc-b">
+    <p class="lbl" style="margin: 0 0 6px; color: #8a5a00;">Recorrido guiado · paso {{tour.n}} de {{tour.total}}</p>
+    <h2 style="margin: 0 0 8px; font-size: 19px; line-height: 25px; font-weight: 700;">{{tour.title}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 21px;">{{tour.text}}</p>
+    <div class="tour-dots"><sc-for list="{{tour.dots}}" as="d" hint-placeholder-count="5"><span class="{{d.cls}}"></span></sc-for></div>
+  </div>
+  <div class="tc-f">
+    <button class="tc-skip" type="button" onClick="{{tourSkip}}">Omitir recorrido</button>
+    <div style="display: flex; gap: 8px;">
+      <sc-if value="{{tour.hasPrev}}" hint-placeholder-val="{{false}}"><button class="btn2" type="button" onClick="{{tourPrev}}" style="min-height: 38px; padding: 0 14px;">Anterior</button></sc-if>
+      <button class="btn" type="button" onClick="{{tourNext}}" style="min-height: 38px; padding: 0 16px;">{{tour.nextLbl}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const UGDA_KEY = 'ugda-bodega-v3';
+const UGDA_SEED = () => {
+  const A = (n, tipo, periodo, contenido, folios) => ({ n, tipo, periodo, contenido, folios, obs: '' });
+  const c = (ofi, num, bod, est, ana, origen, extra) => ({ ofi, num, bod, est, ana, origen, tr: '', periodo: '', obs: '', ampos: [], st: 'sin', ...(extra || {}) });
+  return {
+    v: 3, cap: 32,
+    estructura: [{ n: 1, nombre: 'Bodega 1', estantes: 12 }, { n: 2, nombre: 'Bodega 2', estantes: 10 }, { n: 3, nombre: 'Bodega 3', estantes: 2 }],
+    cajas: [
+      c('DFI', 1, 1, 4, 'C', 'act', { tr: 'T18', st: 'ok' }),
+      c('DFI', 2, 1, 3, 'B', 'act', { tr: 'T18', st: 'ok' }),
+      c('DFI', 3, 1, 5, 'A', 'act', { tr: 'T22', st: 'ok' }),
+      c('UAIP', 1, 1, 2, 'A', 'ant', { periodo: '2011 – 2012', st: 'ok', ampos: [A(1, 'Solicitudes de información', '2011', 'Solicitudes de acceso y respuestas', 380), A(2, 'Solicitudes de información', '2012', 'Solicitudes de acceso y respuestas', 402), A(3, 'Índices de reserva', '2012', 'Índices de información reservada', 210)] }),
+      c('UAIP', 2, 1, 2, 'A', 'ant', { periodo: '2013 – 2014', st: 'rev', ampos: [A(4, 'Solicitudes de información', '2013', 'Solicitudes de acceso y respuestas', 450)] }),
+      c('UAIP', 3, 1, 2, 'A', 'ant', { periodo: '2015' }),
+      c('UAIP', 4, 1, 2, 'B', 'ant', { obs: 'Rotulación ilegible' }),
+      c('UAIP', 5, 1, 2, 'B', 'ant'),
+      c('UAIP', 6, 1, 2, 'B', 'ant')
+    ],
+    pend: [
+      { ofi: 'DPMC', num: 1, tr: 'T15', desc: 'Ampos 1 a 5 · Proyectos, auditorías, CV' },
+      { ofi: 'DPMC', num: 2, tr: 'T15', desc: 'Ampos 6 a 10 · Informes de gestión' },
+      { ofi: 'DPMC', num: 3, tr: 'T15', desc: 'Ampos 11 a 15 · Correspondencia' },
+      { ofi: 'DFI', num: 4, tr: 'T22', desc: 'Ampos 13 a 14 · Correspondencia, contratos' }
+    ]
+  };
+};
+const ugdaLoad = () => { try { const v = JSON.parse(localStorage.getItem(UGDA_KEY) || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) return v; } catch (e) {} return UGDA_SEED(); };
+const ugdaSave = (d) => { try { localStorage.setItem(UGDA_KEY, JSON.stringify(d)); } catch (e) {} };
+class Component extends DCLogic {
+  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  _tourVals() {
+    const K = 'ugda-t2-encargado';
+    const STEPS = [{"at": "welcome", "title": "¡Bienvenida al Sistema de Gestión Documental!", "text": "Como Encargado del Archivo Central, usted administra la bodega: recibe las transferencias de las oficinas, atiende las solicitudes y préstamos, y mantiene cada caja ubicada y registrada. Este Monitoreo le muestra cada día lo que necesita su atención."}, {"at": "menu", "title": "Su menú de trabajo", "text": "Monitoreo, Transferencias, Solicitudes y préstamos, Bodega, Inventario y Registro de cajas existentes. Pase el mouse sobre la barra para ver los nombres."}, {"at": "ind", "title": "Indicadores", "text": "Transferencias en curso, solicitudes abiertas, préstamos activos y ocupación de la bodega. Haga clic en uno para ir a esa pantalla."}, {"at": "hoy", "title": "Para atender hoy", "text": "Lo urgente primero: préstamos vencidos, transferencias por verificar o programar, solicitudes nuevas y cajas por ubicar."}, {"at": "agenda", "title": "Próximas fechas", "text": "Entregas de transferencias y devoluciones de préstamos de los próximos días, y la ocupación de cada bodega."}, {"at": "ayuda", "title": "¿Dudas? Abra Ayuda", "text": "En Ayuda están todos los procesos paso a paso y el glosario. Desde ahí también puede repetir los recorridos."}];
+    let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
+    const st = this.state && this.state.tour !== undefined ? this.state.tour : (seen ? -1 : 0);
+    const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tour: -1 }); };
+    const go = (i) => { this.setState({ tour: i }); setTimeout(() => { const el = document.querySelector('[data-tour="' + STEPS[i].at + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 60); };
+    const cur = st >= 0 ? STEPS[st] : null;
+    const posKey = K + ':' + st;
+    if (cur && cur.at !== 'welcome' && this._posKey !== posKey) {
+      this._posKey = posKey; this._pos = '';
+      setTimeout(() => {
+        const el = document.querySelector('[data-tour="' + cur.at + '"]'); const card = document.querySelector('.tour-card');
+        if (!el || !card) return;
+        const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+        const cw = Math.min(cur.demo ? 720 : 380, W - 32); const ch = card.offsetHeight || 260; const g = 14;
+        let top, left;
+        if (r.bottom + g + ch <= H - 8) { top = r.bottom + g; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.top - g - ch >= 8) { top = r.top - g - ch; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.left - g - cw >= 16) { left = r.left - g - cw; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else if (r.right + g + cw <= W - 16) { left = r.right + g; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else { top = Math.max(16, H - ch - 16); left = W - cw - 16; }
+        this._pos = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;right:auto;bottom:auto;width:' + cw + 'px;'; this.forceUpdate();
+      }, 140);
+    }
+    return {
+      tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: cur && cur.at === 'welcome' ? 'on tc-welcome' : 'on',
+      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : STEPS[st].at === 'welcome' ? 'Comenzar recorrido' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
+      tourPrev: () => go(Math.max(0, st - 1)),
+      tourSkip: end,
+      tourRestart: () => { if (STEPS.length) go(0); }
+    };
+  }
+
+  _rol = (() => { try { localStorage.setItem('ugda-rol', 'encargado'); } catch (e) {} })();
+  constructor(p) {
+    super(p);
+    this.state = {
+      filtro: 'curso', sel: 21, err: '', obs: '', ok: {}, pf: { fecha: '2026-11-25', hora: '10:00', msg: '' },
+      trs: [
+        { n: 21, ofi: 'DRH', enlace: 'Sandra Beatriz Ayala', cajas: 4, ampos: '31 a 38', solicitada: '18/11/2026', propuesta: '25/11/2026 por la mañana', st: 'sol', fecha: '', hora: '' },
+        { n: 9, ofi: 'UJ', enlace: 'Ricardo Mena Portillo', cajas: 2, ampos: '1 a 3', solicitada: '10/11/2026', propuesta: '24/11/2026', st: 'prog', fecha: '2026-11-24', hora: '14:00' },
+        { n: 15, ofi: 'DPMC', enlace: 'Licda. Ana María Pineda', cajas: 5, ampos: '1 a 15', solicitada: '05/11/2026', propuesta: '12/11/2026', st: 'rec', fecha: '2026-11-12', hora: '09:00' },
+        { n: 12, ofi: 'UACI', enlace: 'Luis Fernando Castro', cajas: 2, ampos: '20 a 21', solicitada: '02/10/2026', propuesta: '09/10/2026', st: 'apr', fecha: '2026-10-09', hora: '10:30' }
+      ]
+    };
+  }
+  _rv() {
+    const db = ugdaLoad(); const CAP = db.cap;
+    const cap = db.estructura.reduce((x, b) => x + b.estantes * 4 * (+b.cap > 0 ? +b.cap : CAP), 0);
+    const ocup = db.cajas.length;
+    const pend = db.pend.filter((p) => !db.cajas.some((c) => c.ofi === p.ofi && c.num === p.num)).length;
+    const h = new Date().getHours();
+    return {
+      hoy: 'Lunes 23 de noviembre de 2026', saludo: h < 12 ? 'Buenos días' : h < 18 ? 'Buenas tardes' : 'Buenas noches',
+      cap: cap.toLocaleString('en-US'), ocup: ocup.toLocaleString('en-US'), pct: cap ? Math.max(1, Math.round((ocup / cap) * 100)) : 0, pend,
+      bods: db.estructura.map((b) => { const o = db.cajas.filter((c) => +c.bod === b.n).length, c2 = b.estantes * 4 * (+b.cap > 0 ? +b.cap : CAP), pc = c2 ? Math.round((o / c2) * 100) : 0; return { nombre: b.nombre || 'Bodega ' + b.n, pct: pc, w: 'width:' + Math.max(pc, o ? 1 : 0) + '%' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

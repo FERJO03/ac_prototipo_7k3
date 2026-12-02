@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Enlace documental — Nueva solicitud</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{display:block;font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;color:#ffffff;text-decoration:none;font-size:15px;border-left:3px solid transparent}
+.nav:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav.on{border-left-color:#ffffff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
+.inp{display:block;width:100%;min-height:48px;margin-top:8px;padding:12px 14px;border:1px solid #313945;border-radius:0;background:#fff;color:#313945;font:inherit;font-size:15px}
+.inp:focus{outline:2px solid #001e5c;outline-offset:2px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:96px;padding:16px;border:1px solid #d2d2d2;background:#fff;color:#313945;font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.opt:hover{border-color:#001e5c}
+.opt.on{border:2px solid #001e5c;padding:15px;box-shadow:inset 0 4px 0 #001e5c}
+.box{display:grid;grid-template-columns:28px 130px 1fr auto;gap:12px;align-items:center;width:100%;min-height:56px;padding:10px 14px;border:0;border-bottom:1px solid #d2d2d2;background:#fff;font:inherit;font-size:14px;color:#313945;text-align:left;cursor:pointer}
+.box:hover{background:rgba(0,30,92,.04)}
+.box.on{background:rgba(0,30,92,.07)}
+.chk{width:20px;height:20px;border:1px solid #313945;display:grid;place-items:center;background:#fff}
+.box.on .chk{background:#001e5c;border-color:#001e5c}
+.amp{display:grid;grid-template-columns:22px 70px 1fr auto;gap:10px;align-items:center;width:100%;min-height:40px;padding:6px 10px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:13px;color:#313945;text-align:left;cursor:pointer;border-radius:0}
+.amp:hover{border-color:#313945}
+.amp.on{border-color:#001e5c;background:rgba(0,30,92,.05)}
+.ck{width:16px;height:16px;border:1px solid #313945;display:grid;place-items:center;background:#fff}
+.amp.on .ck{background:#001e5c;border-color:#001e5c}
+.sec{border:1px solid #d2d2d2;padding:28px;display:flex;flex-direction:column;gap:20px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;background:#001e5c;color:#fff;font-size:13px;margin-right:12px}
+
+.hdbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:13px;letter-spacing:.03em;text-decoration:none;border-radius:0;white-space:nowrap}
+.hdbtn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.hdbtn.alt{background:#fff;color:#001e5c}
+.hdbtn.alt:hover{background:#001e5c;color:#fff}
+.rail{flex:0 0 76px;position:relative;z-index:40;background:#001e5c;align-self:stretch}
+.rail-in{position:sticky;top:0;height:100vh;max-height:100vh;width:76px;overflow:hidden auto;background:#001e5c;color:#fff;display:flex;flex-direction:column;gap:32px;padding:32px 0;transition:width .18s ease}
+.rail:hover .rail-in,.rail:focus-within .rail-in{width:272px;box-shadow:8px 0 24px rgba(35,31,32,.18)}
+.rail-top{padding:0 20px;min-height:72px}
+.rail-full{display:none}.rail-mini{display:block}
+.rail:hover .rail-full,.rail:focus-within .rail-full{display:block}.rail:hover .rail-mini,.rail:focus-within .rail-mini{display:none}
+.rail-lbl{opacity:0;transition:opacity .12s}.rail:hover .rail-lbl,.rail:focus-within .rail-lbl{opacity:1}
+.nav{position:relative;white-space:nowrap;padding:0 26px !important;gap:14px !important}.nav svg{flex:none}
+.hint{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#d2d2d2;color:#231f20;font-size:11px;font-weight:700;line-height:1;cursor:pointer;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:'Public Sans',Arial,sans-serif}
+.hint:hover,.hint:focus{background:#313945;color:#fff;outline:none}
+.hint:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:10px 12px;background:#313945;color:#fff;font-size:12.5px;font-weight:400;line-height:18px;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;z-index:80;box-shadow:0 8px 20px rgba(35,31,32,.2)}
+.steps-strip{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border:1px solid #d2d2d2;background:#fff}
+.steps-strip li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;line-height:18px;border-right:1px solid #d2d2d2;color:rgba(49,57,69,.85)}
+.steps-strip li:last-child{border-right:0}
+.steps-strip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #313945;font-weight:700;font-size:12px}
+.steps-strip li.now{background:rgba(0,30,92,.06);color:#001e5c;font-weight:600}.steps-strip li.now .n{background:#001e5c;border-color:#001e5c;color:#fff}
+.empty-guide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 20px}.empty-guide strong{font-weight:600;color:#313945;font-size:15px}
+.tour-at-menu [data-tour="menu"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-nuevo [data-tour="nuevo"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ind [data-tour="ind"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-aviso [data-tour="aviso"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ayuda [data-tour="ayuda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pasos [data-tour="pasos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tabla [data-tour="tabla"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-detalle [data-tour="detalle"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-acciones [data-tour="acciones"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-buscar [data-tour="buscar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-filtros [data-tour="filtros"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-form [data-tour="form"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-mapa [data-tour="mapa"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pend [data-tour="pend"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso1 [data-tour="paso1"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso2 [data-tour="paso2"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tipos [data-tour="tipos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-enviar [data-tour="enviar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-menu .rail-in,.tour-at-ayuda .rail-in{width:272px}.tour-at-menu .rail-lbl,.tour-at-ayuda .rail-lbl{opacity:1}.tour-at-menu .rail-full,.tour-at-ayuda .rail-full{display:block}.tour-at-menu .rail-mini,.tour-at-ayuda .rail-mini{display:none}
+.tour-at-menu [data-tour="menu"],.tour-at-ayuda [data-tour="ayuda"]{box-shadow:none}
+.tour-card{display:none;position:fixed;right:24px;bottom:24px;max-height:calc(100vh - 32px);overflow:auto;animation:tcIn .15s ease-out;z-index:90;width:380px;max-width:calc(100% - 32px);background:#fff;border:1px solid #313945;border-top:5px solid #e0a100;box-shadow:0 16px 40px rgba(35,31,32,.3);font-family:'Public Sans',Arial,sans-serif;color:#313945}.tour-card.on{display:block}@keyframes tcIn{from{opacity:0}to{opacity:1}}
+.tour-card .tc-b{padding:18px 20px 8px}.tour-card .tc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px}
+.tour-dots{display:flex;gap:5px;margin-top:12px}.tour-dots span{width:22px;height:4px;background:#d2d2d2}.tour-dots span.on{background:#001e5c}
+.tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
+
+.guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+</style>
+</helmet>
+<div class="{{tourRoot}}" style="min-height: 1080px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <aside class="rail" aria-label="Menú del enlace documental">
+    <div class="rail-in">
+    <div class="rail-top">
+      <img class="rail-full" src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto;"><img class="rail-mini" src="img/057a508b1d34fc6221d223dc48842844.svg" alt="" style="width: 36px; height: auto;">
+      <div style="height: 1px; background: rgba(210,210,210,.5); margin: 24px 0 16px;"></div>
+      <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Gestión documental</p>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
+      <a class="nav" href="Enlace.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg><span class="rail-lbl">Resumen</span></a>
+      <a class="nav" href="Enlace-Solicitudes.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Mis solicitudes</span></a>
+      <a class="nav" href="Enlace-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario de la oficina</span></a>
+      <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
+    </nav>
+    <div class="rail-full" style="margin: auto 24px 0; border-top: 1px solid rgba(210,210,210,.5); padding-top: 16px; white-space: nowrap;">
+      <p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #d2d2d2;">Oficina</p>
+      <p style="margin: 6px 0 0; font-size: 15px; line-height: 21px;">Dirección Financiera Institucional</p>
+    </div>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 40px; border-bottom: 1px solid #d2d2d2;">
+      <p class="lbl" style="margin: 0;">DFI <span class="mut">/ Mis solicitudes / Nueva solicitud</span></p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
+        <a class="hdbtn alt" href="Enlace-Transferencia.dc.html"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nueva transferencia</a>
+        <a class="hdbtn" href="Enlace-Solicitud.dc.html"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nueva solicitud</a>
+        <div style="text-align: right; padding-left: 10px; border-left: 1px solid #d2d2d2;">
+          <p style="margin: 0; font-size: 15px;">Karla Patricia Menjívar</p>
+          <p class="lbl mut" style="margin: 2px 0 0;">Enlace documental</p>
+        </div>
+        <a href="Main.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #d2d2d2; color: #313945; font-size: 13px; text-decoration: none; white-space: nowrap;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</a>
+      </div>
+    </header>
+
+    <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+      <section style="padding: 64px 40px; max-width: 760px;">
+        <p class="lbl" style="margin: 0 0 12px; color: #001e5c;">Solicitud registrada</p>
+        <h1 style="margin: 0; font-size: 40px; line-height: 46px; font-weight: 600;">Folio SOL-2026-0188</h1>
+        <div style="height: 1px; background: #d2d2d2; margin: 28px 0;"></div>
+        <p style="margin: 0 0 8px; font-size: 17px; line-height: 27px;">Su solicitud de <strong style="font-weight: 600; color: #001e5c;">{{tipoLabel}}</strong> por {{selCount}} caja(s) y {{ampCount}} ampo(s) fue enviada al Archivo Central y quedó en estado <span style="padding: 2px 8px; border: 1px solid #313945; font-size: 14px;">Recibida</span>.</p>
+        <p class="mut" style="margin: 0 0 32px; font-size: 15px; line-height: 24px;">Recibirá una notificación cuando el encargado de archivo la atienda; también podrá conversar con él desde la solicitud. Puede dar seguimiento por folio desde “Mis solicitudes”.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="btn" href="Enlace-Solicitudes.dc.html">Ir a mis solicitudes</a>
+          <button class="btn2" type="button" onClick="{{reset}}">Crear otra solicitud</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{editing}}" hint-placeholder-val="{{true}}">
+      <div style="padding: 32px 40px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+        <form data-tour="form" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; margin: 0;">
+          <div>
+            <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">Nueva solicitud</h1>
+            <p class="mut" style="margin: 8px 0 0; font-size: 16px;">Pida documentación de su oficina resguardada en el Archivo Central.</p>
+          </div>
+
+          <fieldset data-tour="tipos" class="sec" style="margin: 0;">
+            <legend style="padding: 0 8px; margin-left: -8px; font-size: 20px; display: flex; align-items: center;"><span class="num">1</span>Tipo de solicitud</legend>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;">
+              <sc-for list="{{tipos}}" as="t" hint-placeholder-count="3">
+                <button class="opt {{t.on}}" type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}"><span style="font-size: 16px;">{{t.label}}</span><span class="mut" style="font-size: 13px; line-height: 18px;">{{t.desc}}</span></button>
+              </sc-for>
+            </div>
+          </fieldset>
+
+          <fieldset class="sec" style="margin: 0;">
+            <legend style="padding: 0 8px; margin-left: -8px; font-size: 20px; display: flex; align-items: center;"><span class="num">2</span>Cajas y ampos<span class="hint" tabindex="0" data-tip="Elija la caja y luego los ampos (carpetas) que necesita. Cada caja contiene varios ampos; los ve con su contenido en Inventario de la oficina.">?</span></legend>
+            <p class="mut" style="margin: -8px 0 0; font-size: 14px;">Seleccione la caja y marque los ampos que necesita. Las cajas provienen de los formularios de transferencia de la DFI.</p>
+            <div style="border: 1px solid #d2d2d2; border-bottom: 0;">
+              <sc-for list="{{cajas}}" as="c" hint-placeholder-count="4">
+                <div style="border-bottom: 1px solid #d2d2d2;">
+                  <button class="box {{c.on}}" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="border-bottom: 0;">
+                    <span class="chk" aria-hidden="true"><sc-if value="{{c.sel}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><path d="m5 12 5 5 9-10"></path></svg></sc-if></span>
+                    <span style="font-weight: 600; font-variant-numeric: tabular-nums;">Caja {{c.num}}</span>
+                    <span><span style="display: block;">{{c.tipos}}</span><span class="mut" style="font-size: 13px;">{{c.rango}}</span></span>
+                    <span class="mut" style="font-size: 13px; white-space: nowrap;">{{c.estado}}</span>
+                  </button>
+                  <sc-if value="{{c.sel}}" hint-placeholder-val="{{false}}">
+                    <div style="padding: 0 14px 14px 54px; display: flex; flex-direction: column; gap: 6px;">
+                      <span class="lbl" style="margin: 2px 0 2px;">Ampos de esta caja · {{c.selAmp}} seleccionados</span>
+                      <sc-for list="{{c.ampos}}" as="a" hint-placeholder-count="4">
+                        <button class="amp {{a.on}}" type="button" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}">
+                          <span class="ck" aria-hidden="true"><sc-if value="{{a.sel}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5"><path d="m5 12 5 5 9-10"></path></svg></sc-if></span>
+                          <span style="font-weight: 600;">Ampo {{a.n}}</span>
+                          <span>{{a.tipo}} <span class="mut">· {{a.periodo}}</span></span>
+                          <span class="mut" style="white-space: nowrap; font-variant-numeric: tabular-nums;">{{a.folios}} folios</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </fieldset>
+
+          <fieldset class="sec" style="margin: 0;">
+            <legend style="padding: 0 8px; margin-left: -8px; font-size: 20px; display: flex; align-items: center;"><span class="num">3</span>Detalle</legend>
+            <label><span class="lbl">Asunto</span><input class="inp" value="Expedientes de pago a proveedores, ejercicio 2024"></label>
+            <label><span class="lbl">Justificación</span><textarea class="inp" style="min-height: 110px; resize: vertical;">Atender requerimiento de auditoría de la Corte de Cuentas sobre pagos del primer semestre 2024.</textarea></label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+              <label><span class="lbl">Prioridad</span><select class="inp"><option>Normal</option><option selected>Alta</option><option>Urgente</option><option>Baja</option></select></label>
+              <label><span class="lbl">Fecha requerida</span><input class="inp" type="text" value="06/11/2026"></label>
+              <label><span class="lbl">Contacto</span><input class="inp" type="text" value="Ext. 2214"></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside data-tour="enviar" style="flex: 1 1 320px; min-width: 0; border: 1px solid #313945;">
+          <div style="background: #001e5c; color: #fff; padding: 20px 24px;">
+            <p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #d2d2d2;">Resumen</p>
+            <p style="margin: 6px 0 0; font-size: 22px;">{{tipoLabel}}</p>
+          </div>
+          <dl style="margin: 0; padding: 20px 24px; display: grid; grid-template-columns: 1fr auto; gap: 12px; font-size: 14px; border-bottom: 1px solid #d2d2d2;">
+            <dt class="mut">Oficina</dt><dd style="margin: 0; text-align: right;">DFI</dd>
+            <dt class="mut">Cajas</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums;">{{selCount}}</dd>
+            <dt class="mut">Ampos</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums;">{{ampCount}}</dd>
+            <dt class="mut" style="grid-column: 1 / -1;">Referencia</dt><dd style="margin: -6px 0 0; grid-column: 1 / -1; font-size: 13px; line-height: 19px; white-space: pre-line;">{{refText}}</dd>
+            <dt class="mut">Plazo de préstamo</dt><dd style="margin: 0; text-align: right;">15 días hábiles</dd>
+            <dt class="mut">Atiende</dt><dd style="margin: 0; text-align: right;">Archivo Central</dd>
+          </dl>
+          <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+            <sc-if value="{{noneSel}}" hint-placeholder-val="{{false}}">
+              <p style="margin: 0; padding: 10px 12px; border: 1px dashed #313945; font-size: 13px; line-height: 19px;">Seleccione al menos un ampo para enviar la solicitud.</p>
+            </sc-if>
+            <button class="btn" type="button" onClick="{{submit}}" disabled="{{noneSel}}" style="width: 100%;">Enviar solicitud</button>
+            <a class="btn2" href="Enlace.dc.html" style="width: 100%;">Cancelar</a>
+            <p class="mut" style="margin: 4px 0 0; font-size: 12px; line-height: 18px;">Al enviar, la solicitud queda registrada con folio y fecha en la bitácora del sistema.</p>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+  </main>
+</div>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{false}}">
+<div class="tour-card {{tourOn}}" style="{{tourPos}}" role="dialog" aria-label="Recorrido guiado">
+  <div class="tc-b">
+    <p class="lbl" style="margin: 0 0 6px; color: #8a5a00;">Recorrido guiado · paso {{tour.n}} de {{tour.total}}</p>
+    <h2 style="margin: 0 0 8px; font-size: 19px; line-height: 25px; font-weight: 700;">{{tour.title}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 21px;">{{tour.text}}</p>
+    <div class="tour-dots"><sc-for list="{{tour.dots}}" as="d" hint-placeholder-count="5"><span class="{{d.cls}}"></span></sc-for></div>
+  </div>
+  <div class="tc-f">
+    <button class="tc-skip" type="button" onClick="{{tourSkip}}">Omitir recorrido</button>
+    <div style="display: flex; gap: 8px;">
+      <sc-if value="{{tour.hasPrev}}" hint-placeholder-val="{{false}}"><button class="btn2" type="button" onClick="{{tourPrev}}" style="min-height: 38px; padding: 0 14px;">Anterior</button></sc-if>
+      <button class="btn" type="button" onClick="{{tourNext}}" style="min-height: 38px; padding: 0 16px;">{{tour.nextLbl}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  _tourVals() {
+    const K = 'ugda-t2-enlace-nueva-solicitud';
+    const STEPS = [{"at": "tipos", "title": "1. Elija el tipo", "text": "Apoyo: el Archivo busca la información y se la envía en digital. Revisión: usted va a la bodega. Préstamo: se le entrega la caja por 15 días hábiles."}, {"at": "form", "title": "2. Cajas, ampos y detalle", "text": "Elija la caja y los ampos que necesita y escriba el asunto. Si no sabe qué ampo es, revise primero su Inventario."}, {"at": "enviar", "title": "3. Revise y envíe", "text": "El resumen de la derecha muestra lo que va a pedir. Al enviar, la solicitud aparece en \"Mis solicitudes\" como Recibida."}];
+    let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
+    const st = this.state && this.state.tour !== undefined ? this.state.tour : (seen ? -1 : 0);
+    const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tour: -1 }); };
+    const go = (i) => { this.setState({ tour: i }); setTimeout(() => { const el = document.querySelector('[data-tour="' + STEPS[i].at + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 60); };
+    const cur = st >= 0 ? STEPS[st] : null;
+    const posKey = K + ':' + st;
+    if (cur && cur.at !== 'welcome' && this._posKey !== posKey) {
+      this._posKey = posKey; this._pos = '';
+      setTimeout(() => {
+        const el = document.querySelector('[data-tour="' + cur.at + '"]'); const card = document.querySelector('.tour-card');
+        if (!el || !card) return;
+        const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+        const cw = Math.min(cur.demo ? 720 : 380, W - 32); const ch = card.offsetHeight || 260; const g = 14;
+        let top, left;
+        if (r.bottom + g + ch <= H - 8) { top = r.bottom + g; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.top - g - ch >= 8) { top = r.top - g - ch; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.left - g - cw >= 16) { left = r.left - g - cw; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else if (r.right + g + cw <= W - 16) { left = r.right + g; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else { top = Math.max(16, H - ch - 16); left = W - cw - 16; }
+        this._pos = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;right:auto;bottom:auto;width:' + cw + 'px;'; this.forceUpdate();
+      }, 140);
+    }
+    return {
+      tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: 'on',
+      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
+      tourPrev: () => go(Math.max(0, st - 1)),
+      tourSkip: end,
+      tourRestart: () => { if (STEPS.length) go(0); }
+    };
+  }
+
+  _rol = (() => { try { localStorage.setItem('ugda-rol', 'enlace'); } catch (e) {} })();
+  constructor(p) { super(p); this.state = { tipo: 'prestamo', sel: { '18-1': { 1: true, 2: true } }, sent: false }; }
+  _rv() {
+    const T = [
+      ['apoyo', 'Apoyo', 'Consulta digital: la UGDA busca la información y se la envía'],
+      ['revision', 'Revisión', 'Usted acude a bodega a revisar las cajas'],
+      ['prestamo', 'Préstamo', 'Retiro temporal de cajas a su oficina']
+    ];
+    const tipos = T.map(([id, label, desc]) => ({ label, desc, on: this.state.tipo === id ? 'on' : '', pressed: this.state.tipo === id ? 'true' : 'false', pick: () => this.setState({ tipo: id }) }));
+    const A = (n, tipo, periodo, folios) => ({ n, tipo, periodo, folios });
+    const C = [
+      { tr: 18, num: 1, estado: 'En bodega', ampos: [A(1, 'Expedientes de pago', 'Ene – mar 2024', 480), A(2, 'Expedientes de pago', 'Abr – jun 2024', 510), A(3, 'Conciliaciones bancarias', '2022', 350), A(4, 'Conciliaciones bancarias', '2023', 300), A(5, 'Conciliaciones bancarias', '2024', 510)] },
+      { tr: 18, num: 2, estado: 'En préstamo', ampos: [A(6, 'Planillas de remuneraciones', 'Ene – jun 2021', 420), A(7, 'Planillas de remuneraciones', 'Jul – dic 2021', 400), A(8, 'Liquidaciones presupuestarias', '2023', 390)] },
+      { tr: 22, num: 3, estado: 'En bodega', ampos: [A(9, 'Auditorías internas', '2024', 260), A(10, 'Auditorías internas', '2025', 310), A(11, 'Presupuesto', '2025', 445), A(12, 'Correspondencia', 'Ene – jun 2025', 380)] },
+      { tr: 22, num: 4, estado: 'Por ubicar', ampos: [A(13, 'Correspondencia', 'Jul – dic 2025', 365), A(14, 'Informes de gestión', '2025', 290)] }
+    ];
+    const sel = this.state.sel;
+    const cajas = C.map((c) => {
+      const key = c.tr + '-' + c.num;
+      const picked = sel[key];
+      const isSel = !!picked;
+      const ampos = c.ampos.map((a) => {
+        const on = isSel && !!picked[a.n];
+        return { ...a, sel: on, on: on ? 'on' : '', pressed: on ? 'true' : 'false',
+          pick: () => { const cur = { ...(this.state.sel[key] || {}) }; cur[a.n] = !cur[a.n]; this.setState({ sel: { ...this.state.sel, [key]: cur } }); } };
+      });
+      return {
+        ...c, sel: isSel, on: isSel ? 'on' : '', pressed: isSel ? 'true' : 'false', ampos,
+        tipos: Array.from(new Set(c.ampos.map((a) => a.tipo))).join(', '),
+        rango: 'Ampos ' + c.ampos[0].n + '–' + c.ampos[c.ampos.length - 1].n + ' · Transferencia N.º ' + c.tr,
+        selAmp: ampos.filter((a) => a.sel).length,
+        pick: () => { const next = { ...this.state.sel }; if (next[key]) delete next[key]; else next[key] = {}; this.setState({ sel: next }); }
+      };
+    });
+    const chosen = cajas.filter((c) => c.sel);
+    const selCount = chosen.length;
+    const ampCount = chosen.reduce((x, c) => x + c.selAmp, 0);
+    const refText = chosen.length ? chosen.map((c) => 'Caja ' + c.num + ': ' + (c.selAmp ? 'ampos ' + c.ampos.filter((a) => a.sel).map((a) => a.n).join(', ') : 'sin ampos marcados')).join('\n') : '—';
+    return {
+      tipos, cajas, selCount, ampCount, refText,
+      noneSel: ampCount === 0,
+      tipoLabel: (T.find((t) => t[0] === this.state.tipo) || T[0])[1],
+      sent: this.state.sent, editing: !this.state.sent,
+      submit: () => ampCount && this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false, sel: {} })
+    };
+  }
+}
+</script>
+</body>
+</html>

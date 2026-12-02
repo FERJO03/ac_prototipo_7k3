@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Formulario de inventario de transferencia — Hoja 2</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+*{box-sizing:border-box}
+.t{width:100%;border-collapse:collapse;font-size:10.5px;line-height:13px;table-layout:fixed}
+.t th{background:#d2d2d2;color:#231f20;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:9px;line-height:11px;padding:5px 4px;border:1px solid #313945;text-align:center;vertical-align:middle}
+.t th.grp{background:#313945;color:#ffffff;letter-spacing:.1em}
+.t td{padding:3px 6px;border:1px solid #313945;vertical-align:middle;height:14px}
+.t tr.cx td{border-top:2px solid #313945}
+.c{text-align:center}
+@media print{.noprint{display:none !important}}
+.k{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="position: relative; width: 1056px; min-height: 816px; padding: 28px 44px 24px; background: #ffffff; color: #313945; font-family: 'Public Sans', Arial, sans-serif; display: flex; flex-direction: column; gap: 10px;">
+  <nav class="noprint" aria-label="Vista de impresión" style="position: absolute; top: 4px; left: 44px; right: 44px; display: flex; justify-content: space-between; font-size: 12px;"><a href="Enlace-Transferencia.dc.html" style="color: #001e5c;">← Volver a la transferencia</a><span style="color: rgba(49,57,69,.8);">Vista de impresión · Hoja 2 · esta barra no se imprime</span></nav>
+  <header style="display: grid; grid-template-columns: 240px 1fr 150px; border: 1.5px solid #313945;">
+    <div style="padding: 10px 14px; border-right: 1.5px solid #313945; display: flex; align-items: center;">
+      <img src="img/8ebc31c82398e2f3ebe1522263cb8f2c.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 205px; height: auto; display: block;">
+    </div>
+    <div style="padding: 10px 16px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;">Unidad de Gestión Documental y Archivos</p>
+      <h1 style="margin: 0; font-size: 18px; line-height: 22px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #001e5c;">Formulario de inventario de transferencia</h1>
+    </div>
+    <div style="border-left: 1.5px solid #313945; font-size: 10.5px; display: flex; flex-direction: column;">
+      <p style="margin: 0; padding: 6px 10px; border-bottom: 1px solid #313945; flex: 1;"><span class="k" style="display: block;">Transferencia N.º</span><span style="font-size: 15px; font-weight: 700;">{{d.num}}</span></p>
+      <p style="margin: 0; padding: 6px 10px;"><span class="k">Hoja</span> 2 de 2</p>
+    </div>
+  </header>
+
+  <section style="display: grid; grid-template-columns: 2fr 1fr; border: 1px solid #313945; font-size: 11px;">
+    <p style="margin: 0; padding: 6px 10px; border-right: 1px solid #313945;"><span class="k" style="display: block; margin-bottom: 2px;">Unidad remitente</span>{{d.unidad}}</p>
+    <p style="margin: 0; padding: 6px 10px;"><span class="k" style="display: block; margin-bottom: 2px;">Fecha</span>{{d.fecha}}</p>
+  </section>
+
+  <table class="t" style="table-layout: auto;">
+    <thead>
+      <tr><th class="grp" colspan="2">Localización</th><th class="grp" colspan="5">Descripción del documento</th></tr>
+      <tr><th style="width: 62px;">N.º caja</th><th style="width: 62px;">N.º ampo</th><th style="width: 150px;">Tipo de expediente</th><th style="width: 120px;">Período</th><th>Contenido</th><th style="width: 78px;">N.º páginas / folios</th><th style="width: 150px;">Observaciones</th></tr>
+    </thead>
+    <tbody>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="10"><tr class="{{r.cls}}"><td class="c" style="{{r.cajaSt}}">{{r.caja}}</td><td class="c">{{r.n}}</td><td class="c">{{r.tipo}}</td><td class="c">{{r.periodo}}</td><td>{{r.contenido}}</td><td class="c">{{r.folios}}</td><td>{{r.obs}}</td></tr></sc-for>
+    </tbody>
+  </table>
+
+  <section style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; text-align: center; font-size: 10.5px;"><div><div style="height: 40px; border-bottom: 1px solid #313945;"></div><p style="margin: 6px 0 0; font-weight: 600;">{{d.director}}</p><p style="margin: 2px 0 0;">Director(a)</p><p style="margin: 1px 0 0; color: rgba(49,57,69,.8);">{{d.unidad}}</p></div><div><div style="height: 40px; border-bottom: 1px solid #313945;"></div><p style="margin: 6px 0 0; font-weight: 600;">{{d.enlace}}</p><p style="margin: 2px 0 0;">Enlace documental</p><p style="margin: 1px 0 0; color: rgba(49,57,69,.8);">{{d.unidad}}</p></div><div><div style="height: 40px; border-bottom: 1px solid #313945;"></div><p style="margin: 6px 0 0; font-weight: 600;">Marta Elena Quintanilla</p><p style="margin: 2px 0 0;">Oficial de archivo</p><p style="margin: 1px 0 0; color: rgba(49,57,69,.8);">Encargado del Archivo Central · UGDA</p></div></section>
+  <p style="margin: 0; font-size: 9.5px; line-height: 13px; text-align: center; font-style: italic; font-weight: 600;">Con la firma de este formulario se garantiza que la documentación cumple las normas de limpieza y resguardo de la UGDA. Todo daño provocado por materiales olvidados dentro de los ampos será responsabilidad de la unidad productora o remitente.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1056,"height":816}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this._upd = () => this.forceUpdate(); try { window.addEventListener('storage', this._upd); window.addEventListener('focus', this._upd); } catch (e) {} }
+  renderVals() {
+    let d = null; try { d = JSON.parse(localStorage.getItem('ugda-print-inv') || 'null'); } catch (e) {}
+    if (!d) d = { num: 23, unidad: 'Dirección Financiera Institucional', fecha: '4 de noviembre de 2026', director: 'Lic. Mauricio Henríquez', enlace: 'Karla Patricia Menjívar', rows: [] };
+    const FIRST = 15, MIN = 12;
+    const all = d.rows || [];
+    let rows = all.slice(FIRST);
+    while (rows.length < MIN) rows.push({ caja: '', n: '', tipo: '', periodo: '', contenido: '', folios: '', obs: '' });
+    rows = rows.map((r, i) => { const first = r.caja !== '' && (i === 0 || rows[i - 1].caja !== r.caja); const cont = r.caja !== '' && !first; return { ...r, caja: cont ? '' : r.caja, cls: first && i > 0 ? 'cx' : '', cajaSt: 'font-size: 14px; font-weight: 700;' + (cont ? ' border-top-color: transparent;' : '') + (r.caja !== '' && i + 1 < rows.length && rows[i + 1].caja === r.caja ? ' border-bottom-color: transparent;' : '') }; });
+    return { d, rows };
+  }
+}
+</script>
+</body>
+</html>

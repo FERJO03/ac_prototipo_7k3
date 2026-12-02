@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Solicitudes y préstamos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gobierno/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;font-family:'Public Sans',Arial,sans-serif}
+.ov{display:none;position:fixed;inset:0;z-index:50;background:rgba(35,31,32,.55);align-items:flex-start;justify-content:center;padding-top:160px;font-family:'Public Sans',Arial,sans-serif}.ov.on{display:flex}
+.md{width:500px;max-width:calc(100% - 32px);background:#fff;border-top:4px solid #e0a100;color:#313945}
+.md-h{display:flex;gap:12px;align-items:center;padding:18px 24px 0}
+.md-b{padding:12px 24px 20px;font-size:15px;line-height:22px}
+.md-f{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid #d2d2d2}
+.wicon{flex:none;width:28px;height:28px;border-radius:50%;background:#e0a100;color:#231f20;display:grid;place-items:center;font-weight:700}
+*{box-sizing:border-box}
+a{color:#001e5c}a:hover{color:#313945}
+.lbl{font-size:12px;font-weight:500;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#313945}
+.mut{color:rgba(49,57,69,.8)}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;color:#ffffff;text-decoration:none;font-size:15px;border-left:3px solid transparent}
+.nav:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav.on{border-left-color:#ffffff;background:rgba(255,255,255,.1)}
+.cnt{margin-left:auto;font-size:12px;padding:1px 8px;background:#ffffff;color:#001e5c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #001e5c;background:#001e5c;color:#fff;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#231f20;border-color:#231f20;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid #d2d2d2;background:#fff;color:#313945;cursor:pointer;border-radius:0}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;font-size:12px;line-height:18px;letter-spacing:.04em;border:1px solid #313945;white-space:nowrap;background:#fff;color:#313945}
+.tag.az{background:#001e5c;border-color:#001e5c;color:#fff}
+.tag.gr{background:#d2d2d2;border-color:#d2d2d2;color:#231f20}
+.tag.ds{border-style:dashed;border-width:1.5px}
+.ttab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:84px;padding:14px 18px;border:1px solid #d2d2d2;background:#fff;font:inherit;color:#313945;text-align:left;cursor:pointer;border-radius:0}
+.ttab:hover{border-color:#001e5c}
+.ttab.on{background:#001e5c;border-color:#001e5c;color:#fff}
+.ttab.on .mut{color:#d2d2d2}
+.chip{min-height:36px;padding:0 14px;border:1px solid #d2d2d2;background:#fff;font:inherit;font-size:13px;color:#313945;cursor:pointer;border-radius:0}
+.chip:hover{border-color:#313945}
+.chip.on{border-color:#313945;background:#313945;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;border-bottom:2px solid #313945;white-space:nowrap}
+.tbl td{padding:14px;border-bottom:1px solid #d2d2d2;vertical-align:top}
+.tbl tr.row{cursor:pointer}.tbl tr.row:hover td{background:rgba(0,30,92,.04)}
+.tbl tr.cur td{background:rgba(0,30,92,.06)}
+.tbl tr.cur td:first-child{box-shadow:inset 3px 0 0 #001e5c}
+.lnk{border:0;background:none;padding:0;min-height:24px;font:inherit;font-size:14px;font-weight:600;color:#001e5c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pri{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.sq{width:10px;height:10px;border:1px solid #313945;display:inline-block}
+.panel{border:1px solid #d2d2d2;background:#fff}
+.dl{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;margin:0;font-size:14px}
+.dl dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(49,57,69,.8);padding-top:2px}
+.dl dd{margin:0}
+.sel{min-height:44px;padding:0 12px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;border-radius:0}
+.ta{width:100%;min-height:80px;padding:12px;border:1px solid #313945;font:inherit;font-size:14px;color:#313945;border-radius:0;resize:vertical}
+.msg{padding:12px 14px;border:1px solid #d2d2d2;font-size:14px;line-height:21px}
+.msg.mine{background:rgba(0,30,92,.06);border-color:rgba(0,30,92,.25);margin-left:32px}
+.msg.them{margin-right:32px}
+.rail{flex:0 0 76px;position:relative;z-index:40;background:#001e5c;align-self:stretch}
+.rail-in{position:sticky;top:0;height:100vh;max-height:100vh;width:76px;overflow:hidden auto;background:#001e5c;color:#fff;display:flex;flex-direction:column;gap:32px;padding:32px 0;transition:width .18s ease}
+.rail:hover .rail-in,.rail:focus-within .rail-in{width:272px;box-shadow:8px 0 24px rgba(35,31,32,.18)}
+.rail-top{padding:0 20px;min-height:72px}
+.rail-full{display:none}.rail-mini{display:block}
+.rail:hover .rail-full,.rail:focus-within .rail-full{display:block}.rail:hover .rail-mini,.rail:focus-within .rail-mini{display:none}
+.rail-lbl{opacity:0;transition:opacity .12s}.rail:hover .rail-lbl,.rail:focus-within .rail-lbl{opacity:1}
+.nav{position:relative;white-space:nowrap;padding:0 26px !important;gap:14px !important}.nav svg{flex:none}
+.rail .cnt{position:absolute;left:40px;top:6px;margin:0}.rail:hover .cnt,.rail:focus-within .cnt{position:static;margin-left:auto}
+details.bell{position:relative}details.bell>summary{list-style:none;position:relative}details.bell>summary::-webkit-details-marker{display:none}details.bell[open]>summary{background:#d2d2d2;border-color:#313945}
+.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0a100;color:#231f20;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.bell-dd{position:absolute;right:0;top:52px;width:340px;z-index:45;background:#fff;border:1px solid #313945;border-top:4px solid #001e5c;padding:12px;box-shadow:0 12px 28px rgba(35,31,32,.16)}
+.bell-it{display:flex;flex-direction:column;gap:2px;padding:10px;border-bottom:1px solid #d2d2d2;color:#313945;text-decoration:none;font-size:14px}.bell-it:hover{background:rgba(0,30,92,.06);color:#001e5c}.bell-it span{font-size:13px;color:rgba(49,57,69,.8)}.bell-it strong{font-weight:600}
+.sit{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}.sit::before{content:"";width:7px;height:7px;border-radius:50%}.sit.venc{color:#a1261d}.sit.venc::before{background:#c8372d}.sit.pronto{color:#8a5a00}.sit.pronto::before{background:#e0a100}.sit.ok{color:#1e6b34}.sit.ok::before{background:#2e8b47}
+.lnk{background:none;border:0;padding:0;font:inherit;font-size:14px;color:#001e5c;text-decoration:underline;cursor:pointer}
+.hint{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#d2d2d2;color:#231f20;font-size:11px;font-weight:700;line-height:1;cursor:pointer;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:'Public Sans',Arial,sans-serif}
+.hint:hover,.hint:focus{background:#313945;color:#fff;outline:none}
+.hint:focus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:10px 12px;background:#313945;color:#fff;font-size:12.5px;font-weight:400;line-height:18px;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;z-index:80;box-shadow:0 8px 20px rgba(35,31,32,.2)}
+.steps-strip{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border:1px solid #d2d2d2;background:#fff}
+.steps-strip li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;line-height:18px;border-right:1px solid #d2d2d2;color:rgba(49,57,69,.85)}
+.steps-strip li:last-child{border-right:0}
+.steps-strip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #313945;font-weight:700;font-size:12px}
+.steps-strip li.now{background:rgba(0,30,92,.06);color:#001e5c;font-weight:600}.steps-strip li.now .n{background:#001e5c;border-color:#001e5c;color:#fff}
+.empty-guide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 20px}.empty-guide strong{font-weight:600;color:#313945;font-size:15px}
+.tour-at-menu [data-tour="menu"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-nuevo [data-tour="nuevo"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ind [data-tour="ind"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-aviso [data-tour="aviso"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-ayuda [data-tour="ayuda"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pasos [data-tour="pasos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tabla [data-tour="tabla"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-detalle [data-tour="detalle"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-acciones [data-tour="acciones"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-buscar [data-tour="buscar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-filtros [data-tour="filtros"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-form [data-tour="form"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-mapa [data-tour="mapa"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-pend [data-tour="pend"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso1 [data-tour="paso1"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-paso2 [data-tour="paso2"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-tipos [data-tour="tipos"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-enviar [data-tour="enviar"]{outline:3px solid #e0a100;outline-offset:3px;position:relative;z-index:46;box-shadow:0 0 0 9999px rgba(35,31,32,.28)}
+.tour-at-menu .rail-in,.tour-at-ayuda .rail-in{width:272px}.tour-at-menu .rail-lbl,.tour-at-ayuda .rail-lbl{opacity:1}.tour-at-menu .rail-full,.tour-at-ayuda .rail-full{display:block}.tour-at-menu .rail-mini,.tour-at-ayuda .rail-mini{display:none}
+.tour-at-menu [data-tour="menu"],.tour-at-ayuda [data-tour="ayuda"]{box-shadow:none}
+.tour-card{display:none;position:fixed;right:24px;bottom:24px;max-height:calc(100vh - 32px);overflow:auto;animation:tcIn .15s ease-out;z-index:90;width:380px;max-width:calc(100% - 32px);background:#fff;border:1px solid #313945;border-top:5px solid #e0a100;box-shadow:0 16px 40px rgba(35,31,32,.3);font-family:'Public Sans',Arial,sans-serif;color:#313945}.tour-card.on{display:block}@keyframes tcIn{from{opacity:0}to{opacity:1}}
+.tour-card .tc-b{padding:18px 20px 8px}.tour-card .tc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px}
+.tour-dots{display:flex;gap:5px;margin-top:12px}.tour-dots span{width:22px;height:4px;background:#d2d2d2}.tour-dots span.on{background:#001e5c}
+.tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
+
+.st-help{margin:0;padding:10px 12px;border-left:4px solid #001e5c;background:rgba(0,30,92,.05);font-size:13.5px;line-height:20px}
+.guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+</style>
+</helmet>
+<div class="{{tourRoot}}" style="min-height: 1080px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <aside class="rail" aria-label="Menú del encargado de archivo">
+    <div class="rail-in">
+    <div class="rail-top">
+      <img class="rail-full" src="img/f0f7212a59c92c07dfd444ec79a09a5d.svg" alt="Ministerio de Seguridad Pública y Justicia" style="width: 196px; height: auto;"><img class="rail-mini" src="img/057a508b1d34fc6221d223dc48842844.svg" alt="" style="width: 36px; height: auto;">
+      <div style="height: 1px; background: rgba(210,210,210,.5); margin: 24px 0 16px;"></div>
+      <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Archivo Central · UGDA</p>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
+      <a class="nav" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
+      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">3</span></a>
+      <a class="nav on" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span><span class="cnt">{{openCount}}</span></a>
+      <a class="nav" href="Archivo-Bodega.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"></path></svg><span class="rail-lbl">Bodega y ubicaciones</span></a>
+      <a class="nav" href="Archivo-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario por oficina</span></a>
+      <a class="nav" href="Archivo-Registro.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path><path d="M17 14v4M15 16h4"></path></svg><span class="rail-lbl">Registro de cajas existentes</span></a>
+      <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
+    </nav>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; border-bottom: 1px solid #d2d2d2;">
+      <p class="lbl" style="margin: 0;">Operación de archivo <span class="mut">/ Solicitudes y préstamos</span></p>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
+        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="bdg">4</span></summary>
+          <div class="bell-dd" role="menu" aria-label="Notificaciones">
+            <p class="lbl" style="margin: 0 4px 8px;">Notificaciones</p>
+            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>3 transferencias en curso</strong><span>1 por programar · 1 programada · 1 por verificar</span></a>
+            <a class="bell-it" href="Archivo-Bodega.dc.html"><strong>3 cajas por ubicar</strong><span>Transferencia N.º 15 · DPMC</span></a>
+            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>2 solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
+            <a class="bell-it" href="Archivo-Registro.dc.html"><strong>Cajas antiguas sin detalle</strong><span>Continúe el registro por caja</span></a>
+          </div>
+        </details>
+        <div style="text-align: right; padding-left: 8px;">
+          <p style="margin: 0; font-size: 15px;">Marta Elena Quintanilla</p>
+          <p class="lbl mut" style="margin: 2px 0 0;">Encargado de archivo</p>
+        </div>
+        <a href="Main.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #d2d2d2; color: #313945; font-size: 13px; text-decoration: none; white-space: nowrap;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</a>
+      </div>
+    </header>
+
+    <div style="padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px; width: 100%;">
+      <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+        <div>
+          <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">Solicitudes y préstamos</h1>
+          <p class="mut" style="margin: 8px 0 0; font-size: 16px;">Atienda las solicitudes de apoyo, revisión y préstamo de las oficinas.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;">
+          <div style="position: relative;">
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span class="lbl">Buscar</span><input class="sel" type="search" placeholder="Solicitud, asunto, oficina o enlace" style="width: 280px;" value="{{q}}" onChange="{{setQ}}" onInput="{{setQ}}" autocomplete="off" aria-autocomplete="list"></label>
+            <sc-if value="{{showSug}}" hint-placeholder-val="{{false}}">
+              <div role="listbox" aria-label="Sugerencias" style="position: absolute; top: 100%; left: 0; right: 0; z-index: 5; margin-top: 4px; background: #fff; border: 1px solid #313945; box-shadow: 0 6px 18px rgba(35,31,32,.12);">
+                <p class="mut" style="margin: 0; padding: 8px 12px; font-size: 12px; border-bottom: 1px solid #d2d2d2;">{{sugTitle}}</p>
+                <sc-for list="{{sugs}}" as="g" hint-placeholder-count="4">
+                  <button type="button" role="option" onClick="{{g.pick}}" style="display: block; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid #d2d2d2; background: #fff; font: inherit; font-size: 13px; text-align: left; color: #313945; cursor: pointer;"><span style="font-weight: 600;">{{g.folio}}</span> <span class="mut">· {{g.ofi}}</span><span style="display: block; margin-top: 2px;">{{g.asunto}}</span></button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px;"><span class="lbl">Oficina</span><select class="sel" value="{{ofi}}" onChange="{{setOfi}}"><sc-for list="{{ofiOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></label>
+        </div>
+      </section>
+
+      <div data-tour="tipos" role="tablist" aria-label="Tipo de solicitud" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <sc-for list="{{types}}" as="t" hint-placeholder-count="4">
+          <button class="ttab {{t.on}}" type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">
+            <span style="display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font-size: 17px; font-weight: 600;">{{t.label}}</span><span style="font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums;">{{t.count}}</span></span>
+            <span class="mut" style="font-size: 13px; line-height: 18px;">{{t.desc}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{showLoanAlert}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-left: 4px solid #c8372d; background: rgba(200,55,45,.06); font-size: 14px;">
+          <span><strong style="font-weight: 600;">{{loanAlert}}</strong> · Revise los préstamos activos y registre las devoluciones.</span>
+          <button class="btn2" type="button" onClick="{{goLoans}}" style="min-height: 36px;">Ver préstamos activos</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showApoyos}}" hint-placeholder-val="{{false}}">
+      <section class="panel" aria-label="Registro de apoyos">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px 20px; background: #001e5c; color: #fff;"><div><h2 style="margin: 0; font-size: 20px; font-weight: 600;">Registro de apoyos · {{apoyoCount}}</h2><p style="margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,.85);">Historial de consultas digitales: qué documentos se apoyaron, a qué oficina y cómo se entregaron. Se llena solo con cada solicitud de apoyo.</p></div>
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px;">
+            <label style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #d2d2d2;">Informe mensual</span><select value="{{mes}}" onChange="{{setMes}}" style="min-height: 38px; padding: 0 10px; border: 1px solid #fff; background: #fff; color: #231f20; font: inherit; font-size: 14px;"><sc-for list="{{meses}}" as="m" hint-placeholder-count="2"><option value="{{m.v}}">{{m.l}}</option></sc-for></select></label>
+            <a href="Formato-Apoyos.dc.html" onClick="{{printApoyos}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; background: #fff; color: #001e5c; font-size: 14px; font-weight: 600; text-decoration: none;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"></path></svg>Imprimir informe</a>
+          </div></div>
+        <div style="overflow-x: auto;">
+          <table class="tbl" style="min-width: 860px;">
+            <thead><tr><th>Fecha</th><th>Solicitud</th><th>Oficina · enlace</th><th>Caja</th><th>Documento</th><th>Entrega</th><th>Estado</th></tr></thead>
+            <tbody>
+              <sc-for list="{{apoyos}}" as="a" hint-placeholder-count="3">
+                <tr class="row" onClick="{{a.pick}}"><td style="white-space: nowrap;">{{a.fecha}}</td><td style="font-weight: 600; white-space: nowrap;">{{a.folio}}</td><td><strong style="font-weight: 600;">{{a.ofi}}</strong> <span class="mut">· {{a.quien}}</span></td><td style="white-space: nowrap;">{{a.caja}}</td><td>{{a.asunto}}</td><td class="mut">{{a.entrega}}</td><td><span class="tag {{a.cls}}">{{a.estado}}</span></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{showLoans}}" hint-placeholder-val="{{false}}">
+      <section class="panel" id="prestamos" aria-label="Préstamos activos">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; background: #001e5c; color: #fff;">
+          <div><h2 style="margin: 0; font-size: 20px; font-weight: 600;">Préstamos activos · {{loanCount}}</h2><p style="margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,.85);">Cajas entregadas a las oficinas que aún no se devuelven. Plazo: 15 días hábiles.</p></div>
+        </div>
+        <div style="padding: 14px 20px; border-bottom: 1px solid #d2d2d2;"><ol class="steps-strip" aria-label="Pasos del proceso"><li class=""><span class="n">1</span>Solicitud de préstamo recibida</li><li class=""><span class="n">2</span>Entrega de la caja a la oficina</li><li class="now"><span class="n">3</span>En préstamo · 15 días hábiles</li><li class=""><span class="n">4</span>Registrar devolución</li></ol></div>
+        <div style="overflow-x: auto;">
+          <table class="tbl" style="min-width: 820px;">
+            <thead><tr><th>Solicitud</th><th>Oficina</th><th>Cajas y ampos<span class="hint" tabindex="0" data-tip="Carpeta archivadora (de palanca) donde se guardan los documentos. Cada caja contiene varios ampos y cada ampo tiene un número único dentro de la oficina.">?</span></th><th>Entregado</th><th>Devolución</th><th>Situación<span class="hint" tabindex="0" data-tip="En plazo, por vencer (5 días o menos) o vencido, según la fecha de devolución.">?</span></th><th></th></tr></thead>
+            <tbody>
+              <sc-for list="{{loans}}" as="l" hint-placeholder-count="3">
+                <tr>
+                  <td style="font-weight: 600; white-space: nowrap;">{{l.folio}}</td>
+                  <td><strong style="font-weight: 600;">{{l.ofi}}</strong> <span class="mut">· {{l.quien}}</span></td>
+                  <td>{{l.ref}}</td>
+                  <td style="white-space: nowrap;">{{l.entregado}}</td>
+                  <td style="white-space: nowrap;">{{l.devolucion}}</td>
+                  <td><span class="sit {{l.cls}}">{{l.sit}}</span></td>
+                  <td style="text-align: right; white-space: nowrap;"><button class="lnk" type="button" onClick="{{l.remind}}">Recordar</button><span class="mut"> · </span><button class="lnk" type="button" onClick="{{l.ret}}">Registrar devolución</button></td>
+                </tr>
+              </sc-for>
+              <sc-if value="{{noLoans}}" hint-placeholder-val="{{false}}"><tr><td colspan="7" class="mut" style="text-align: center; padding: 20px;">No hay préstamos activos.</td></tr></sc-if>
+            </tbody>
+          </table>
+        </div>
+        <sc-if value="{{hasLoanMsg}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 0; padding: 12px 20px; border-top: 1px solid #d2d2d2; font-size: 14px;">{{loanMsg}}</p></sc-if>
+      </section>
+      </sc-if>
+
+      <div data-tour="filtros" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;" role="group" aria-label="Filtrar por estado">
+        <span class="lbl" style="margin-right: 4px;">Estado</span>
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+          <button class="chip {{c.on}}" type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}">{{c.label}} ({{c.count}})</button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+        <section data-tour="tabla" class="panel" style="flex: 999 1 560px; min-width: 0;">
+          <div style="overflow-x: auto;">
+            <table class="tbl" style="min-width: 760px;">
+              <thead><tr><th>Solicitud</th><th>Tipo</th><th>Asunto</th><th>Oficina</th><th>Fecha</th><th>Estado<span class="hint" tabindex="0" data-tip="Recibida: llegó al Archivo Central. En proceso: se está atendiendo. En espera: falta algo del enlace. Finalizada: atendida y cerrada.">?</span></th></tr></thead>
+              <tbody>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+                  <tr class="row {{r.rowCls}}" onClick="{{r.pick}}">
+                    <td><button class="lnk" type="button" onClick="{{r.pick}}" aria-label="Ver detalle de {{r.folio}}">{{r.folio}}</button></td>
+                    <td style="white-space: nowrap;">{{r.tipoLabel}}</td>
+                    <td style="max-width: 260px; line-height: 20px;">{{r.asunto}}</td>
+                    <td>{{r.ofi}}</td>
+                    <td style="font-variant-numeric: tabular-nums; white-space: nowrap;">{{r.fecha}}</td>
+                    <td><span class="tag {{r.cls}}">{{r.estado}}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+              <div class="empty-guide"><strong>No hay solicitudes con este filtro.</strong><span class="mut" style="font-size: 14px;">Las solicitudes que envían los enlaces llegan aquí. Cambie el tipo o el estado para ver otras.</span></div>
+            </sc-if>
+          </div>
+        </section>
+
+        <aside data-tour="detalle" class="panel" aria-label="Detalle de la solicitud" style="flex: 1 1 400px; min-width: 0;">
+          <div style="padding: 24px; background: #001e5c; color: #ffffff;">
+            <p style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #ffffff;">Solicitud de {{cur.tipoLower}}</p>
+            <p style="margin: 6px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #ffffff;">{{cur.folio}}</p>
+            <h2 style="margin: 8px 0 0; font-size: 16px; line-height: 24px; font-weight: 400; color: rgba(255,255,255,.9);">{{cur.asunto}}</h2>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 22px;">
+            <ol aria-label="Avance" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;">
+              <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+                <li style="display: flex; flex-direction: column; gap: 8px;">
+                  <span style="{{s.barStyle}}"></span>
+                  <span style="font-size: 11px; line-height: 14px; letter-spacing: .04em; {{s.txtStyle}}">{{s.label}}</span>
+                </li>
+              </sc-for>
+            </ol>
+            <dl class="dl">
+              <dt>Estado</dt><dd><span class="tag {{cur.cls}}">{{cur.estado}}</span></dd>
+              <dt>Oficina</dt><dd>{{cur.ofiNombre}}</dd>
+              <dt>Enlace</dt><dd>{{cur.quien}}</dd>
+              <dt>Fecha</dt><dd style="font-variant-numeric: tabular-nums;">{{cur.fecha}}</dd>
+              <dt>{{cur.extraK}}</dt><dd>{{cur.extraV}}</dd>
+            </dl>
+            <div>
+              <p class="lbl" style="margin: 0 0 8px;">Detalle</p>
+              <p style="margin: 0; font-size: 15px; line-height: 23px;">{{cur.detalle}}</p>
+            </div>
+            <div>
+              <p class="lbl" style="margin: 0 0 8px;">Cajas y ampos solicitados</p>
+              <table class="tbl" style="font-size: 13px;">
+                <thead><tr><th style="padding: 8px 10px;">Caja</th><th style="padding: 8px 10px;">Ampos</th><th style="padding: 8px 10px;">Ubicación topográfica<span class="hint" tabindex="0" data-tip="Lugar exacto de la caja en bodega: bodega, estante y anaquel (A a D).">?</span></th></tr></thead>
+                <tbody>
+                  <sc-for list="{{cur.cajas}}" as="c" hint-placeholder-count="2">
+                    <tr><td style="padding: 10px; font-variant-numeric: tabular-nums; white-space: nowrap;">{{c.id}}</td><td style="padding: 10px;">{{c.ampos}}</td><td style="padding: 10px;">{{c.ubi}}</td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+
+            <section aria-label="Seguimiento" style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #d2d2d2; padding-top: 20px;">
+              <p class="lbl" style="margin: 0;">Seguimiento con el enlace</p>
+              <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+                <div class="msg {{m.cls}}">
+                  <p style="margin: 0 0 4px; font-size: 12px;"><strong style="font-weight: 600;">{{m.autor}}</strong> <span class="mut">· {{m.rol}} · {{m.cuando}}</span></p>
+                  <p style="margin: 0;">{{m.texto}}</p>
+                </div>
+              </sc-for>
+              <sc-if value="{{noMsgs}}" hint-placeholder-val="{{false}}">
+                <p class="mut" style="margin: 0; font-size: 14px;">Aún no hay comentarios en esta solicitud.</p>
+              </sc-if>
+              <label><span class="lbl" style="display: block; margin: 6px 0 8px;">Nuevo comentario</span><textarea class="ta" placeholder="Escriba un mensaje para el enlace documental" value="{{draft}}" onChange="{{setDraft}}"></textarea></label>
+              <div style="display: flex; justify-content: flex-end;"><button class="btn2" type="button" onClick="{{send}}">Enviar comentario</button></div>
+            </section>
+
+            <p class="st-help">{{stHelp}}</p>
+            <sc-for list="{{prints}}" as="pr" hint-placeholder-count="1">
+              <a class="btn2" href="{{pr.href}}" onClick="{{pr.run}}" style="align-self: flex-start;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"></path></svg>{{pr.l}}</a>
+            </sc-for>
+            <sc-if value="{{hasAction}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid #d2d2d2; padding-top: 20px;">
+                <button class="btn" type="button" onClick="{{advance}}" style="flex: 1 1 180px;">{{actionLabel}}</button>
+                <sc-if value="{{canWait}}" hint-placeholder-val="{{false}}">
+                  <button class="btn2" type="button" onClick="{{wait}}" style="flex: 1 1 140px;" title="Detiene la solicitud porque falta algo del enlace">Poner en espera</button>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+<sc-if value="{{confirmOpen}}" hint-placeholder-val="{{false}}">
+<div class="ov {{ovOn}}"><div class="md" role="alertdialog" aria-modal="true" aria-label="Confirmar finalización">
+  <div class="md-h"><span class="wicon" aria-hidden="true">!</span><h2 style="margin: 0; font-size: 20px; font-weight: 600;">{{finTitle}}</h2></div>
+  <div class="md-b">
+    <p style="margin: 0 0 8px;">{{finText}}</p>
+    <p style="margin: 0; color: rgba(49,57,69,.8); font-size: 14px;">{{cur.asunto}} · {{cur.ofi}}</p>
+  </div>
+  <div class="md-f"><button class="btn2" type="button" onClick="{{cancelFin}}">Cancelar</button><button class="btn" type="button" onClick="{{confirmFin}}">{{finBtn}}</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{false}}">
+<div class="tour-card {{tourOn}}" style="{{tourPos}}" role="dialog" aria-label="Recorrido guiado">
+  <div class="tc-b">
+    <p class="lbl" style="margin: 0 0 6px; color: #8a5a00;">Recorrido guiado · paso {{tour.n}} de {{tour.total}}</p>
+    <h2 style="margin: 0 0 8px; font-size: 19px; line-height: 25px; font-weight: 700;">{{tour.title}}</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 21px;">{{tour.text}}</p>
+    <div class="tour-dots"><sc-for list="{{tour.dots}}" as="d" hint-placeholder-count="5"><span class="{{d.cls}}"></span></sc-for></div>
+  </div>
+  <div class="tc-f">
+    <button class="tc-skip" type="button" onClick="{{tourSkip}}">Omitir recorrido</button>
+    <div style="display: flex; gap: 8px;">
+      <sc-if value="{{tour.hasPrev}}" hint-placeholder-val="{{false}}"><button class="btn2" type="button" onClick="{{tourPrev}}" style="min-height: 38px; padding: 0 14px;">Anterior</button></sc-if>
+      <button class="btn" type="button" onClick="{{tourNext}}" style="min-height: 38px; padding: 0 16px;">{{tour.nextLbl}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  _tourVals() {
+    const K = 'ugda-t2-encargado-solicitudes';
+    const STEPS = [{"at": "tipos", "title": "Tipos de solicitud", "text": "Apoyo (consulta digital), Revisión (el enlace viene a bodega) y Préstamo (la caja sale por 15 días hábiles). En Apoyo verá además el Registro de apoyos con su informe mensual, y en Préstamo los préstamos activos con sus vencimientos."}, {"at": "filtros", "title": "Filtrar por estado", "text": "Muestre solo las solicitudes en un estado: recibidas, en proceso, en espera, en préstamo, con devolución avisada o finalizadas."}, {"at": "tabla", "title": "Lista de solicitudes", "text": "Haga clic en cualquier parte de una fila para abrir su detalle."}, {"at": "detalle", "title": "Atender la solicitud", "text": "Siga el botón que corresponde a cada etapa; la línea azul le explica qué significa el estado actual. En préstamos: Preparar, Registrar entrega (imprime el formulario de préstamo) y Registrar devolución (imprime el formulario de devolución). Use el seguimiento para escribirle al enlace."}];
+    let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
+    const st = this.state && this.state.tour !== undefined ? this.state.tour : (seen ? -1 : 0);
+    const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tour: -1 }); };
+    const go = (i) => { this.setState({ tour: i }); setTimeout(() => { const el = document.querySelector('[data-tour="' + STEPS[i].at + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 60); };
+    const cur = st >= 0 ? STEPS[st] : null;
+    const posKey = K + ':' + st;
+    if (cur && cur.at !== 'welcome' && this._posKey !== posKey) {
+      this._posKey = posKey; this._pos = '';
+      setTimeout(() => {
+        const el = document.querySelector('[data-tour="' + cur.at + '"]'); const card = document.querySelector('.tour-card');
+        if (!el || !card) return;
+        const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+        const cw = Math.min(cur.demo ? 720 : 380, W - 32); const ch = card.offsetHeight || 260; const g = 14;
+        let top, left;
+        if (r.bottom + g + ch <= H - 8) { top = r.bottom + g; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.top - g - ch >= 8) { top = r.top - g - ch; left = Math.min(Math.max(16, r.right - cw), W - cw - 16); }
+        else if (r.left - g - cw >= 16) { left = r.left - g - cw; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else if (r.right + g + cw <= W - 16) { left = r.right + g; top = Math.min(Math.max(16, r.top), H - ch - 16); }
+        else { top = Math.max(16, H - ch - 16); left = W - cw - 16; }
+        this._pos = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;right:auto;bottom:auto;width:' + cw + 'px;'; this.forceUpdate();
+      }, 140);
+    }
+    return {
+      tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: 'on',
+      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
+      tourPrev: () => go(Math.max(0, st - 1)),
+      tourSkip: end,
+      tourRestart: () => { if (STEPS.length) go(0); }
+    };
+  }
+
+  _rol = (() => { try { localStorage.setItem('ugda-rol', 'encargado'); } catch (e) {} })();
+  constructor(p) {
+    super(p);
+    this.state = { type: 'todas', st: 'todos', ofi: 'todas', q: '', sel: 'SOL-2026-0187', over: {}, extra: {}, draft: '' };
+  }
+  _rv() {
+    const ST = {
+      recibida: { l: 'Recibida', c: '' },
+      proceso: { l: 'En proceso', c: 'az' },
+      espera: { l: 'En espera', c: 'ds' },
+      entregado: { l: 'En préstamo', c: 'pz' },
+      devolucion: { l: 'Devolución avisada', c: 'ds' },
+      finalizada: { l: 'Finalizada', c: 'gr' }
+    };
+    const TY = {
+      apoyo: { l: 'Apoyo', d: 'Consulta digital. La UGDA busca y envía la información.' },
+      revision: { l: 'Revisión', d: 'El enlace acude a bodega a revisar las cajas.' },
+      prestamo: { l: 'Préstamo', d: 'Retiro temporal de cajas a la oficina.' }
+    };
+    const PRI = { Urgente: 'background:#001e5c;border-color:#001e5c', Alta: 'background:#313945', Normal: 'background:#d2d2d2;border-color:#d2d2d2', Baja: '' };
+    const OF = { DFI: 'Dirección Financiera Institucional', UJ: 'Unidad Jurídica', DRH: 'Dirección de Recursos Humanos', UACI: 'Unidad de Adquisiciones y Contrataciones', DPL: 'Dirección de Planificación', UAIP: 'Unidad de Acceso a la Información Pública', DTI: 'Dirección de Tecnologías de la Información' };
+    const E = (autor, cuando, texto) => ({ autor, rol: 'Enlace documental', cuando, texto, cls: 'them' });
+    const Y = (cuando, texto) => ({ autor: 'Marta Quintanilla', rol: 'Encargado de archivo', cuando, texto, cls: 'mine' });
+    const base = [
+      { folio: 'SOL-2026-0187', tipo: 'prestamo', ofi: 'DFI', quien: 'Karla Patricia Menjívar', asunto: 'Expedientes de pago a proveedores, ejercicio 2024', pri: 'Alta', st: 'recibida', fecha: '03/11/2026', extraK: 'Devolución', extraV: '24/11/2026 (15 días hábiles)', detalle: 'Se requieren los expedientes de pago de enero a junio 2024 para atender la auditoría de la Corte de Cuentas.', cajas: [{ id: 'Caja 1', ampos: '1, 2', ubi: 'Bodega 1 · Estante 04 · Anaquel C' }], msgs: [] },
+      { folio: 'SOL-2026-0186', tipo: 'apoyo', ofi: 'UJ', quien: 'Ricardo Mena Portillo', asunto: 'Copia digital de convenios con municipalidades 2019–2021', pri: 'Normal', st: 'proceso', fecha: '02/11/2026', extraK: 'Entrega', extraV: 'Copia digital por correo institucional', detalle: 'Necesitamos los convenios firmados con municipalidades entre 2019 y 2021 en formato PDF.', cajas: [{ id: 'UJ-0088', ubi: 'Bodega 2 · Estante 11 · Anaquel A' }], msgs: [E('Ricardo Mena', '02/11 10:15', 'Si es posible, priorizar los convenios de 2021.'), Y('02/11 11:02', 'Recibido. Ya ubicamos la caja; el escaneo estará listo el jueves.')] },
+      { folio: 'SOL-2026-0185', tipo: 'revision', ofi: 'DRH', quien: 'Sandra Beatriz Ayala', asunto: 'Revisión de expedientes de personal cesado 2010–2014', pri: 'Normal', st: 'espera', fecha: '30/10/2026', extraK: 'Visita a bodega', extraV: 'Por confirmar', detalle: 'El enlace revisará en bodega los expedientes para verificar documentos de prestaciones.', cajas: [{ id: 'DRH-0301', ubi: 'Bodega 1 · Estante 10 · Anaquel A' }, { id: 'DRH-0302', ubi: 'Bodega 1 · Estante 10 · Anaquel A' }], msgs: [Y('31/10 09:40', 'Propongo la visita el jueves 6/11 a las 9:00. ¿Le funciona?'), E('Sandra Ayala', '31/10 14:20', 'Debo confirmarlo con mi jefatura, le aviso el lunes.')] },
+      { folio: 'SOL-2026-0184', tipo: 'prestamo', ofi: 'DFI', quien: 'Karla Patricia Menjívar', asunto: 'Liquidaciones presupuestarias 2023', pri: 'Urgente', st: 'proceso', fecha: '29/10/2026', extraK: 'Devolución', extraV: '14/11/2026', detalle: 'Préstamo por 15 días hábiles para el cierre contable del ejercicio.', cajas: [{ id: 'Caja 2', ampos: 'Completa', ubi: 'Bodega 1 · Estante 03 · Anaquel B' }], msgs: [Y('29/10 15:00', 'La caja fue entregada a su oficina. Recuerde la devolución el 14/11.')] },
+      { folio: 'SOL-2026-0183', tipo: 'apoyo', ofi: 'UAIP', quien: 'Óscar Armando Flores', asunto: 'Resolución de acceso a la información REF-112/2021', pri: 'Alta', st: 'recibida', fecha: '28/10/2026', extraK: 'Entrega', extraV: 'Copia digital por correo institucional', detalle: 'Se requiere copia de la resolución y su notificación para responder un recurso.', cajas: [{ id: 'UAIP-0032', ubi: 'Bodega 1 · Estante 12 · Anaquel B' }], msgs: [] },
+      { folio: 'SOL-2026-0182', tipo: 'prestamo', ofi: 'UACI', quien: 'Luis Fernando Castro', asunto: 'Proceso de licitación LP-07/2022', pri: 'Alta', st: 'espera', fecha: '26/10/2026', extraK: 'Devolución', extraV: 'Pendiente de entrega', detalle: 'Expediente completo del proceso LP-07/2022 para respuesta a recurso de revisión.', cajas: [{ id: 'UACI-0211', ubi: 'Bodega 2 · Estante 07 · Anaquel D' }, { id: 'UACI-0212', ubi: 'Bodega 2 · Estante 07 · Anaquel D' }], msgs: [Y('27/10 08:30', 'Para entregar las cajas necesitamos el visto bueno de la jefatura de UACI.')] },
+      { folio: 'SOL-2026-0181', tipo: 'revision', ofi: 'DFI', quien: 'Karla Patricia Menjívar', asunto: 'Revisión de conciliaciones bancarias 2022–2023', pri: 'Normal', st: 'espera', fecha: '20/10/2026', extraK: 'Visita a bodega', extraV: 'Por confirmar', detalle: 'El enlace revisará en bodega las conciliaciones para atender la auditoría externa.', cajas: [{ id: 'Caja 1', ampos: '3, 4', ubi: 'Bodega 1 · Estante 04 · Anaquel C' }], msgs: [Y('20/11 09:40', 'Propongo la visita el jueves 26/11 a las 9:00. ¿Le funciona?')] },
+      { folio: 'SOL-2026-0180', tipo: 'prestamo', ofi: 'UJ', quien: 'Ricardo Mena Portillo', asunto: 'Expediente judicial REF-45/2018', pri: 'Alta', st: 'proceso', fecha: '04/11/2026', extraK: 'Devolución', extraV: '27/11/2026', detalle: 'Préstamo para preparar la audiencia del caso REF-45/2018.', cajas: [{ id: 'Caja 3', ampos: 'Ampo 11', ubi: 'Bodega 1 · Estante 06 · Anaquel A' }], msgs: [Y('06/11 10:30', 'El ampo fue entregado a su oficina. Recuerde la devolución el 27/11.')] },
+      { folio: 'SOL-2026-0179', tipo: 'revision', ofi: 'DPL', quien: 'Ana Lucía Guzmán', asunto: 'Planes operativos anuales 2018–2020', pri: 'Baja', st: 'proceso', fecha: '21/10/2026', extraK: 'Visita a bodega', extraV: '05/11/2026 · 10:00', detalle: 'Revisión en bodega de los POA para el informe quinquenal.', cajas: [{ id: 'DPL-0054', ubi: 'Bodega 1 · Estante 09 · Anaquel A' }], msgs: [] },
+      { folio: 'SOL-2026-0176', tipo: 'prestamo', ofi: 'DRH', quien: 'Sandra Beatriz Ayala', asunto: 'Expedientes de personal 2015–2016', pri: 'Normal', st: 'proceso', fecha: '10/11/2026', extraK: 'Devolución', extraV: '03/12/2026', detalle: 'Préstamo para actualizar historiales laborales del personal.', cajas: [{ id: 'Caja 1', ampos: 'Ampos 1, 2', ubi: 'Bodega 2 · Estante 02 · Anaquel C' }], msgs: [Y('12/11 09:15', 'Los ampos fueron entregados a su oficina. Recuerde la devolución el 03/12.')] },
+      { folio: 'SOL-2026-0175', tipo: 'prestamo', ofi: 'UAIP', quien: 'Óscar Armando Flores', asunto: 'Índices de información reservada 2020–2022', pri: 'Normal', st: 'finalizada', fecha: '14/10/2026', extraK: 'Devolución', extraV: 'Devuelta el 27/10/2026', detalle: 'Préstamo finalizado con devolución completa y verificada.', cajas: [{ id: 'UAIP-0035', ubi: 'Bodega 1 · Estante 12 · Anaquel C' }], msgs: [] },
+      { folio: 'SOL-2026-0170', tipo: 'apoyo', ofi: 'DTI', quien: 'Elena María Rivas', asunto: 'Copia de contratos de licenciamiento 2017', pri: 'Normal', st: 'finalizada', fecha: '09/10/2026', extraK: 'Entrega', extraV: 'Enviada el 12/10/2026', detalle: 'Se enviaron 3 contratos digitalizados al correo del enlace.', cajas: [{ id: 'UACI-0198', ubi: 'Bodega 2 · Estante 06 · Anaquel B' }], msgs: [] }
+    ];
+    const s = this.state;
+    const LI = {
+      'SOL-2026-0184': { st: 'entregado', entregado: '31/10/2026', devolucion: '14/11/2026', dias: -9 },
+      'SOL-2026-0180': { st: 'entregado', entregado: '06/11/2026', devolucion: '27/11/2026', dias: 4 },
+      'SOL-2026-0176': { st: 'devolucion', entregado: '12/11/2026', devolucion: '03/12/2026', dias: 10, aviso: 'El enlace llevará la caja el 25/11/2026' }
+    };
+    const info = (f) => (s.deliv || {})[f] || LI[f] || null;
+    const all = base.map((r) => {
+      const li = info(r.folio); const st = s.over[r.folio] || (li && li.st) || r.st;
+      const ex = r.tipo === 'prestamo' && li && st !== 'recibida' && st !== 'proceso' ? { extraK: 'Préstamo', extraV: 'Entregado el ' + li.entregado + ' · devolver antes del ' + li.devolucion } : {};
+      return { ...r, ...ex, st, msgs: r.msgs.concat(s.extra[r.folio] || []) };
+    });
+    const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ\- ]/g, ' ');
+    const lev = (a, b) => {
+      if (Math.abs(a.length - b.length) > 2) return 3;
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return d[a.length][b.length];
+    };
+    const qn = norm(s.q).trim();
+    const qWords = qn.split(/\s+/).filter(Boolean);
+    const score = (r) => {
+      if (!qWords.length) return 1;
+      const text = norm(r.folio + ' ' + r.asunto + ' ' + r.ofi + ' ' + OF[r.ofi] + ' ' + r.quien + ' ' + r.tipo);
+      const words = text.split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const w of qWords) {
+        if (text.includes(w)) { total += 2; continue; }
+        const tol = w.length >= 7 ? 2 : w.length >= 3 ? 1 : 0;
+        const hit = words.some((x) => lev(w, x.slice(0, Math.max(w.length, Math.min(x.length, w.length + 1)))) <= tol || lev(w, x) <= tol);
+        if (!hit) return 0;
+        total += 1;
+      }
+      return total;
+    };
+    const q = qn;
+    const matchOfi = (r) => s.ofi === 'todas' || r.ofi === s.ofi;
+    const matchQ = (r) => !q || score(r) > 0;
+    const pool = all.filter((r) => matchOfi(r) && matchQ(r));
+    const byType = pool.filter((r) => s.type === 'todas' || r.tipo === s.type);
+    const ofiOpts = [{ v: 'todas', l: 'Todas las oficinas' }].concat(Object.keys(OF).filter((k) => all.some((r) => r.ofi === k)).map((k) => ({ v: k, l: k + ' · ' + OF[k] })));
+    const open = (r) => r.st !== 'finalizada';
+    const types = [['todas', 'Todas', 'Solicitudes de todas las oficinas.']].concat(Object.keys(TY).map((k) => [k, 'Solicitudes de ' + TY[k].l.toLowerCase(), TY[k].d])).map(([id, label, desc]) => ({
+      label, desc,
+      count: pool.filter((r) => (id === 'todas' || r.tipo === id) && open(r)).length,
+      on: s.type === id ? 'on' : '', sel: s.type === id ? 'true' : 'false',
+      pick: () => this.setState({ type: id })
+    }));
+    const chips = [['todos', 'Todos']].concat(Object.keys(ST).map((k) => [k, ST[k].l])).map(([id, label]) => ({
+      label, count: byType.filter((r) => id === 'todos' || r.st === id).length,
+      on: s.st === id ? 'on' : '', sel: s.st === id ? 'true' : 'false',
+      pick: () => this.setState({ st: id })
+    }));
+    const deco = (r) => ({
+      ...r, estado: ST[r.st].l, cls: ST[r.st].c, priStyle: PRI[r.pri], ofiNombre: OF[r.ofi],
+      tipoLabel: TY[r.tipo].l, tipoLower: TY[r.tipo].l.toLowerCase(), cajas: r.cajas.map((c) => ({ ...c, ampos: c.ampos || 'Todos' })),
+      rowCls: r.folio === s.sel ? 'cur' : '',
+      pick: () => this.setState({ sel: r.folio, draft: '' })
+    });
+    const rows = byType.filter((r) => s.st === 'todos' || r.st === s.st).map(deco);
+    const cur = deco(all.find((r) => r.folio === s.sel) || all[0]);
+    const isLoan = cur.tipo === 'prestamo';
+    const LBL = isLoan ? ['Recibida', 'En preparación', 'En préstamo', 'Devuelta y finalizada'] : ['Recibida', 'En proceso', 'Finalizada'];
+    const POS = isLoan ? { recibida: 0, proceso: 1, espera: 1, entregado: 2, devolucion: 2, finalizada: 3 } : { recibida: 0, proceso: 1, espera: 1, finalizada: 2 };
+    const idx = POS[cur.st] || 0; const done = cur.st === 'finalizada';
+    const steps = LBL.map((label, i) => ({
+      label: i === idx && cur.st === 'espera' ? label + ' · en espera' : i === idx && cur.st === 'devolucion' ? label + ' · devolución avisada' : label,
+      barStyle: 'display:block;height:6px;background:' + (i < idx || done ? '#001e5c' : i === idx ? (cur.st === 'espera' ? 'repeating-linear-gradient(90deg,#313945 0 6px,transparent 6px 10px)' : '#313945') : '#d2d2d2'),
+      txtStyle: i === idx ? 'color:#313945;font-weight:600' : 'color:rgba(49,57,69,.8)'
+    }));
+    const NEXT = isLoan
+      ? { recibida: ['Preparar préstamo', 'proceso'], proceso: ['Registrar entrega de cajas', 'entregado'], espera: ['Reanudar atención', 'proceso'], entregado: ['Registrar devolución', 'finalizada'], devolucion: ['Registrar devolución recibida', 'finalizada'] }
+      : { recibida: ['Iniciar atención', 'proceso'], proceso: ['Finalizar solicitud', 'finalizada'], espera: ['Reanudar atención', 'proceso'] };
+    const HELP = {
+      recibida: isLoan ? 'La solicitud llegó. Pulse "Preparar préstamo" cuando empiece a buscar las cajas en bodega.' : 'La solicitud llegó. Pulse "Iniciar atención" cuando empiece a trabajarla.',
+      proceso: isLoan ? 'Está preparando las cajas. Cuando las entregue al enlace, pulse "Registrar entrega de cajas": ahí empieza a contar el plazo de 15 días hábiles y podrá imprimir el formulario de préstamo.' : 'Está atendiendo la solicitud. Al terminar, pulse "Finalizar solicitud".',
+      espera: 'Detenida porque falta algo del enlace (un dato, una fecha o una autorización). Indíquele qué falta en el seguimiento y pulse "Reanudar atención" cuando responda.',
+      entregado: 'Las cajas están en la oficina del enlace. Cuando las devuelva, revise que estén completas y pulse "Registrar devolución".',
+      devolucion: 'El enlace avisó que devolverá las cajas. Al recibirlas, revíselas y pulse "Registrar devolución recibida".',
+      finalizada: cur.tipo === 'apoyo' ? 'Apoyo atendido. Quedó anotado en el Registro de apoyos (pestaña Solicitudes de apoyo).' : cur.tipo === 'revision' ? 'Revisión finalizada. Imprima el formulario de revisión en sitio para firmas.' : 'Préstamo devuelto. Imprima el formulario de devolución para firmas.'
+    };
+    const nx = NEXT[cur.st];
+    const setSt = (v) => this.setState({ over: { ...s.over, [cur.folio]: v } });
+    const LO = all.filter((r) => r.tipo === 'prestamo' && (r.st === 'entregado' || r.st === 'devolucion')).map((r) => {
+      const li = info(r.folio) || {}; return { folio: r.folio, ofi: r.ofi, quien: r.quien, ref: r.cajas.map((c) => c.id + (c.ampos ? ' · ' + (/^[0-9]/.test(c.ampos) ? 'ampos ' + c.ampos : c.ampos.toLowerCase()) : '')).join(', '), entregado: li.entregado, devolucion: li.devolucion, dias: li.dias, st: r.st, aviso: li.aviso || 'El enlace avisó que devolverá las cajas' };
+    });
+    const venc = LO.filter((l) => l.dias < 0).length;
+    const loans = LO.map((l) => ({ ...l, cls: l.st === 'devolucion' ? 'pronto' : l.dias < 0 ? 'venc' : l.dias <= 5 ? 'pronto' : 'ok',
+      sit: l.st === 'devolucion' ? l.aviso : l.dias < 0 ? 'Vencido hace ' + -l.dias + ' días' : l.dias <= 5 ? 'Vence en ' + l.dias + ' días' : 'En plazo · ' + l.dias + ' días',
+      remind: () => this.setState({ loanMsg: 'Recordatorio de devolución enviado a ' + l.quien + ' (' + l.folio + ').' }),
+      ret: () => this.setState({ sel: l.folio, confirmOpen: true }) }));
+    return {
+      showApoyos: s.type === 'apoyo',
+      apoyos: all.filter((r) => r.tipo === 'apoyo').map((r) => ({ fecha: r.fecha, folio: r.folio, ofi: r.ofi, quien: r.quien, asunto: r.asunto, caja: r.cajas.map((c) => c.id + (c.ampos ? ' · ' + c.ampos : '')).join(', '), entrega: r.st === 'finalizada' ? r.extraV : 'Pendiente', estado: ST[r.st].l, cls: ST[r.st].c, pick: () => this.setState({ sel: r.folio, draft: '' }) })),
+      apoyoCount: all.filter((r) => r.tipo === 'apoyo').length,
+      ...(() => {
+        const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        const ap = all.filter((r) => r.tipo === 'apoyo');
+        const key = (f) => f.slice(6, 10) + '-' + f.slice(3, 5);
+        const ks = Array.from(new Set(ap.map((r) => key(r.fecha)))).sort().reverse();
+        const lbl = (k) => MES[+k.slice(5) - 1].replace(/^./, (c) => c.toUpperCase()) + ' ' + k.slice(0, 4);
+        const mes = s.mes || ks[0] || '';
+        return {
+          meses: ks.map((k) => ({ v: k, l: lbl(k) })), mes,
+          setMes: (e) => this.setState({ mes: e.target.value }),
+          printApoyos: () => { const rs = ap.filter((r) => key(r.fecha) === mes).sort((a, b) => a.fecha.localeCompare(b.fecha));
+            try { localStorage.setItem('ugda-print-apoyos', JSON.stringify({ mes: lbl(mes), rows: rs.map((r) => ({ fecha: r.fecha, folio: r.folio, ofi: r.ofi, asunto: r.asunto, estado: ST[r.st].l })) })); } catch (e) {} }
+        };
+      })(),
+      loans, loanCount: LO.length, noLoans: LO.length === 0, showLoans: s.type === 'prestamo',
+      showLoanAlert: s.type !== 'prestamo' && venc > 0, loanAlert: venc + (venc === 1 ? ' préstamo vencido' : ' préstamos vencidos'),
+      goLoans: () => this.setState({ type: 'prestamo' }),
+      hasLoanMsg: !!s.loanMsg, loanMsg: s.loanMsg || '',
+      types, chips, rows, cur, steps, ofiOpts, ofi: s.ofi, q: s.q,
+      showSug: !!q && s.sugOpen !== false,
+      sugTitle: pool.length ? 'Coincidencias (' + pool.length + ')' + (pool.some((r) => !norm(r.folio + ' ' + r.asunto + ' ' + r.ofi + ' ' + OF[r.ofi] + ' ' + r.quien + ' ' + r.tipo).includes(q)) ? ' · incluye resultados parecidos' : '') : 'Sin coincidencias. Revise la escritura o pruebe con otra palabra.',
+      sugs: pool.slice().sort((a, b) => score(b) - score(a)).slice(0, 5).map((r) => ({ folio: r.folio, ofi: r.ofi, asunto: r.asunto, pick: () => this.setState({ sel: r.folio, sugOpen: false, draft: '' }) })),
+      setOfi: (e) => this.setState({ ofi: e.target.value }),
+      setQ: (e) => this.setState({ q: e.target.value, sugOpen: true }),
+      msgs: cur.msgs, noMsgs: cur.msgs.length === 0,
+      draft: s.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => {
+        const t = (this.state.draft || '').trim();
+        if (!t) return;
+        const list = (this.state.extra[cur.folio] || []).concat([{ autor: 'Marta Quintanilla', rol: 'Encargado de archivo', cuando: 'Ahora', texto: t, cls: 'mine' }]);
+        this.setState({ extra: { ...this.state.extra, [cur.folio]: list }, draft: '' });
+      },
+      empty: rows.length === 0,
+      openCount: all.filter(open).length,
+      hasAction: !!nx,
+      actionLabel: nx ? nx[0] : '',
+      canWait: cur.st === 'proceso' || cur.st === 'recibida',
+      stHelp: HELP[cur.st] || '', isFinal: cur.st === 'finalizada',
+      finTitle: isLoan ? '¿Registrar la devolución de ' + cur.folio + '?' : '¿Finalizar la solicitud ' + cur.folio + '?',
+      finText: isLoan ? 'Confirme que recibió la caja y que sus ampos regresaron completos. La solicitud se finalizará y la caja vuelve a quedar disponible en bodega.' : 'Una vez finalizada, la solicitud se cierra y no se puede volver a abrir ni cambiar su estado.',
+      finBtn: isLoan ? 'Sí, registrar devolución' : 'Sí, finalizar',
+      prints: (() => {
+        const li = info(cur.folio) || {};
+        const FILE = { prestamo: 'Formato-Prestamo.dc.html', devolucion: 'Formato-Devolucion.dc.html', revision: 'Formato-Revision.dc.html' };
+        const mk = (form, l) => ({ l, href: FILE[form], run: () => { try { localStorage.setItem('ugda-print-' + form, JSON.stringify({ form, folio: cur.folio, ofi: cur.ofiNombre, ofiCorta: cur.ofi, quien: cur.quien, fecha: '23 de noviembre de 2026', limite: li.devolucion || '', items: cur.cajas.map((c) => ({ caja: String(c.id).replace(/^Caja /, ''), ampos: c.ampos, desc: cur.asunto })), back: 'Archivo-Bandeja.dc.html', backLbl: 'Solicitudes y préstamos' })); } catch (e) {} } });
+        const out = [];
+        if (cur.tipo === 'prestamo' && ['entregado', 'devolucion', 'finalizada'].includes(cur.st)) out.push(mk('prestamo', 'Imprimir formulario de préstamo'));
+        if (cur.tipo === 'prestamo' && cur.st === 'finalizada') out.push(mk('devolucion', 'Imprimir formulario de devolución'));
+        if (cur.tipo === 'revision' && cur.st === 'finalizada') out.push(mk('revision', 'Imprimir formulario de revisión en sitio'));
+        return out;
+      })(),
+      advance: () => { if (!nx) return; if (nx[1] === 'finalizada') return this.setState({ confirmOpen: true });
+        if (nx[1] === 'entregado') { this.setState({ deliv: { ...(this.state.deliv || {}), [cur.folio]: { entregado: '23/11/2026', devolucion: '14/12/2026', dias: 15 } }, over: { ...s.over, [cur.folio]: 'entregado' }, loanMsg: 'Entrega de ' + cur.folio + ' registrada. Ya aparece en Préstamos activos.' }); return; }
+        setSt(nx[1]); },
+      confirmOpen: !!s.confirmOpen, ovOn: 'on',
+      cancelFin: () => this.setState({ confirmOpen: false }),
+      confirmFin: () => { this.setState({ confirmOpen: false }); setSt('finalizada'); },
+      wait: () => setSt('espera')
+    };
+  }
+}
+</script>
+</body>
+</html>
