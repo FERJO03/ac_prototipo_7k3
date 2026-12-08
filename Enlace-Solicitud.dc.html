@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#ffffff}
 *{box-sizing:border-box}
@@ -130,7 +130,7 @@ a{color:#001e5c}a:hover{color:#313945}
     <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
       <section style="padding: 64px 40px; max-width: 760px;">
         <p class="lbl" style="margin: 0 0 12px; color: #001e5c;">Solicitud registrada</p>
-        <h1 style="margin: 0; font-size: 40px; line-height: 46px; font-weight: 600;">Folio SOL-2026-0188</h1>
+        <h1 style="margin: 0; font-size: 40px; line-height: 46px; font-weight: 600;">Folio {{folio}}</h1>
         <div style="height: 1px; background: #d2d2d2; margin: 28px 0;"></div>
         <p style="margin: 0 0 8px; font-size: 17px; line-height: 27px;">Su solicitud de <strong style="font-weight: 600; color: #001e5c;">{{tipoLabel}}</strong> por {{selCount}} caja(s) y {{ampCount}} ampo(s) fue enviada al Archivo Central y quedó en estado <span style="padding: 2px 8px; border: 1px solid #313945; font-size: 14px;">Recibida</span>.</p>
         <p class="mut" style="margin: 0 0 32px; font-size: 15px; line-height: 24px;">Recibirá una notificación cuando el encargado de archivo la atienda; también podrá conversar con él desde la solicitud. Puede dar seguimiento por folio desde “Mis solicitudes”.</p>
@@ -190,10 +190,10 @@ a{color:#001e5c}a:hover{color:#313945}
 
           <fieldset class="sec" style="margin: 0;">
             <legend style="padding: 0 8px; margin-left: -8px; font-size: 20px; display: flex; align-items: center;"><span class="num">3</span>Detalle</legend>
-            <label><span class="lbl">Asunto</span><input class="inp" value="Expedientes de pago a proveedores, ejercicio 2024"></label>
-            <label><span class="lbl">Justificación</span><textarea class="inp" style="min-height: 110px; resize: vertical;">Atender requerimiento de auditoría de la Corte de Cuentas sobre pagos del primer semestre 2024.</textarea></label>
+            <label><span class="lbl">Asunto</span><input id="sol-asunto" class="inp" value="{{asunto}}" onInput="{{setAsunto}}" onChange="{{setAsunto}}"></label>
+            <label><span class="lbl">Justificación</span><textarea id="sol-just" class="inp" style="min-height: 110px; resize: vertical;" value="{{just}}" onInput="{{setJust}}" onChange="{{setJust}}"></textarea></label>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-              <label><span class="lbl">Prioridad</span><select class="inp"><option>Normal</option><option selected>Alta</option><option>Urgente</option><option>Baja</option></select></label>
+              <label><span class="lbl">Prioridad</span><select class="inp"><option>Normal</option><option selected="">Alta</option><option>Urgente</option><option>Baja</option></select></label>
               <label><span class="lbl">Fecha requerida</span><input class="inp" type="text" value="06/11/2026"></label>
               <label><span class="lbl">Contacto</span><input class="inp" type="text" value="Ext. 2214"></label>
             </div>
@@ -285,7 +285,7 @@ class Component extends DCLogic {
   }
 
   _rol = (() => { try { localStorage.setItem('ugda-rol', 'enlace'); } catch (e) {} })();
-  constructor(p) { super(p); this.state = { tipo: 'prestamo', sel: { '18-1': { 1: true, 2: true } }, sent: false }; }
+  constructor(p) { super(p); this.state = { tipo: 'prestamo', sel: { '18-1': { 1: true, 2: true } }, sent: false, asunto: 'Expedientes de pago a proveedores, ejercicio 2024', just: 'Atender requerimiento de auditoría de la Corte de Cuentas sobre pagos del primer semestre 2024.' }; }
   _rv() {
     const T = [
       ['apoyo', 'Apoyo', 'Consulta digital: la UGDA busca la información y se la envía'],
@@ -327,7 +327,29 @@ class Component extends DCLogic {
       noneSel: ampCount === 0,
       tipoLabel: (T.find((t) => t[0] === this.state.tipo) || T[0])[1],
       sent: this.state.sent, editing: !this.state.sent,
-      submit: () => ampCount && this.setState({ sent: true }),
+      folio: this.state.folio || '',
+      asunto: this.state.asunto, just: this.state.just,
+      setAsunto: (e) => this.setState({ asunto: e.target.value }), setJust: (e) => this.setState({ just: e.target.value }),
+      submit: () => {
+        if (!ampCount) return;
+        let folio = 'SOL-2026-0188';
+        try {
+          const o = JSON.parse(localStorage.getItem('ugda-sol-v1')) || {};
+          const nuevas = Array.isArray(o.nuevas) ? o.nuevas : [];
+          const mx = nuevas.reduce((m, x) => Math.max(m, parseInt(String(x.folio || '').slice(-4), 10) || 0), 187);
+          folio = 'SOL-2026-' + String(mx + 1).padStart(4, '0');
+                    nuevas.unshift({
+            folio, tipo: this.state.tipo, ofi: 'DFI', quien: 'Karla Patricia Menjívar',
+            asunto: String(this.state.asunto || '').trim() || 'Solicitud sin asunto', detalle: String(this.state.just || '').trim(),
+            cajas: chosen.map((c) => ({ id: 'Caja ' + c.num, ampos: c.ampos.filter((a) => a.sel).map((a) => a.n).join(', ') })),
+            ref: chosen.map((c) => 'Caja ' + c.num + ' · ampos ' + c.ampos.filter((a) => a.sel).map((a) => a.n).join(', ')).join(' / '),
+            fecha: '23/11/2026', st: 'recibida'
+          });
+          localStorage.setItem('ugda-sol-v1', JSON.stringify({ ...o, nuevas, st: o.st || {}, msgs: o.msgs || {} }));
+          localStorage.setItem('ugda-enlace-sel', folio);
+        } catch (e) {}
+        this.setState({ sent: true, folio });
+      },
       reset: () => this.setState({ sent: false, sel: {} })
     };
   }

@@ -309,7 +309,7 @@ class Component extends DCLogic {
   }
 
   _rol = (() => { try { localStorage.setItem('ugda-rol', 'enlace'); } catch (e) {} })();
-  constructor(p) { super(p); this.state = { tr: 'todas', open: { '18-1': true }, cN: {}, aN: {} }; }
+  constructor(p) { super(p); this.state = { tr: 'todas', open: { '18-1': true }, cN: {}, aN: {} }; this._refresh = () => { try { this.forceUpdate(); } catch (e) {} }; try { window.addEventListener('storage', this._refresh); window.addEventListener('focus', this._refresh); } catch (e) {} }
   _rv() {
     const A = (n, tipo, periodo, contenido, folios, obs) => ({ n, tipo, periodo, contenido, folios, obs: obs || '' });
     const TR = [
@@ -377,9 +377,19 @@ class Component extends DCLogic {
         toggle: () => this.setState({ open: { ...this.state.open, [key]: !this.state.open[key] } })
       };
     });
+    const t23 = (() => {
+      try {
+        const o = JSON.parse(localStorage.getItem('ugda-tr-v1')) || {};
+        const e = (o.enviadas || []).find((x) => x && x.n === 23); if (!e) return null;
+        const v = { ...e, ...((o.st || {})[23] || {}) };
+        const d = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (f || ''); };
+        const L = { sol: 'Enviada · por programar', prog: 'Entrega programada (' + d(v.fecha) + (v.hora ? ' · ' + v.hora : '') + ')', rec: 'Recibida · por verificar', apr: 'Aprobada' };
+        return { label: L[v.st] || 'Enviada', cajas: v.cajas };
+      } catch (e) { return null; }
+    })();
     const trs = [{ id: 'todas', titulo: 'Todos los formularios', sub: all.length + ' cajas registradas' }]
       .concat(TR.map((t) => ({ id: String(t.n), titulo: 'Transferencia N.º ' + t.n, sub: t.fecha + ' · ' + t.cajas.length + ' cajas' })))
-      .concat([{ id: 'borrador', titulo: 'Transferencia N.º 23', sub: 'Borrador · inicia en caja ' + (maxCaja + 1) + ', ampo ' + (maxAmpo + 1) }])
+      .concat([{ id: 'borrador', titulo: 'Transferencia N.º 23', sub: t23 ? t23.label + ' · ' + t23.cajas + ' cajas' : 'Borrador · inicia en caja ' + (maxCaja + 1) + ', ampo ' + (maxAmpo + 1) }])
       .map((t) => ({ ...t, on: String(s.tr) === t.id ? 'on' : '', pressed: String(s.tr) === t.id ? 'true' : 'false', pick: () => this.setState({ tr: t.id }) }));
     const amposAll = all.reduce((x, c) => x + c.ampos.filter((a) => a.tipo).length, 0);
     return {

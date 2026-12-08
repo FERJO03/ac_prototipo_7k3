@@ -363,7 +363,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     const amp = (n) => ({ n, tipo: '', periodo: '', contenido: '', folios: '', obs: '' });
-    this.state = { fecha: '2026-11-04', cajas: [{ num: 5, ampos: [amp(15), amp(16), amp(17), amp(18), amp(19)] }], sent: false, msg: '', info: '' };
+    this.state = { fecha: '2026-11-23', cajas: [{ num: 5, ampos: [amp(15), amp(16), amp(17), amp(18), amp(19)] }], sent: false, msg: '', info: '' };
   }
   _rv() {
     const s = this.state;
@@ -430,7 +430,19 @@ class Component extends DCLogic {
       setFecha: (e) => this.setState({ fecha: e.target.value }),
       addCaja: () => { const num = maxCaja() + 1; const n0 = maxAmpo() + 1; upd((x) => { x.push({ num, ampos: [0, 1, 2, 3, 4].map((i) => amp(n0 + i)) }); }); },
       saveDraft: () => this.setState({ info: 'Borrador guardado. Puede continuar más tarde desde Inventario de la oficina.', msg: '' }),
-      submit: () => { const m = validate(); if (m) this.setState({ msg: m, info: '' }); else this.setState({ sent: true, msg: '', info: '' }); }
+      submit: () => {
+        const m = validate(); if (m) { this.setState({ msg: m, info: '' }); return; }
+        try {
+          const detalle = s.cajas.map((c, ci) => ({ num: LAST_CAJA + ci + 1, ampos: c.ampos.filter((a) => String(a.tipo || '').trim()).map((a) => ({ n: Number(a.n) || a.n, tipo: a.tipo || '', periodo: a.periodo || '', contenido: a.contenido || '', folios: Number(a.folios) || 0, obs: a.obs || '' })) })).filter((c) => c.ampos.length);
+          const ns = detalle.flatMap((c) => c.ampos.map((a) => Number(a.n))).filter((n) => n > 0);
+          const o = JSON.parse(localStorage.getItem('ugda-tr-v1')) || {};
+          const enviadas = (Array.isArray(o.enviadas) ? o.enviadas : []).filter((t) => t.n !== 23);
+          enviadas.push({ n: 23, ofi: 'DFI', enlace: 'Karla Patricia Menjívar', cajas: detalle.length, ampos: Math.min(...ns) + ' a ' + Math.max(...ns), solicitada: '23/11/2026', propuesta: fTxt, st: 'sol', fecha: '', hora: '', detalle });
+          const st = { ...(o.st || {}) }; delete st[23];
+          localStorage.setItem('ugda-tr-v1', JSON.stringify({ enviadas, st }));
+        } catch (e) {}
+        this.setState({ sent: true, msg: '', info: '' });
+      }
     };
   }
 }</script>

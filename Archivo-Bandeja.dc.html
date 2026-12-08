@@ -417,8 +417,16 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { type: 'todas', st: 'todos', ofi: 'todas', q: '', sel: 'SOL-2026-0187', over: {}, extra: {}, draft: '' };
+    this._refresh = () => { try { this.forceUpdate(); } catch (e) {} };
+    try { window.addEventListener('storage', this._refresh); window.addEventListener('focus', this._refresh); } catch (e) {}
   }
+  _store() {
+    try { const o = JSON.parse(localStorage.getItem('ugda-sol-v1')); if (o && typeof o === 'object') return { ...o, nuevas: o.nuevas || [], st: o.st || {}, msgs: o.msgs || {}, deliv: o.deliv || {} }; } catch (e) {}
+    return { nuevas: [], st: {}, msgs: {}, deliv: {} };
+  }
+  _save(o) { try { localStorage.setItem('ugda-sol-v1', JSON.stringify(o)); } catch (e) {} }
   _rv() {
+    const SO = this._store();
     const ST = {
       recibida: { l: 'Recibida', c: '' },
       proceso: { l: 'En proceso', c: 'az' },
@@ -436,7 +444,9 @@ class Component extends DCLogic {
     const OF = { DFI: 'Dirección Financiera Institucional', UJ: 'Unidad Jurídica', DRH: 'Dirección de Recursos Humanos', UACI: 'Unidad de Adquisiciones y Contrataciones', DPL: 'Dirección de Planificación', UAIP: 'Unidad de Acceso a la Información Pública', DTI: 'Dirección de Tecnologías de la Información' };
     const E = (autor, cuando, texto) => ({ autor, rol: 'Enlace documental', cuando, texto, cls: 'them' });
     const Y = (cuando, texto) => ({ autor: 'Marta Quintanilla', rol: 'Encargado de archivo', cuando, texto, cls: 'mine' });
-    const base = [
+    const XK = { apoyo: ['Entrega', 'Copia digital por correo institucional'], revision: ['Visita a bodega', 'Por confirmar'], prestamo: ['Devolución', 'Pendiente de entrega'] };
+    const NU = SO.nuevas.filter((n) => n && n.folio && TY[n.tipo]).map((n) => ({ folio: n.folio, tipo: n.tipo, ofi: n.ofi || 'DFI', quien: n.quien || 'Karla Patricia Menjívar', asunto: n.asunto, pri: 'Normal', st: 'recibida', fecha: n.fecha, extraK: XK[n.tipo][0], extraV: XK[n.tipo][1], detalle: n.detalle || 'Solicitud creada por el enlace documental.', cajas: (n.cajas || []).map((c) => ({ id: c.id, ampos: c.ampos, ubi: 'Por confirmar' })), msgs: [] }));
+    const base = NU.concat([
       { folio: 'SOL-2026-0187', tipo: 'prestamo', ofi: 'DFI', quien: 'Karla Patricia Menjívar', asunto: 'Expedientes de pago a proveedores, ejercicio 2024', pri: 'Alta', st: 'recibida', fecha: '03/11/2026', extraK: 'Devolución', extraV: '24/11/2026 (15 días hábiles)', detalle: 'Se requieren los expedientes de pago de enero a junio 2024 para atender la auditoría de la Corte de Cuentas.', cajas: [{ id: 'Caja 1', ampos: '1, 2', ubi: 'Bodega 1 · Estante 04 · Anaquel C' }], msgs: [] },
       { folio: 'SOL-2026-0186', tipo: 'apoyo', ofi: 'UJ', quien: 'Ricardo Mena Portillo', asunto: 'Copia digital de convenios con municipalidades 2019–2021', pri: 'Normal', st: 'proceso', fecha: '02/11/2026', extraK: 'Entrega', extraV: 'Copia digital por correo institucional', detalle: 'Necesitamos los convenios firmados con municipalidades entre 2019 y 2021 en formato PDF.', cajas: [{ id: 'UJ-0088', ubi: 'Bodega 2 · Estante 11 · Anaquel A' }], msgs: [E('Ricardo Mena', '02/11 10:15', 'Si es posible, priorizar los convenios de 2021.'), Y('02/11 11:02', 'Recibido. Ya ubicamos la caja; el escaneo estará listo el jueves.')] },
       { folio: 'SOL-2026-0185', tipo: 'revision', ofi: 'DRH', quien: 'Sandra Beatriz Ayala', asunto: 'Revisión de expedientes de personal cesado 2010–2014', pri: 'Normal', st: 'espera', fecha: '30/10/2026', extraK: 'Visita a bodega', extraV: 'Por confirmar', detalle: 'El enlace revisará en bodega los expedientes para verificar documentos de prestaciones.', cajas: [{ id: 'DRH-0301', ubi: 'Bodega 1 · Estante 10 · Anaquel A' }, { id: 'DRH-0302', ubi: 'Bodega 1 · Estante 10 · Anaquel A' }], msgs: [Y('31/10 09:40', 'Propongo la visita el jueves 6/11 a las 9:00. ¿Le funciona?'), E('Sandra Ayala', '31/10 14:20', 'Debo confirmarlo con mi jefatura, le aviso el lunes.')] },
@@ -449,18 +459,18 @@ class Component extends DCLogic {
       { folio: 'SOL-2026-0176', tipo: 'prestamo', ofi: 'DRH', quien: 'Sandra Beatriz Ayala', asunto: 'Expedientes de personal 2015–2016', pri: 'Normal', st: 'proceso', fecha: '10/11/2026', extraK: 'Devolución', extraV: '03/12/2026', detalle: 'Préstamo para actualizar historiales laborales del personal.', cajas: [{ id: 'Caja 1', ampos: 'Ampos 1, 2', ubi: 'Bodega 2 · Estante 02 · Anaquel C' }], msgs: [Y('12/11 09:15', 'Los ampos fueron entregados a su oficina. Recuerde la devolución el 03/12.')] },
       { folio: 'SOL-2026-0175', tipo: 'prestamo', ofi: 'UAIP', quien: 'Óscar Armando Flores', asunto: 'Índices de información reservada 2020–2022', pri: 'Normal', st: 'finalizada', fecha: '14/10/2026', extraK: 'Devolución', extraV: 'Devuelta el 27/10/2026', detalle: 'Préstamo finalizado con devolución completa y verificada.', cajas: [{ id: 'UAIP-0035', ubi: 'Bodega 1 · Estante 12 · Anaquel C' }], msgs: [] },
       { folio: 'SOL-2026-0170', tipo: 'apoyo', ofi: 'DTI', quien: 'Elena María Rivas', asunto: 'Copia de contratos de licenciamiento 2017', pri: 'Normal', st: 'finalizada', fecha: '09/10/2026', extraK: 'Entrega', extraV: 'Enviada el 12/10/2026', detalle: 'Se enviaron 3 contratos digitalizados al correo del enlace.', cajas: [{ id: 'UACI-0198', ubi: 'Bodega 2 · Estante 06 · Anaquel B' }], msgs: [] }
-    ];
+    ]);
     const s = this.state;
     const LI = {
       'SOL-2026-0184': { st: 'entregado', entregado: '31/10/2026', devolucion: '14/11/2026', dias: -9 },
       'SOL-2026-0180': { st: 'entregado', entregado: '06/11/2026', devolucion: '27/11/2026', dias: 4 },
       'SOL-2026-0176': { st: 'devolucion', entregado: '12/11/2026', devolucion: '03/12/2026', dias: 10, aviso: 'El enlace llevará la caja el 25/11/2026' }
     };
-    const info = (f) => (s.deliv || {})[f] || LI[f] || null;
+    const info = (f) => { const x = { ...(LI[f] || {}), ...(SO.deliv[f] || {}), ...((s.deliv || {})[f] || {}) }; return Object.keys(x).length ? x : null; };
     const all = base.map((r) => {
-      const li = info(r.folio); const st = s.over[r.folio] || (li && li.st) || r.st;
+      const li = info(r.folio); const st = SO.st[r.folio] || s.over[r.folio] || (li && li.st) || r.st;
       const ex = r.tipo === 'prestamo' && li && st !== 'recibida' && st !== 'proceso' ? { extraK: 'Préstamo', extraV: 'Entregado el ' + li.entregado + ' · devolver antes del ' + li.devolucion } : {};
-      return { ...r, ...ex, st, msgs: r.msgs.concat(s.extra[r.folio] || []) };
+      return { ...r, ...ex, st, msgs: r.msgs.concat((SO.msgs[r.folio] || []).map((m) => (m.de === 'archivo' ? { autor: m.quien || 'Marta Quintanilla', rol: 'Encargado de archivo', cuando: m.cuando, texto: m.texto, cls: 'mine' } : E(m.quien || 'Enlace', m.cuando, m.texto)))) };
     });
     const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ\- ]/g, ' ');
     const lev = (a, b) => {
@@ -534,7 +544,7 @@ class Component extends DCLogic {
       finalizada: cur.tipo === 'apoyo' ? 'Apoyo atendido. Quedó anotado en el Registro de apoyos (pestaña Solicitudes de apoyo).' : cur.tipo === 'revision' ? 'Revisión finalizada. Imprima el formulario de revisión en sitio para firmas.' : 'Préstamo devuelto. Imprima el formulario de devolución para firmas.'
     };
     const nx = NEXT[cur.st];
-    const setSt = (v) => this.setState({ over: { ...s.over, [cur.folio]: v } });
+    const setSt = (v) => { const o = this._store(); o.st[cur.folio] = v; this._save(o); this.setState({ over: { ...s.over, [cur.folio]: v } }); };
     const LO = all.filter((r) => r.tipo === 'prestamo' && (r.st === 'entregado' || r.st === 'devolucion')).map((r) => {
       const li = info(r.folio) || {}; return { folio: r.folio, ofi: r.ofi, quien: r.quien, ref: r.cajas.map((c) => c.id + (c.ampos ? ' · ' + (/^[0-9]/.test(c.ampos) ? 'ampos ' + c.ampos : c.ampos.toLowerCase()) : '')).join(', '), entregado: li.entregado, devolucion: li.devolucion, dias: li.dias, st: r.st, aviso: li.aviso || 'El enlace avisó que devolverá las cajas' };
     });
@@ -577,8 +587,10 @@ class Component extends DCLogic {
       send: () => {
         const t = (this.state.draft || '').trim();
         if (!t) return;
-        const list = (this.state.extra[cur.folio] || []).concat([{ autor: 'Marta Quintanilla', rol: 'Encargado de archivo', cuando: 'Ahora', texto: t, cls: 'mine' }]);
-        this.setState({ extra: { ...this.state.extra, [cur.folio]: list }, draft: '' });
+        const o = this._store();
+        o.msgs[cur.folio] = (o.msgs[cur.folio] || []).concat([{ de: 'archivo', quien: 'Marta Quintanilla', cuando: 'Hoy 23/11', texto: t }]);
+        this._save(o);
+        this.setState({ draft: '' });
       },
       empty: rows.length === 0,
       openCount: all.filter(open).length,
@@ -600,7 +612,7 @@ class Component extends DCLogic {
         return out;
       })(),
       advance: () => { if (!nx) return; if (nx[1] === 'finalizada') return this.setState({ confirmOpen: true });
-        if (nx[1] === 'entregado') { this.setState({ deliv: { ...(this.state.deliv || {}), [cur.folio]: { entregado: '23/11/2026', devolucion: '14/12/2026', dias: 15 } }, over: { ...s.over, [cur.folio]: 'entregado' }, loanMsg: 'Entrega de ' + cur.folio + ' registrada. Ya aparece en Préstamos activos.' }); return; }
+        if (nx[1] === 'entregado') { const o = this._store(); o.st[cur.folio] = 'entregado'; o.deliv[cur.folio] = { entregado: '23/11/2026', devolucion: '14/12/2026', dias: 15 }; this._save(o); this.setState({ deliv: { ...(this.state.deliv || {}), [cur.folio]: { entregado: '23/11/2026', devolucion: '14/12/2026', dias: 15 } }, over: { ...s.over, [cur.folio]: 'entregado' }, loanMsg: 'Entrega de ' + cur.folio + ' registrada. Ya aparece en Préstamos activos.' }); return; }
         setSt(nx[1]); },
       confirmOpen: !!s.confirmOpen, ovOn: 'on',
       cancelFin: () => this.setState({ confirmOpen: false }),

@@ -174,7 +174,7 @@ a{color:#001e5c}a:hover{color:#313945}
     <div style="padding: 40px; display: flex; flex-direction: column; gap: 32px; max-width: 1280px; width: 100%;">
       <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
         <div>
-          <p class="lbl" style="margin: 0 0 8px; color: #001e5c;">Martes 3 de noviembre de 2026</p>
+          <p class="lbl" style="margin: 0 0 8px; color: #001e5c;">Lunes 23 de noviembre de 2026</p>
           <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">{{vTitle}}</h1>
           <p class="mut" style="margin: 8px 0 0; font-size: 16px;">{{vDesc}}</p>
         </div>
@@ -198,8 +198,8 @@ a{color:#001e5c}a:hover{color:#313945}
         </div>
         <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
           <p class="lbl" style="margin: 0;">Capacidad de bodega</p>
-          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">84 %</p>
-          <p class="mut" style="margin: 0; font-size: 14px;">2,416 de 2,880 espacios</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">{{capPct}} %</p>
+          <p class="mut" style="margin: 0; font-size: 14px;">{{capOcup}} de {{capTot}} espacios</p>
         </div>
         <div style="padding: 24px; color: #ffffff; background-color: var(--acento, #001e5c)">
           <p class="lbl" style="margin: 0; color: #d2d2d2;">Último respaldo</p>
@@ -271,18 +271,12 @@ a{color:#001e5c}a:hover{color:#313945}
             
           </div>
           <div style="padding: 8px 24px 24px; display: flex; flex-direction: column;">
+            <sc-for list="{{bods}}" as="b" hint-placeholder-count="3">
             <div style="padding: 16px 0; border-bottom: 1px solid #d2d2d2;">
-              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>Bodega 1 <span class="mut" style="font-size: 13px;">· 12 estantes · 48 anaqueles</span></span><span style="font-variant-numeric: tabular-nums;">1,382 / 1,536</span></div>
-              <div class="bar"><div style="width: 90%;"></div></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>{{b.nombre}} <span class="mut" style="font-size: 13px;">· {{b.est}} estantes · {{b.ana}} anaqueles</span></span><span style="font-variant-numeric: tabular-nums;">{{b.uso}}</span></div>
+              <div class="bar"><div style="{{b.w}}"></div></div>
             </div>
-            <div style="padding: 16px 0; border-bottom: 1px solid #d2d2d2;">
-              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>Bodega 2 <span class="mut" style="font-size: 13px;">· 10 estantes · 40 anaqueles</span></span><span style="font-variant-numeric: tabular-nums;">1,034 / 1,280</span></div>
-              <div class="bar"><div style="width: 81%;"></div></div>
-            </div>
-            <div style="padding: 16px 0;">
-              <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span>Bodega 3 <span class="mut" style="font-size: 13px;">· en habilitación</span></span><span style="font-variant-numeric: tabular-nums;">0 / 64</span></div>
-              <div class="bar"><div style="width: 0%;"></div></div>
-            </div>
+            </sc-for>
             <p class="mut" style="margin: 8px 0 0; font-size: 13px; line-height: 19px;">Datos actualizados por el encargado de archivo desde “Bodega y ubicaciones”.</p>
           </div>
         </article>
@@ -484,6 +478,15 @@ const VIEWS = {
   ajustes: ['Catálogos y permisos', 'Series documentales, plazo de préstamo y permisos de cada rango.'],
 };
 const GROUP = { top: 'top', sistema: 'top', bodega: 'top', bitacora: 'top', usuarios: 'usuarios', oficinas: 'oficinas', ajustes: 'ajustes', catalogos: 'ajustes', permisos: 'ajustes' };
+const adminCap = () => {
+  let db = null;
+  try { const v = JSON.parse(localStorage.getItem('ugda-bodega-v3') || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) db = v; } catch (e) {}
+  if (!db) db = { cap: 32, estructura: [{ n: 1, nombre: 'Bodega 1', estantes: 12 }, { n: 2, nombre: 'Bodega 2', estantes: 10 }, { n: 3, nombre: 'Bodega 3', estantes: 2 }], cajas: Array.from({ length: 9 }, () => ({ bod: 1 })) };
+  const CAP = db.cap;
+  const bods = db.estructura.map((b) => { const c2 = b.estantes * 4 * (+b.cap > 0 ? +b.cap : CAP); const o = db.cajas.filter((c) => +c.bod === b.n).length; return { nombre: b.nombre || 'Bodega ' + b.n, est: b.estantes, ana: b.estantes * 4, uso: o.toLocaleString('en-US') + ' / ' + c2.toLocaleString('en-US'), w: 'width:' + Math.min(100, Math.max(c2 ? Math.round((o / c2) * 100) : 0, o ? 1 : 0)) + '%', cap: c2 }; });
+  const tot = bods.reduce((x, b) => x + b.cap, 0), ocup = db.cajas.length;
+  return { bods, tot, ocup, pct: tot ? Math.max(1, Math.round((ocup / tot) * 100)) : 0 };
+};
 class Component extends DCLogic {
   renderVals() { return { ...this._rv(), ...this._tourVals() }; }
   _tourVals() {
@@ -529,6 +532,8 @@ class Component extends DCLogic {
   _rol = (() => { try { localStorage.setItem('ugda-rol', 'admin'); } catch (e) {} })();
   constructor(p) {
     super(p);
+    this._refresh = () => { try { this.forceUpdate(); } catch (e) {} };
+    try { window.addEventListener('storage', this._refresh); window.addEventListener('focus', this._refresh); } catch (e) {}
     this.state = {
       q: '', fRol: 'Todos los roles', fEst: 'Todos', toast: '',
       users: [
@@ -600,16 +605,18 @@ class Component extends DCLogic {
       st.ofis.filter(o => this.norm(o.cod + ' ' + o.nombre + ' ' + o.dir + ' ' + o.enl).includes(gqn)).map(o => ({ kind: 'Oficina', title: o.cod + ' · ' + o.nombre, sub: 'Enlace: ' + o.enl,
         open: () => { this.setState(close); this.goTo('oficinas')(); } }))
     ).slice(0, 8);
+    const CP = adminCap();
     const blocked = st.users.filter(u => u.est === 'Bloqueado');
     const alerts = [].concat(
       blocked.map(u => ({ cls: 'warn', title: 'Cuenta bloqueada · ' + u.nombre, sub: '3 intentos fallidos de acceso. Revise y desbloquee si corresponde.',
         open: () => { this.setState({ ...close, q: u.nombre, fRol: 'Todos los roles', fEst: 'Todos' }); this.goTo('usuarios')(); } })),
       [{ cls: 'warn', title: 'Correo de notificaciones · 2 envíos fallidos', sub: 'Verifique el correo remitente en la configuración.',
          open: () => this.setState({ ...close, cfgOpen: true, fc: { ...st.cfg } }) },
-       { cls: 'warn', title: 'Capacidad de bodega al 84 %', sub: '2,416 de 2,880 espacios ocupados.',
-         open: () => { this.setState(close); this.goTo('bodega')(); } }]
+       ...(CP.pct >= 80 ? [{ cls: 'warn', title: 'Capacidad de bodega al ' + CP.pct + ' %', sub: CP.ocup.toLocaleString('en-US') + ' de ' + CP.tot.toLocaleString('en-US') + ' espacios ocupados.',
+         open: () => { this.setState(close); this.goTo('bodega')(); } }] : [])]
     );
     return {
+      capPct: CP.pct, capOcup: CP.ocup.toLocaleString('en-US'), capTot: CP.tot.toLocaleString('en-US'), bods: CP.bods,
       q: st.q, fRol: st.fRol, fEst: st.fEst,
       setQ: (e) => this.setState({ q: e.target.value }),
       setRol: (e) => this.setState({ fRol: e.target.value }),

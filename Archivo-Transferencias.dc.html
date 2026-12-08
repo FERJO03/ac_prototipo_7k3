@@ -302,6 +302,7 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
 <div aria-hidden="true" style="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;padding:3px 10px;background:rgba(49,57,69,.85);color:#fff;font:500 11px/16px Arial,sans-serif;letter-spacing:.04em;pointer-events:none">PROTOTIPO DE DEMOSTRACIÓN · DATOS DE EJEMPLO</div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
 const FORM = (t) => {
+  if (t.detalle && t.detalle.length) return t.detalle;
   if (t.n === 15) return [
     { num: 1, ampos: [{ n: 1, tipo: 'Proyectos', periodo: 'Ene – mar 2016', contenido: 'Remodelación Penitenciaría Oriental, Contrato 12/99', folios: 490, obs: 'Faltan folios 3 al 15' }, { n: 2, tipo: 'Auditorías financieras', periodo: 'Jul – dic 2017', contenido: '', folios: 400, obs: '' }, { n: 3, tipo: 'Currículums vitae', periodo: '2015', contenido: 'CV de pasantes 2015', folios: 200, obs: '' }] },
     { num: 2, ampos: [{ n: 6, tipo: 'Informes de gestión', periodo: '2018', contenido: 'Informes trimestrales de seguimiento', folios: 320, obs: '' }, { n: 7, tipo: 'Informes de gestión', periodo: '2019', contenido: 'Informes trimestrales de seguimiento', folios: 310, obs: '' }] },
@@ -362,6 +363,23 @@ class Component extends DCLogic {
         { n: 12, ofi: 'UACI', enlace: 'Luis Fernando Castro', cajas: 2, ampos: '20 a 21', solicitada: '02/10/2026', propuesta: '09/10/2026', st: 'apr', fecha: '2026-10-09', hora: '10:30' }
       ]
     };
+    this.state.trs = this._merge(this.state.trs, true);
+    this._sync = () => { const m = this._merge(this.state.trs, false); if (m.length !== this.state.trs.length) this.setState({ trs: m }); };
+    try { window.addEventListener('storage', this._sync); window.addEventListener('focus', this._sync); } catch (e) {}
+  }
+  _store() {
+    try { const o = JSON.parse(localStorage.getItem('ugda-tr-v1')); if (o && typeof o === 'object') return { ...o, enviadas: Array.isArray(o.enviadas) ? o.enviadas : [], st: o.st || {} }; } catch (e) {}
+    return { enviadas: [], st: {} };
+  }
+  _merge(trs, applyAll) {
+    const o = this._store();
+    const ov = (t) => (o.st[t.n] ? { ...t, ...o.st[t.n] } : t);
+    const have = new Set(trs.map((t) => t.n));
+    const add = o.enviadas.filter((t) => t && !have.has(t.n)).map(ov);
+    return (applyAll ? trs.map(ov) : trs).concat(add);
+  }
+  _persist(n, ch) {
+    try { const o = this._store(); o.st[n] = { ...(o.st[n] || {}), ...ch }; localStorage.setItem('ugda-tr-v1', JSON.stringify(o)); } catch (e) {}
   }
   _rv() {
     const s = this.state;
@@ -369,7 +387,7 @@ class Component extends DCLogic {
     const ST = { sol: 'Por programar', prog: 'Entrega programada', rec: 'Por verificar', apr: 'Aprobada' };
     const ORD = ['sol', 'prog', 'rec', 'apr'];
     const fmt = (t) => { if (!t.fecha) return 'Por definir'; const [y, m, d] = t.fecha.split('-'); return d + '/' + m + '/' + y + ' · ' + (t.hora || '--:--'); };
-    const upd = (n, ch, extra) => this.setState({ trs: this.state.trs.map((t) => (t.n === n ? { ...t, ...ch } : t)), err: '', ...(extra || {}) });
+    const upd = (n, ch, extra) => { this._persist(n, { st: ch.st !== undefined ? ch.st : (s.trs.find((t) => t.n === n) || {}).st, fecha: ch.fecha !== undefined ? ch.fecha : (s.trs.find((t) => t.n === n) || {}).fecha, hora: ch.hora !== undefined ? ch.hora : (s.trs.find((t) => t.n === n) || {}).hora }); return this.setState({ trs: this.state.trs.map((t) => (t.n === n ? { ...t, ...ch } : t)), err: '', ...(extra || {}) }); };
     const cnt = (k) => s.trs.filter((t) => t.st === k).length;
     const vis = s.trs.filter((t) => s.filtro === 'todas' || (s.filtro === 'curso' ? t.st !== 'apr' : t.st === s.filtro)).sort((a, b) => ORD.indexOf(a.st) - ORD.indexOf(b.st));
     const rows = vis.map((t) => ({ ...t, fechaTxt: fmt(t), stCls: 't-' + t.st, stTxt: ST[t.st], cls: t.n === s.sel ? 'cur' : '',

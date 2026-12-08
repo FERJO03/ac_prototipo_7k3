@@ -131,7 +131,7 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
     </div>
     <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
       <a class="nav on" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
-      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">3</span></a>
+      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">{{trN}}</span></a>
       <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
       <a class="nav" href="Archivo-Bodega.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"></path></svg><span class="rail-lbl">Bodega y ubicaciones</span></a>
       <a class="nav" href="Archivo-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario por oficina</span></a>
@@ -149,9 +149,9 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
         <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="bdg">4</span></summary>
           <div class="bell-dd" role="menu" aria-label="Notificaciones">
             <p class="lbl" style="margin: 0 4px 8px;">Notificaciones</p>
-            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>3 transferencias en curso</strong><span>1 por programar · 1 programada · 1 por verificar</span></a>
+            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>{{trN}} transferencias en curso</strong><span>{{trDet}}</span></a>
             <a class="bell-it" href="Archivo-Bodega.dc.html"><strong>3 cajas por ubicar</strong><span>Transferencia N.º 15 · DPMC</span></a>
-            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>2 solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
+            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>{{solRec}} solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
             <a class="bell-it" href="Archivo-Registro.dc.html"><strong>Cajas antiguas sin detalle</strong><span>Continúe el registro por caja</span></a>
           </div>
         </details>
@@ -171,8 +171,8 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
       </section>
 
       <section aria-label="Indicadores" data-tour="ind" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: 1px solid #d2d2d2;">
-        <a href="Archivo-Transferencias.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Transferencias en curso</p><p class="kv">3</p><p class="mut" style="margin: 0; font-size: 13px;">1 por programar · 1 programada · 1 por verificar</p></a>
-        <a href="Archivo-Bandeja.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Solicitudes abiertas</p><p class="kv">10</p><p class="mut" style="margin: 0; font-size: 13px;">2 recibidas sin atender</p></a>
+        <a href="Archivo-Transferencias.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Transferencias en curso</p><p class="kv">{{trN}}</p><p class="mut" style="margin: 0; font-size: 13px;">{{trDet}}</p></a>
+        <a href="Archivo-Bandeja.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Solicitudes abiertas</p><p class="kv">{{solN}}</p><p class="mut" style="margin: 0; font-size: 13px;">{{solRec}} recibidas sin atender</p></a>
         <a href="Archivo-Bandeja.dc.html" class="kpi"><p class="lbl" style="margin: 0;">Préstamos activos</p><p class="kv">3</p><p style="margin: 0; font-size: 13px; color: #a1261d; font-weight: 600;">1 vencido</p></a>
         <a href="Archivo-Bodega.dc.html" class="kpi" style="border-right: 0;"><p class="lbl" style="margin: 0;">Bodega</p><p class="kv">{{pct}} %</p><p class="mut" style="margin: 0; font-size: 13px;">{{ocup}} de {{cap}} espacios · {{pend}} cajas por ubicar</p></a>
       </section>
@@ -293,6 +293,8 @@ class Component extends DCLogic {
   _rol = (() => { try { localStorage.setItem('ugda-rol', 'encargado'); } catch (e) {} })();
   constructor(p) {
     super(p);
+    this._refresh = () => { try { this.forceUpdate(); } catch (e) {} };
+    try { window.addEventListener('storage', this._refresh); window.addEventListener('focus', this._refresh); } catch (e) {}
     this.state = {
       filtro: 'curso', sel: 21, err: '', obs: '', ok: {}, pf: { fecha: '2026-11-25', hora: '10:00', msg: '' },
       trs: [
@@ -309,7 +311,21 @@ class Component extends DCLogic {
     const ocup = db.cajas.length;
     const pend = db.pend.filter((p) => !db.cajas.some((c) => c.ofi === p.ofi && c.num === p.num)).length;
     const h = new Date().getHours();
+    let SO = { nuevas: [], st: {} }, TR = { enviadas: [], st: {} };
+    try { const o = JSON.parse(localStorage.getItem('ugda-sol-v1')); if (o) SO = { nuevas: o.nuevas || [], st: o.st || {} }; } catch (e) {}
+    try { const o = JSON.parse(localStorage.getItem('ugda-tr-v1')); if (o) TR = { enviadas: o.enviadas || [], st: o.st || {} }; } catch (e) {}
+    const SEED_OPEN = ['0187', '0186', '0185', '0184', '0183', '0182', '0181', '0180', '0179', '0176'].map((x) => 'SOL-2026-' + x);
+    const SEED_REC = ['SOL-2026-0187', 'SOL-2026-0183'];
+    const stOf = (f, d) => SO.st[f] || d;
+    const solList = SEED_OPEN.map((f) => ({ f, st: stOf(f, SEED_REC.includes(f) ? 'recibida' : 'proceso') })).concat(SO.nuevas.filter((n) => n && n.folio).map((n) => ({ f: n.folio, st: stOf(n.folio, 'recibida') })));
+    const solN = solList.filter((x) => x.st !== 'finalizada').length;
+    const solRec = solList.filter((x) => x.st === 'recibida').length;
+    const trBase = [{ n: 21, st: 'sol' }, { n: 9, st: 'prog' }, { n: 15, st: 'rec' }, { n: 12, st: 'apr' }];
+    const trAll = trBase.concat(TR.enviadas.filter((t) => t && !trBase.some((b) => b.n === t.n)).map((t) => ({ n: t.n, st: t.st }))).map((t) => ({ n: t.n, st: (TR.st[t.n] && TR.st[t.n].st) || t.st }));
+    const tc = (k) => trAll.filter((t) => t.st === k).length;
+    const trN = trAll.filter((t) => t.st !== 'apr').length;
     return {
+      solN, solRec, trN, trDet: tc('sol') + ' por programar · ' + tc('prog') + ' programada' + (tc('prog') === 1 ? '' : 's') + ' · ' + tc('rec') + ' por verificar',
       hoy: 'Lunes 23 de noviembre de 2026', saludo: h < 12 ? 'Buenos días' : h < 18 ? 'Buenas tardes' : 'Buenas noches',
       cap: cap.toLocaleString('en-US'), ocup: ocup.toLocaleString('en-US'), pct: cap ? Math.max(1, Math.round((ocup / cap) * 100)) : 0, pend,
       bods: db.estructura.map((b) => { const o = db.cajas.filter((c) => +c.bod === b.n).length, c2 = b.estantes * 4 * (+b.cap > 0 ? +b.cap : CAP), pc = c2 ? Math.round((o / c2) * 100) : 0; return { nombre: b.nombre || 'Bodega ' + b.n, pct: pc, w: 'width:' + Math.max(pc, o ? 1 : 0) + '%' }; })

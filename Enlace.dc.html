@@ -173,7 +173,7 @@ a{color:#001e5c}a:hover{color:#313945}
         <a href="Enlace-Solicitudes.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Solicitudes abiertas</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">3</p><p class="mut" style="margin: 0; font-size: 14px;">1 recibida · 1 en préstamo · 1 en espera</p></a>
         <a href="Enlace-Solicitudes.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Préstamos activos</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">1</p><p class="mut" style="margin: 0; font-size: 14px;">vencido el 14/11</p></a>
         <a href="Enlace-Inventario.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Cajas en bodega</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">4</p><p class="mut" style="margin: 0; font-size: 14px;">14 ampos · 5,410 folios</p></a>
-        <a href="Enlace-Inventario.dc.html" style="padding: 22px 24px; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Transferencias</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">2</p><p class="mut" style="margin: 0; font-size: 14px;">aprobadas · 1 en borrador</p></a>
+        <a href="Enlace-Inventario.dc.html" style="padding: 22px 24px; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Transferencias</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">{{trApr}}</p><p class="mut" style="margin: 0; font-size: 14px;">{{trSub}}</p></a>
       </section>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px;">
@@ -188,7 +188,7 @@ a{color:#001e5c}a:hover{color:#313945}
         <section class="panel">
           <div class="ph"><h2 class="h2">Transferencias</h2><a href="Enlace-Inventario.dc.html" style="font-size: 14px;">Ver inventario</a></div>
           <ul style="list-style: none; margin: 0; padding: 0 24px;">
-            <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 23</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">Borrador · inicia en caja 5, ampo 15</p></div><span class="tag ds" style="align-self: center;">Borrador</span></li>
+            <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 23</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{tr23Sub}}</p></div><span class="{{tr23Cls}}" style="align-self: center;">{{tr23Tag}}</span></li>
             <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 22</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">14/08/2026 · cajas 3–4 · ampos 9–14</p></div><span class="tag gr" style="align-self: center;">Aprobada</span></li>
             <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 18</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">03/03/2025 · cajas 1–2 · ampos 1–8</p></div><span class="tag gr" style="align-self: center;">Aprobada</span></li>
           </ul>
@@ -276,7 +276,28 @@ class Component extends DCLogic {
   }
 
   _rol = (() => { try { localStorage.setItem('ugda-rol', 'enlace'); } catch (e) {} })();
-  _rv() { const go = (f) => () => { try { localStorage.setItem('ugda-enlace-sel', 'SOL-2026-' + f); } catch (e) {} }; return { go0184: go('0184'), go0187: go('0187'), go0181: go('0181') }; }
+  constructor(p) { super(p); this._refresh = () => { try { this.forceUpdate(); } catch (e) {} }; try { window.addEventListener('storage', this._refresh); window.addEventListener('focus', this._refresh); } catch (e) {} }
+  _rv() {
+    const go = (f) => () => { try { localStorage.setItem('ugda-enlace-sel', 'SOL-2026-' + f); } catch (e) {} };
+    const t23 = (() => {
+      try {
+        const o = JSON.parse(localStorage.getItem('ugda-tr-v1')) || {};
+        const e = (o.enviadas || []).find((x) => x && x.n === 23); if (!e) return null;
+        const v = { ...e, ...((o.st || {})[23] || {}) };
+        const d = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (f || ''); };
+        const L = { sol: 'Enviada · por programar', prog: 'Entrega programada (' + d(v.fecha) + (v.hora ? ' · ' + v.hora : '') + ')', rec: 'Recibida · por verificar', apr: 'Aprobada' };
+        return { st: v.st, label: L[v.st] || 'Enviada', cajas: v.cajas };
+      } catch (e) { return null; }
+    })();
+    return {
+      go0184: go('0184'), go0187: go('0187'), go0181: go('0181'),
+      trApr: String(2 + (t23 && t23.st === 'apr' ? 1 : 0)),
+      trSub: !t23 ? 'aprobadas · 1 en borrador' : t23.st === 'apr' ? 'aprobadas' : 'aprobadas · 1 en trámite',
+      tr23Sub: !t23 ? 'Borrador · inicia en caja 5, ampo 15' : t23.label + ' · ' + t23.cajas + ' caja(s)',
+      tr23Tag: !t23 ? 'Borrador' : t23.st === 'apr' ? 'Aprobada' : t23.st === 'prog' ? 'Programada' : t23.st === 'rec' ? 'Por verificar' : 'Enviada',
+      tr23Cls: !t23 ? 'tag ds' : t23.st === 'apr' ? 'tag gr' : 'tag az'
+    };
+  }
 }
 </script>
 </body>
