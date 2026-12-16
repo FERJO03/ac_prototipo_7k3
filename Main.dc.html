@@ -22,6 +22,10 @@ a{color:#001e5c}a:hover{color:#313945}
 .btn:hover{background:#231f20;border-color:#231f20;color:#fff}
 .role{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border:1px solid #d2d2d2;color:#313945;text-decoration:none;font-size:15px}
 .role:hover{border-color:#001e5c;color:#001e5c}
+.rolebtn{width:100%;background:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer;border-radius:0}
+.rolebtn:focus{outline:2px solid #001e5c;outline-offset:2px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #313945;background:#fff;color:#313945;font:inherit;font-size:14px;cursor:pointer;border-radius:0}
+.btn2:hover{border-color:#001e5c;color:#001e5c}
 </style>
 </helmet>
 <div style="min-height: 900px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
@@ -51,8 +55,32 @@ a{color:#001e5c}a:hover{color:#313945}
       <div style="border-top: 1px solid #d2d2d2; padding-top: 24px; display: flex; flex-direction: column; gap: 8px;">
         <span class="lbl">Prototipo · ver como</span>
         <a class="role" href="Admin.dc.html"><span>Administrador total</span><span aria-hidden="true">→</span></a>
-        <a class="role" href="Archivo-Inicio.dc.html"><span>Encargado de archivo</span><span aria-hidden="true">→</span></a>
+        <a class="role" href="Archivo-Bodega.dc.html"><span>Encargado de archivo</span><span aria-hidden="true">→</span></a>
         <a class="role" href="Enlace.dc.html"><span>Enlace documental</span><span aria-hidden="true">→</span></a>
+      </div>
+      <div style="border-top: 1px solid #d2d2d2; padding-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+        <span class="lbl">Modo de prueba</span>
+        <p style="margin: 0; font-size: 15px; line-height: 23px;">Modo actual: <strong style="font-weight: 600; color: #001e5c;">{{modoTxt}}</strong></p>
+        <p style="margin: 0; font-size: 13px; line-height: 19px; color: rgba(49,57,69,.8);">Pruebe el sistema ingresando datos desde cero y regrese a los datos de ejemplo cuando quiera. Orden recomendado para empezar:</p>
+        <ol style="margin: 0; padding-left: 22px; font-size: 14px; line-height: 22px;">
+          <li><strong style="font-weight: 600;">Administrador:</strong> oficinas, usuarios y series</li>
+          <li><strong style="font-weight: 600;">Encargado:</strong> estructura de bodega y registro de cajas antiguas</li>
+          <li><strong style="font-weight: 600;">Enlace:</strong> transferencias y solicitudes</li>
+        </ol>
+        <sc-if value="{{noAsk}}" hint-placeholder-val="{{true}}">
+          <button class="role rolebtn" type="button" onClick="{{askVacio}}"><span>Empezar con la app vacía</span><span aria-hidden="true">→</span></button>
+          <button class="role rolebtn" type="button" onClick="{{askMuestra}}"><span>Volver a los datos de ejemplo</span><span aria-hidden="true">→</span></button>
+        </sc-if>
+        <sc-if value="{{ask}}" hint-placeholder-val="{{false}}">
+          <div role="alertdialog" aria-label="Confirmar cambio de modo" style="border: 2px solid #231f20; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;">
+            <p style="margin: 0; font-size: 14px; line-height: 21px;">{{askTxt}}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button class="btn" type="button" onClick="{{askOk}}" style="min-height: 44px; padding: 0 20px; font-size: 14px;">Sí, continuar</button>
+              <button class="btn2" type="button" onClick="{{askNo}}">Cancelar</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; padding: 10px 12px; border-left: 4px solid #001e5c; background: rgba(0,30,92,.05); font-size: 14px; line-height: 21px;">{{msg}}</p></sc-if>
       </div>
     </div>
   </section>
@@ -60,8 +88,38 @@ a{color:#001e5c}a:hover{color:#313945}
 </x-dc>
 <div aria-hidden="true" style="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;padding:3px 10px;background:rgba(49,57,69,.85);color:#fff;font:500 11px/16px Arial,sans-serif;letter-spacing:.04em;pointer-events:none">PROTOTIPO DE DEMOSTRACIÓN · DATOS DE EJEMPLO</div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const MODO_KEYS = () => { const ks = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('ugda-') === 0 && k.indexOf('ugda-t2-') !== 0) ks.push(k); } } catch (e) {} return ks; };
+const MODO_WIPE = () => { MODO_KEYS().forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} }); };
+const MODO_EMPTY_DB = () => ({ v: 3, cap: 32, estructura: [{ n: 1, nombre: 'Bodega 1', estantes: 12 }, { n: 2, nombre: 'Bodega 2', estantes: 10 }, { n: 3, nombre: 'Bodega 3', estantes: 2 }], cajas: [], pend: [] });
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(p) { super(p); this.state = { ask: '', msg: '' }; }
+  renderVals() {
+    const s = this.state;
+    let vac = false; try { vac = localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) {}
+    const TXT = {
+      vacio: 'Se borrarán los datos de prueba guardados en este navegador (solicitudes, transferencias, bodega, cambios del administrador) y el sistema quedará sin datos operativos de ejemplo. Los recorridos guiados ya vistos se conservan.',
+      muestra: 'Se borrarán todo lo que haya ingresado en el modo de prueba y el sistema volverá a mostrar los datos de ejemplo originales.'
+    };
+    return {
+      modoTxt: vac ? 'App vacía para pruebas' : 'Datos de ejemplo',
+      noAsk: !s.ask, ask: !!s.ask, askTxt: TXT[s.ask] || '',
+      askVacio: () => this.setState({ ask: 'vacio', msg: '' }),
+      askMuestra: () => this.setState({ ask: 'muestra', msg: '' }),
+      askNo: () => this.setState({ ask: '' }),
+      askOk: () => {
+        const w = this.state.ask;
+        if (w === 'vacio') {
+          MODO_WIPE();
+          try { localStorage.setItem('ugda-modo', 'vacio'); localStorage.setItem('ugda-bodega-v3', JSON.stringify(MODO_EMPTY_DB())); } catch (e) {}
+          this.setState({ ask: '', msg: 'La app quedó vacía. Siga el orden recomendado: Administrador, Encargado y Enlace.' });
+        } else if (w === 'muestra') {
+          MODO_WIPE();
+          this.setState({ ask: '', msg: 'Se restauraron los datos de ejemplo.' });
+        }
+      },
+      hasMsg: !!s.msg, msg: s.msg
+    };
+  }
 }
 </script>
 </body>

@@ -106,9 +106,14 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
 .tc-skip{background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(49,57,69,.8);text-decoration:underline;cursor:pointer}
 
 .guia{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d2d2d2;background:#fff;color:#001e5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.guia:hover{border-color:#001e5c}
+.tour-at-welcome::before{content:"";position:fixed;inset:0;background:rgba(35,31,32,.5);z-index:85}
+.tour-card.tc-welcome{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:540px;border-top-width:6px}
+.tour-card.tc-welcome h2{font-size:24px !important;line-height:30px !important}
+.tour-card.tc-welcome .tc-b p:last-of-type{font-size:15px !important;line-height:23px !important}
 </style>
 </helmet>
 <div class="{{tourRoot}}" style="min-height: 1100px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><a href="Main.dc.html" title="Volver al acceso para cambiar el modo de prueba" style="position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 95; display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; border-radius: 999px; border: 1px solid #231f20; background: #e0a100; color: #231f20; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap;">Modo de prueba · app vacía</a></sc-if>
   <aside class="rail" aria-label="Menú del encargado de archivo">
     <div class="rail-in">
     <div class="rail-top">
@@ -117,10 +122,10 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
       <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Archivo Central · UGDA</p>
     </div>
     <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
-      <a class="nav" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
-      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">3</span></a>
-      <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
       <a class="nav on" href="Archivo-Bodega.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"></path></svg><span class="rail-lbl">Bodega y ubicaciones</span></a>
+      <a class="nav" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
+      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><sc-if value="{{nt.hasTr}}" hint-placeholder-val="{{true}}"><span class="cnt">{{nt.trCnt}}</span></sc-if></a>
+      <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
       <a class="nav" href="Archivo-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario por oficina</span></a>
       <a class="nav" href="Archivo-Registro.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path><path d="M17 14v4M15 16h4"></path></svg><span class="rail-lbl">Registro de cajas existentes</span></a>
       <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
@@ -133,13 +138,11 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
       <p class="lbl" style="margin: 0;">Operación de archivo <span class="mut">/ Bodega y ubicaciones</span></p>
       <div style="display: flex; align-items: center; gap: 12px;">
         <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
-        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="bdg">4</span></summary>
+        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><sc-if value="{{nt.hasBdg}}" hint-placeholder-val="{{true}}"><span class="bdg">{{nt.bdg}}</span></sc-if></summary>
           <div class="bell-dd" role="menu" aria-label="Notificaciones">
             <p class="lbl" style="margin: 0 4px 8px;">Notificaciones</p>
-            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>3 transferencias en curso</strong><span>1 por programar · 1 programada · 1 por verificar</span></a>
-            <a class="bell-it" href="Archivo-Bodega.dc.html"><strong>3 cajas por ubicar</strong><span>Transferencia N.º 15 · DPMC</span></a>
-            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>2 solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
-            <a class="bell-it" href="Archivo-Registro.dc.html"><strong>Cajas antiguas sin detalle</strong><span>Continúe el registro por caja</span></a>
+            <sc-for list="{{nt.items}}" as="n" hint-placeholder-count="4"><a class="bell-it" href="{{n.href}}"><strong>{{n.t}}</strong><span>{{n.s}}</span></a></sc-for>
+            <sc-if value="{{nt.none}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 4px 10px 8px; font-size: 14px;">Nada pendiente por ahora.</p></sc-if>
           </div>
         </details>
         <div style="text-align: right; padding-left: 8px;">
@@ -317,13 +320,44 @@ const UGDA_SEED = () => {
     ]
   };
 };
-const ugdaLoad = () => { try { const v = JSON.parse(localStorage.getItem(UGDA_KEY) || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) return v; } catch (e) {} return UGDA_SEED(); };
+const ugdaLoad = () => { try { const v = JSON.parse(localStorage.getItem(UGDA_KEY) || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) return v; } catch (e) {} return ugdaVacio() ? { ...UGDA_SEED(), cajas: [], pend: [] } : UGDA_SEED(); };
 const ugdaSave = (d) => { try { localStorage.setItem(UGDA_KEY, JSON.stringify(d)); } catch (e) {} };
+const ugdaVacio = () => { try { return localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) { return false; } };
+const ugdaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
+const ugdaFlags = () => { const V = ugdaVacio(); return { vac: V, sam: !V }; };
+const ugdaChrome = () => {
+  const VACIO = ugdaVacio();
+  const pl = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+  let items = [], trN = 3;
+  if (!VACIO) {
+    items = [
+      { href: 'Archivo-Transferencias.dc.html', t: '3 transferencias en curso', s: '1 por programar · 1 programada · 1 por verificar' },
+      { href: 'Archivo-Bodega.dc.html', t: '3 cajas por ubicar', s: 'Transferencia N.º 15 · DPMC' },
+      { href: 'Archivo-Bandeja.dc.html', t: '2 solicitudes recibidas', s: 'Pendientes de iniciar atención' },
+      { href: 'Archivo-Registro.dc.html', t: 'Cajas antiguas sin detalle', s: 'Continúe el registro por caja' }
+    ];
+  } else {
+    const db = ugdaJ('ugda-bodega-v3', {}), TR = ugdaJ('ugda-tr-v1', {}), SO = ugdaJ('ugda-sol-v1', {});
+    const cajas = Array.isArray(db.cajas) ? db.cajas : [], pend = Array.isArray(db.pend) ? db.pend : [];
+    const ov = TR.st || {};
+    const trs = (Array.isArray(TR.enviadas) ? TR.enviadas : []).filter((t) => t && t.n != null).map((t) => (ov[t.n] && ov[t.n].st) || t.st);
+    const c = (k) => trs.filter((x) => x === k).length;
+    trN = trs.filter((x) => x !== 'apr').length;
+    if (trN) items.push({ href: 'Archivo-Transferencias.dc.html', t: pl(trN, 'transferencia en curso', 'transferencias en curso'), s: c('sol') + ' por programar · ' + c('prog') + (c('prog') === 1 ? ' programada' : ' programadas') + ' · ' + c('rec') + ' por verificar' });
+    const pu = pend.filter((p) => !cajas.some((x) => x.ofi === p.ofi && +x.num === +p.num));
+    if (pu.length) items.push({ href: 'Archivo-Bodega.dc.html', t: pl(pu.length, 'caja por ubicar', 'cajas por ubicar'), s: Array.from(new Set(pu.map((p) => 'Transferencia N.º ' + String(p.tr || '').replace(/^T/, '') + ' · ' + p.ofi))).join(' · ') });
+    const nu = (Array.isArray(SO.nuevas) ? SO.nuevas : []).filter((n) => n && n.folio && ((SO.st || {})[n.folio] || 'recibida') === 'recibida').length;
+    if (nu) items.push({ href: 'Archivo-Bandeja.dc.html', t: pl(nu, 'solicitud recibida', 'solicitudes recibidas'), s: 'Pendientes de iniciar atención' });
+    const sd = cajas.filter((x) => x.origen === 'ant' && x.st === 'sin').length;
+    if (sd) items.push({ href: 'Archivo-Registro.dc.html', t: 'Cajas antiguas sin detalle', s: pl(sd, 'caja', 'cajas') + ' · Continúe el registro por caja' });
+  }
+  return { vac: VACIO, sam: !VACIO, nt: { items, none: items.length === 0, hasBdg: items.length > 0, bdg: items.length, trCnt: trN, hasTr: trN > 0 } };
+};
 class Component extends DCLogic {
-  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  renderVals() { return { ...this._rv(), ...this._tourVals(), ...ugdaChrome() }; }
   _tourVals() {
     const K = 'ugda-t2-encargado-bodega';
-    const STEPS = [{"at": "mapa", "title": "Mapa de la bodega", "text": "Cada estante tiene 4 anaqueles (A a D); la capacidad por anaquel se define por bodega en Editar estructura. La barra muestra lo ocupado; los llenos se ven en ocre. Cambie de bodega con las pestañas."}, {"at": "detalle", "title": "Anaquel seleccionado", "text": "Haga clic en un anaquel para ver sus cajas. Desde aquí puede reubicar una caja (pide confirmación)."}, {"at": "pend", "title": "Cajas por ubicar", "text": "Las cajas aprobadas esperan aquí. Elija un anaquel con espacio en el mapa y pulse \"Asignar aquí\"."}, {"at": "acciones", "title": "Estructura", "text": "Agregue estantes o edite el nombre de cada bodega y su cantidad de estantes. Quitar un estante siempre pide confirmación."}];
+    const STEPS = [{"at": "welcome", "title": "¡Bienvenida al Sistema de Gestión Documental!", "text": "Como Encargado del Archivo Central, usted administra la bodega: recibe las transferencias de las oficinas, atiende las solicitudes y préstamos, y mantiene cada caja ubicada y registrada. Esta pantalla de Bodega y ubicaciones es su punto de partida: aquí ve cuánto espacio hay, qué cajas faltan por ubicar y dónde está cada una. Desde el menú pasa al Monitoreo, las transferencias y las solicitudes."}, {"at": "mapa", "title": "Mapa de la bodega", "text": "Cada estante tiene 4 anaqueles (A a D); la capacidad por anaquel se define por bodega en Editar estructura. La barra muestra lo ocupado; los llenos se ven en ocre. Cambie de bodega con las pestañas."}, {"at": "detalle", "title": "Anaquel seleccionado", "text": "Haga clic en un anaquel para ver sus cajas. Desde aquí puede reubicar una caja (pide confirmación)."}, {"at": "pend", "title": "Cajas por ubicar", "text": "Las cajas aprobadas esperan aquí. Elija un anaquel con espacio en el mapa y pulse \"Asignar aquí\"."}, {"at": "acciones", "title": "Estructura", "text": "Agregue estantes o edite el nombre de cada bodega y su cantidad de estantes. Quitar un estante siempre pide confirmación."}];
     let seen = true; try { seen = !!localStorage.getItem(K); } catch (e) {}
     const st = this.state && this.state.tour !== undefined ? this.state.tour : (seen ? -1 : 0);
     const end = () => { try { localStorage.setItem(K, '1'); } catch (e) {} this.setState({ tour: -1 }); };
@@ -348,8 +382,8 @@ class Component extends DCLogic {
     }
     return {
       tourPos: cur && cur.at !== 'welcome' && this._posKey === posKey ? (this._pos || 'visibility:hidden;') : '',
-      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: 'on',
-      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
+      tourRoot: cur ? 'tour-at-' + cur.at : '', hasTour: !!cur, tourOn: cur && cur.at === 'welcome' ? 'on tc-welcome' : 'on',
+      tour: cur ? { n: st + 1, total: STEPS.length, title: cur.title, text: cur.text, hasPrev: st > 0, nextLbl: st === STEPS.length - 1 ? 'Empezar a usar' : STEPS[st].at === 'welcome' ? 'Comenzar recorrido' : 'Siguiente', dots: STEPS.map((x, i) => ({ cls: i <= st ? 'on' : '' })) } : {},
       tourNext: () => (st >= STEPS.length - 1 ? end() : go(st + 1)),
       tourPrev: () => go(Math.max(0, st - 1)),
       tourSkip: end,

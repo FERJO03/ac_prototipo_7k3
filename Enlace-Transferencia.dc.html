@@ -146,6 +146,7 @@ a{color:#001e5c}a:hover{color:#313945}
 </style>
 </helmet>
 <div class="{{tourRoot}}" style="min-height: 1300px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><a href="Main.dc.html" title="Volver al acceso para cambiar el modo de prueba" style="position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 95; display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; border-radius: 999px; border: 1px solid #231f20; background: #e0a100; color: #231f20; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap;">Modo de prueba · app vacía</a></sc-if>
   <aside class="rail" aria-label="Menú del enlace documental">
     <div class="rail-in">
     <div class="rail-top">
@@ -195,7 +196,7 @@ a{color:#001e5c}a:hover{color:#313945}
       <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
         <section class="panel" style="padding: 28px; display: flex; flex-direction: column; gap: 14px;">
           <p class="lbl" style="margin: 0; color: #001e5c;">Enviada a aprobación</p>
-          <h2 style="margin: 0; font-size: 26px; font-weight: 600;">Transferencia N.º 23</h2>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 600;">Transferencia N.º {{trNum}}</h2>
           <p style="margin: 0; font-size: 15px; line-height: 23px;">Se enviaron {{totCajas}} caja(s) y {{totAmpos}} ampo(s) al Archivo Central. Imprima el formulario, recoja las firmas y entréguelo junto con las cajas.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 12px;">
             <a class="btn" href="Formato-Inventario.dc.html">Imprimir formulario</a>
@@ -209,7 +210,7 @@ a{color:#001e5c}a:hover{color:#313945}
           <div class="ph"><h2 class="h2">Datos generales</h2><span class="mut" style="font-size: 13px;">Se llenan automáticamente</span></div>
           <div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
             <div><span class="lbl" style="display: block; margin-bottom: 6px;">Unidad remitente</span><div class="ro">Dirección Financiera Institucional</div></div>
-            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Transferencia N.º</span><div class="ro" style="font-weight: 600;">23</div></div>
+            <div><span class="lbl" style="display: block; margin-bottom: 6px;">Transferencia N.º</span><div class="ro" style="font-weight: 600;">{{trNum}}</div></div>
             <label><span class="lbl" style="display: block; margin-bottom: 6px;">Fecha</span><input class="fi" type="date" value="{{fecha}}" onChange="{{setFecha}}" style="min-height: 42px;"></label>
           </div>
           <div style="padding: 0 24px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
@@ -224,7 +225,7 @@ a{color:#001e5c}a:hover{color:#313945}
             <div><h2 class="h2">Cajas y ampos</h2><p class="mut" style="margin: 4px 0 0; font-size: 14px;">El número de caja lo asigna el sistema según la última caja de la oficina en bodega. Los ampos se pueden ajustar, sin repetirse.</p></div>
             <span class="mut" style="font-size: 14px;">{{totCajas}} cajas · {{totAmpos}} ampos con datos · {{totFolios}} folios</span>
           </div>
-          <p style="margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid #001e5c; background: rgba(0,30,92,.05); font-size: 13px; line-height: 19px;"><strong style="font-weight: 600;">Numeración automática.</strong> La última caja de la DFI registrada en bodega es la {{lastCaja}}; esta transferencia continúa desde la {{firstCaja}}. El número de caja no se edita para que nunca se repita. Los ampos continúan desde el {{firstAmpo}} y se pueden ajustar si ya traen numeración.</p>
+          <p style="margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid #001e5c; background: rgba(0,30,92,.05); font-size: 13px; line-height: 19px;"><strong style="font-weight: 600;">Numeración automática.</strong> {{numTxt}} El número de caja no se edita para que nunca se repita. Los ampos continúan desde el {{firstAmpo}} y se pueden ajustar si ya traen numeración.</p>
           <sc-for list="{{cajas}}" as="c" hint-placeholder-count="1">
             <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 2px solid #313945;">
               <div style="padding: 16px 12px; border-right: 1px solid #313945; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
@@ -321,8 +322,30 @@ a{color:#001e5c}a:hover{color:#313945}
 </x-dc>
 <div aria-hidden="true" style="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;padding:3px 10px;background:rgba(49,57,69,.85);color:#fff;font:500 11px/16px Arial,sans-serif;letter-spacing:.04em;pointer-events:none">PROTOTIPO DE DEMOSTRACIÓN · DATOS DE EJEMPLO</div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+const ugdaVacio = () => { try { return localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) { return false; } };
+const ugdaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
+const ugdaFlags = () => { const V = ugdaVacio(); return { vac: V, sam: !V }; };
+const ugdaEx = () => {
+  const VACIO = ugdaVacio();
+  const TR = ugdaJ('ugda-tr-v1', {}), db = ugdaJ('ugda-bodega-v3', {});
+  const cj = VACIO ? [] : [1, 2, 3, 4], am = VACIO ? [] : Array.from({ length: 14 }, (_, i) => i + 1);
+  let maxN = VACIO ? 0 : 22;
+  (Array.isArray(TR.enviadas) ? TR.enviadas : []).forEach((t) => { if (!t) return; maxN = Math.max(maxN, +t.n || 0); if (t.ofi === 'DFI' && Array.isArray(t.detalle)) t.detalle.forEach((c) => { cj.push(+c.num); (c.ampos || []).forEach((a) => am.push(+a.n)); }); });
+  (Array.isArray(db.cajas) ? db.cajas : []).forEach((c) => { if (c && c.ofi === 'DFI') { cj.push(+c.num); (c.ampos || []).forEach((a) => am.push(+a.n)); } });
+  (Array.isArray(db.pend) ? db.pend : []).forEach((p) => { if (p && p.ofi === 'DFI') cj.push(+p.num); });
+  const mx = (a) => a.reduce((m, x) => Math.max(m, +x || 0), 0);
+  return { EXIST_CAJAS: cj, EXIST_AMPOS: am, lastCaja: mx(cj), firstAmpo: mx(am) + 1, trN: maxN + 1 };
+};
+const ugdaSer = () => {
+  const a = ugdaJ('ugda-admin-v1', {}); const s = Array.isArray(a.series) ? a.series : null;
+  const ESP = ['Auditorías internas', 'Conciliaciones bancarias', 'Expedientes de pago', 'Liquidaciones presupuestarias', 'Planillas de remuneraciones', 'Presupuesto'];
+  const GEN = ['Actas', 'Correspondencia', 'Informes de gestión', 'Memorandos'];
+  if (!s) return { ESP, GEN };
+  const nm = (o) => s.filter(o).map((x) => String(x.nombre)).sort((x, y) => x.localeCompare(y));
+  return { ESP: nm((x) => x.ofi === 'DFI'), GEN: nm((x) => x.ofi === 'GENERAL') };
+};
 class Component extends DCLogic {
-  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  renderVals() { return { ...this._rv(), ...this._tourVals(), ...ugdaFlags() }; }
   _tourVals() {
     const K = 'ugda-t2-enlace-transferencia';
     const STEPS = [{"at": "pasos", "title": "Cómo funciona", "text": "Una transferencia pasa por estos 5 pasos. Usted hace los dos primeros aquí; el Archivo Central le avisa la fecha de entrega."}, {"at": "form", "title": "Datos generales", "text": "La oficina, el número de transferencia y las firmas se llenan solos. Solo revise la fecha."}, {"at": "tabla", "title": "Cajas y ampos", "text": "El número de caja lo asigna el sistema. Llene cada ampo; en Tipo de expediente elija una serie de la lista y, si necesita precisar, agregue dos puntos y el detalle (por ejemplo, Correspondencia: Secretaría Ejecutiva). Use \"Agregar ampo\" o \"Agregar caja\" si necesita más.", "demo": true}, {"at": "enviar", "title": "Guardar o enviar", "text": "\"Guardar borrador\" para continuar después. \"Vista de impresión\" para imprimir y firmar. \"Enviar a aprobación\" cuando esté completo."}];
@@ -363,16 +386,18 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     const amp = (n) => ({ n, tipo: '', periodo: '', contenido: '', folios: '', obs: '' });
-    this.state = { fecha: '2026-11-23', cajas: [{ num: 5, ampos: [amp(15), amp(16), amp(17), amp(18), amp(19)] }], sent: false, msg: '', info: '' };
+    this._ex = ugdaEx();
+    const x0 = this._ex;
+    this.state = { fecha: '2026-11-23', cajas: [{ num: x0.lastCaja + 1, ampos: [0, 1, 2, 3, 4].map((i) => amp(x0.firstAmpo + i)) }], sent: false, msg: '', info: '' };
   }
   _rv() {
     const s = this.state;
-    const EXIST_CAJAS = [1, 2, 3, 4];
-    const EXIST_AMPOS = Array.from({ length: 14 }, (_, i) => i + 1);
+    const EX = this._ex || (this._ex = ugdaEx());
+    const EXIST_CAJAS = EX.EXIST_CAJAS, EXIST_AMPOS = EX.EXIST_AMPOS, TRN = EX.trN, FIRST_AMPO = EX.firstAmpo;
     const amp = (n) => ({ n, tipo: '', periodo: '', contenido: '', folios: '', obs: '' });
     const upd = (fn) => { const c = JSON.parse(JSON.stringify(this.state.cajas)); fn(c); this.setState({ cajas: c, msg: '', info: '' }); };
-    const maxAmpo = () => Math.max(14, ...s.cajas.flatMap((c) => c.ampos.map((a) => Number(a.n) || 0)));
-    const LAST_CAJA = 4;
+    const maxAmpo = () => Math.max(FIRST_AMPO - 1, ...s.cajas.flatMap((c) => c.ampos.map((a) => Number(a.n) || 0)));
+    const LAST_CAJA = EX.lastCaja;
     const maxCaja = () => LAST_CAJA + s.cajas.length;
     const cajaCount = {}; const ampoCount = {};
     s.cajas.forEach((c) => { cajaCount[c.num] = (cajaCount[c.num] || 0) + 1; c.ampos.forEach((a) => { ampoCount[a.n] = (ampoCount[a.n] || 0) + 1; }); });
@@ -382,7 +407,7 @@ class Component extends DCLogic {
     const cajas = s.cajas.map((c, ci) => ({
       num: LAST_CAJA + ci + 1, err: '', canRemove: s.cajas.length > 1,
       setNum: (e) => { const v = e.target.value; upd((x) => { x[ci].num = v; }); },
-      remove: () => upd((x) => { x.splice(ci, 1); let n = 15; x.forEach((cj) => cj.ampos.forEach((a) => { a.n = n++; })); }),
+      remove: () => upd((x) => { x.splice(ci, 1); let n = FIRST_AMPO; x.forEach((cj) => cj.ampos.forEach((a) => { a.n = n++; })); }),
       addAmpo: () => { const n = maxAmpo() + 1; upd((x) => { x[ci].ampos.push(amp(n)); }); },
       ampos: c.ampos.map((a, ai) => ({
         ...a, err: ampoBad(a.n) ? 'err' : '',
@@ -393,8 +418,9 @@ class Component extends DCLogic {
         remove: () => upd((x) => { x[ci].ampos.splice(ai, 1); })
       }))
     }));
-    const SER_ESP = ['Auditorías internas', 'Conciliaciones bancarias', 'Expedientes de pago', 'Liquidaciones presupuestarias', 'Planillas de remuneraciones', 'Presupuesto'];
-    const SER_GEN = ['Actas', 'Correspondencia', 'Informes de gestión', 'Memorandos'];
+    const SERC = ugdaSer();
+    const SER_ESP = SERC.ESP;
+    const SER_GEN = SERC.GEN;
     const sp = s.ser; const q = sp ? String(sp.q || '').split(':')[0].trim().toLowerCase() : '';
     const pickSer = (n) => (e) => { if (e && e.preventDefault) e.preventDefault(); const cur = sp ? String((s.cajas[sp.ci].ampos[sp.ai] || {}).tipo || '') : ''; const det = cur.indexOf(':') >= 0 ? cur.slice(cur.indexOf(':')) : ''; upd((c) => { c[sp.ci].ampos[sp.ai].tipo = n + det; }); this.setState({ ser: null }); };
     const serList = (L) => L.filter((x) => !q || x.toLowerCase().indexOf(q) >= 0 || SER_ESP.concat(SER_GEN).some((y) => y.toLowerCase() === q)).map((t) => ({ t, pick: pickSer(t) }));
@@ -402,11 +428,11 @@ class Component extends DCLogic {
     if (!this._serScroll) { this._serScroll = true; window.addEventListener('scroll', () => { if (this.state.ser) this.setState({ ser: null }); }, true); }
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const fTxt = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.fecha || ''); return m ? (+m[3]) + ' de ' + MES[+m[2] - 1] + ' de ' + m[1] : (s.fecha || ''); })();
-    const printData = JSON.stringify({ num: 23, unidad: 'Dirección Financiera Institucional', fecha: fTxt, director: 'Lic. Mauricio Henríquez', enlace: 'Karla Patricia Menjívar',
+    const printData = JSON.stringify({ num: TRN, unidad: 'Dirección Financiera Institucional', fecha: fTxt, director: 'Lic. Mauricio Henríquez', enlace: 'Karla Patricia Menjívar',
       rows: s.cajas.flatMap((c, ci) => c.ampos.map((a) => ({ caja: LAST_CAJA + ci + 1, n: a.n, tipo: a.tipo || '', periodo: a.periodo || '', contenido: a.contenido || '', folios: a.folios || '', obs: a.obs || '' }))) });
     if (this._printData !== printData) { this._printData = printData; try { localStorage.setItem('ugda-print-inv', printData); } catch (e) {} }
     const filled = s.cajas.flatMap((c) => c.ampos).filter((a) => String(a.tipo).trim());
-    const SERIES = ['Expedientes de pago', 'Planillas de remuneraciones', 'Conciliaciones bancarias', 'Liquidaciones presupuestarias', 'Auditorías internas', 'Presupuesto', 'Informes de gestión', 'Correspondencia', 'Memorandos', 'Actas'];
+    const SERIES = SER_ESP.concat(SER_GEN);
     const serieOk = (t) => { const b = String(t || '').split(':')[0].trim().toLowerCase(); return !b || SERIES.some((x) => x.toLowerCase() === b); };
     const validate = () => {
       const bs = s.cajas.flatMap((c) => c.ampos).find((a) => String(a.tipo || '').trim() && !serieOk(a.tipo));
@@ -421,7 +447,8 @@ class Component extends DCLogic {
       serEsp, serGen, serEspNone: !!sp && !serEsp.length, serGenNone: !!sp && !serGen.length,
       closeSerSoon: () => { clearTimeout(this._serT); this._serT = setTimeout(() => { if (this.state.ser) this.setState({ ser: null }); }, 150); },
       serKey: (e) => { if (e.key === 'Escape' || e.key === 'Tab') this.setState({ ser: null }); },
-      lastCaja: LAST_CAJA, firstCaja: LAST_CAJA + 1, firstAmpo: 15,
+      lastCaja: LAST_CAJA, firstCaja: LAST_CAJA + 1, firstAmpo: FIRST_AMPO, trNum: TRN,
+      numTxt: LAST_CAJA > 0 ? 'La última caja de la DFI registrada en bodega es la ' + LAST_CAJA + '; esta transferencia continúa desde la ' + (LAST_CAJA + 1) + '.' : 'La DFI aún no tiene cajas registradas; esta transferencia empieza en la caja ' + (LAST_CAJA + 1) + '.',
       cajas, fecha: s.fecha, sent: s.sent, editing: !s.sent,
       estadoLbl: s.sent ? 'Enviada a aprobación' : 'Borrador',
       totCajas: s.cajas.length, totAmpos: filled.length,
@@ -436,9 +463,9 @@ class Component extends DCLogic {
           const detalle = s.cajas.map((c, ci) => ({ num: LAST_CAJA + ci + 1, ampos: c.ampos.filter((a) => String(a.tipo || '').trim()).map((a) => ({ n: Number(a.n) || a.n, tipo: a.tipo || '', periodo: a.periodo || '', contenido: a.contenido || '', folios: Number(a.folios) || 0, obs: a.obs || '' })) })).filter((c) => c.ampos.length);
           const ns = detalle.flatMap((c) => c.ampos.map((a) => Number(a.n))).filter((n) => n > 0);
           const o = JSON.parse(localStorage.getItem('ugda-tr-v1')) || {};
-          const enviadas = (Array.isArray(o.enviadas) ? o.enviadas : []).filter((t) => t.n !== 23);
-          enviadas.push({ n: 23, ofi: 'DFI', enlace: 'Karla Patricia Menjívar', cajas: detalle.length, ampos: Math.min(...ns) + ' a ' + Math.max(...ns), solicitada: '23/11/2026', propuesta: fTxt, st: 'sol', fecha: '', hora: '', detalle });
-          const st = { ...(o.st || {}) }; delete st[23];
+          const enviadas = (Array.isArray(o.enviadas) ? o.enviadas : []).filter((t) => t.n !== TRN);
+          enviadas.push({ n: TRN, ofi: 'DFI', enlace: 'Karla Patricia Menjívar', cajas: detalle.length, ampos: Math.min(...ns) + ' a ' + Math.max(...ns), solicitada: '23/11/2026', propuesta: fTxt, st: 'sol', fecha: '', hora: '', detalle });
+          const st = { ...(o.st || {}) }; delete st[TRN];
           localStorage.setItem('ugda-tr-v1', JSON.stringify({ enviadas, st }));
         } catch (e) {}
         this.setState({ sent: true, msg: '', info: '' });

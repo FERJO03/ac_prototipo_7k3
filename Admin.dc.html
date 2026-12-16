@@ -116,6 +116,7 @@ a{color:#001e5c}a:hover{color:#313945}
 </style>
 </helmet>
 <div class="{{tourRoot}}" style="min-height: 1420px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><a href="Main.dc.html" title="Volver al acceso para cambiar el modo de prueba" style="position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 95; display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; border-radius: 999px; border: 1px solid #231f20; background: #e0a100; color: #231f20; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap;">Modo de prueba · app vacía</a></sc-if>
   <aside class="rail" aria-label="Menú de administración" data-tour="menu">
     <div class="rail-in">
     <div class="rail-top">
@@ -188,13 +189,13 @@ a{color:#001e5c}a:hover{color:#313945}
       <section aria-label="Indicadores" data-tour="ind" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: 1px solid #d2d2d2;">
         <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
           <p class="lbl" style="margin: 0;">Usuarios activos</p>
-          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">48</p>
-          <p class="mut" style="margin: 0; font-size: 14px;">4 inactivos · 1 bloqueado</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">{{ind.act}}</p>
+          <p class="mut" style="margin: 0; font-size: 14px;">{{ind.actSub}}</p>
         </div>
         <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
           <p class="lbl" style="margin: 0;">Accesos fallidos · 24 h</p>
-          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">3</p>
-          <p class="mut" style="margin: 0; font-size: 14px;">desde 2 cuentas</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">{{ind.fail}}</p>
+          <p class="mut" style="margin: 0; font-size: 14px;">{{ind.failSub}}</p>
         </div>
         <div style="padding: 24px; border-right: 1px solid #d2d2d2;">
           <p class="lbl" style="margin: 0;">Capacidad de bodega</p>
@@ -203,8 +204,8 @@ a{color:#001e5c}a:hover{color:#313945}
         </div>
         <div style="padding: 24px; color: #ffffff; background-color: var(--acento, #001e5c)">
           <p class="lbl" style="margin: 0; color: #d2d2d2;">Último respaldo</p>
-          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">02:00</p>
-          <p style="margin: 0; font-size: 14px; color: #d2d2d2;">Hoy · completado sin errores</p>
+          <p style="margin: 12px 0 4px; font-size: 40px; line-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums;">{{ind.bk}}</p>
+          <p style="margin: 0; font-size: 14px; color: #d2d2d2;">{{ind.bkSub}}</p>
         </div>
       </section>
       </sc-if>
@@ -288,6 +289,8 @@ a{color:#001e5c}a:hover{color:#313945}
             <h2 class="h2" style="color: var(--blanco, #ffffff)">Bitácora de auditoría</h2>
             <a href="#bitacora" onClick="{{go.bitacora}}" style="font-size: 14px; color: var(--blanco, #ffffff)">Ver bitácora completa</a>
           </div>
+          <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 0; padding: 20px 24px 24px; font-size: 14px;">Aún no hay actividad registrada. Aparecerá aquí cuando se usen las pantallas del sistema.</p></sc-if>
+          <sc-if value="{{sam}}" hint-placeholder-val="{{true}}">
           <ol style="list-style: none; margin: 0; padding: 8px 24px 24px;">
             <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">09:20</span><span style="font-size: 15px; line-height: 22px;">Cuenta de Luis Castro bloqueada por 3 intentos fallidos de acceso.</span></li>
             <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">08:12</span><span style="font-size: 15px; line-height: 22px;">Roberto Alfaro asignó el rol Enlace documental a Ricardo Mena (UJ).</span></li>
@@ -295,6 +298,7 @@ a{color:#001e5c}a:hover{color:#313945}
             <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">02:00</span><span style="font-size: 15px; line-height: 22px;">Respaldo automático completado (1.8 GB).</span></li>
             <li style="display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0;"><span class="mut" style="font-size: 13px; font-variant-numeric: tabular-nums;">Ayer</span><span style="font-size: 15px; line-height: 22px;">Se agregó la serie documental “Conciliaciones bancarias” al catálogo.</span></li>
           </ol>
+          </sc-if>
         </article>
         </sc-if>
       </section>
@@ -485,10 +489,13 @@ const adminCap = () => {
   const CAP = db.cap;
   const bods = db.estructura.map((b) => { const c2 = b.estantes * 4 * (+b.cap > 0 ? +b.cap : CAP); const o = db.cajas.filter((c) => +c.bod === b.n).length; return { nombre: b.nombre || 'Bodega ' + b.n, est: b.estantes, ana: b.estantes * 4, uso: o.toLocaleString('en-US') + ' / ' + c2.toLocaleString('en-US'), w: 'width:' + Math.min(100, Math.max(c2 ? Math.round((o / c2) * 100) : 0, o ? 1 : 0)) + '%', cap: c2 }; });
   const tot = bods.reduce((x, b) => x + b.cap, 0), ocup = db.cajas.length;
-  return { bods, tot, ocup, pct: tot ? Math.max(1, Math.round((ocup / tot) * 100)) : 0 };
+  return { bods, tot, ocup, pct: tot ? (ocup ? Math.max(1, Math.round((ocup / tot) * 100)) : 0) : 0 };
 };
+const ugdaVacio = () => { try { return localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) { return false; } };
+const ugdaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
+const ugdaFlags = () => { const V = ugdaVacio(); return { vac: V, sam: !V }; };
 class Component extends DCLogic {
-  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  renderVals() { return { ...this._rv(), ...this._tourVals(), ...ugdaFlags() }; }
   _tourVals() {
     const view = (this.state && this.state.active) || 'top';
     const VIEWS_T = {"usuarios": [{"at": "utab", "title": "Usuarios del sistema", "text": "Cada fila es una cuenta: rol, oficina, último acceso y estado (verde activo, ámbar bloqueado, gris inactivo). Use \"Editar\" para cambiar sus datos, o \"Desbloquear\" y \"Reactivar\" cuando corresponda."}, {"at": "ufil", "title": "Buscar y filtrar", "text": "Busque por nombre o correo, sin importar mayúsculas ni tildes, y filtre por rol o estado."}, {"at": "unew", "title": "Crear un usuario", "text": "\"Nuevo usuario\" pide nombre, correo institucional, rol y oficina. El sistema valida el correo antes de crearlo."}], "oficinas": [{"at": "otab", "title": "Oficinas y responsables", "text": "Cada oficina tiene su director(a), su enlace documental y, si la dirección lo designa, un enlace adicional. Estos nombres se imprimen en las firmas de los formularios."}, {"at": "onew", "title": "Registrar una oficina", "text": "\"Registrar oficina\" pide código, nombre y director(a), y permite asignar el enlace. Use \"Editar\" en una fila para cambiar a sus responsables."}, {"at": "ofic", "title": "Oficial de archivo", "text": "Es uno solo para toda la institución y firma todos los formularios. \"Cambiar encargado\" lo reasigna."}], "ajustes": [{"at": "cats", "title": "Catálogos", "text": "Series documentales (generales y por dirección) y plazo de préstamo. Haga clic en Series para ver, agregar o quitar series; el plazo se ajusta directo en su tarjeta con − y +."}, {"at": "perm", "title": "Permisos por rango", "text": "Resume qué puede hacer cada rol en la aplicación: el administrador gestiona la plataforma, el encargado opera el archivo y el enlace trabaja con su oficina."}]};
@@ -556,6 +563,15 @@ class Component extends DCLogic {
       active: 'top', hl: '', cfgOpen: false, cfg: { correo: 'notificaciones.archivo@seguridad.gob.sv', hora: '02:00', intentos: '3', sesion: '30 minutos' }, fc: {},
       encargado: 'Marta Elena Quintanilla', encOpen: false, encSel: '',
     };
+    try {
+      const a = JSON.parse(localStorage.getItem('ugda-admin-v1') || 'null');
+      if (a && typeof a === 'object') ['users', 'ofis', 'series', 'plazo', 'cfg', 'encargado'].forEach((k) => { if (a[k] !== undefined && a[k] !== null) this.state[k] = a[k]; });
+    } catch (e) {}
+    this._snap = this._snapOf(this.state);
+  }
+  _snapOf(st) { return JSON.stringify({ users: st.users, ofis: st.ofis, series: st.series, plazo: st.plazo, cfg: st.cfg, encargado: st.encargado }); }
+  _persistir() {
+    try { const sn = this._snapOf(this.state); if (sn !== this._snap) { this._snap = sn; localStorage.setItem('ugda-admin-v1', sn); } } catch (e) {}
   }
   norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3500); }
@@ -570,6 +586,8 @@ class Component extends DCLogic {
   }
   _rv() {
     const st = this.state, q = this.norm(st.q).trim();
+    const VACIO = ugdaVacio();
+    this._persistir();
     const words = q ? q.split(/\s+/) : [];
     const all = st.users.map((u, i) => ({ u, i }));
     const list = all.filter(({ u }) => {
@@ -610,20 +628,25 @@ class Component extends DCLogic {
     const alerts = [].concat(
       blocked.map(u => ({ cls: 'warn', title: 'Cuenta bloqueada · ' + u.nombre, sub: '3 intentos fallidos de acceso. Revise y desbloquee si corresponde.',
         open: () => { this.setState({ ...close, q: u.nombre, fRol: 'Todos los roles', fEst: 'Todos' }); this.goTo('usuarios')(); } })),
-      [{ cls: 'warn', title: 'Correo de notificaciones · 2 envíos fallidos', sub: 'Verifique el correo remitente en la configuración.',
-         open: () => this.setState({ ...close, cfgOpen: true, fc: { ...st.cfg } }) },
+      [...(VACIO ? [] : [{ cls: 'warn', title: 'Correo de notificaciones · 2 envíos fallidos', sub: 'Verifique el correo remitente en la configuración.',
+         open: () => this.setState({ ...close, cfgOpen: true, fc: { ...st.cfg } }) }]),
        ...(CP.pct >= 80 ? [{ cls: 'warn', title: 'Capacidad de bodega al ' + CP.pct + ' %', sub: CP.ocup.toLocaleString('en-US') + ' de ' + CP.tot.toLocaleString('en-US') + ' espacios ocupados.',
          open: () => { this.setState(close); this.goTo('bodega')(); } }] : [])]
     );
+    const nAct = st.users.filter((u) => u.est === 'Activo').length, nIna = st.users.filter((u) => u.est === 'Inactivo').length;
+    const IND = VACIO
+      ? { act: String(nAct), actSub: nIna + ' inactivos · ' + blocked.length + (blocked.length === 1 ? ' bloqueado' : ' bloqueados'), fail: '0', failSub: 'sin accesos fallidos', bk: '—', bkSub: 'Sin respaldos registrados' }
+      : { act: '48', actSub: '4 inactivos · 1 bloqueado', fail: '3', failSub: 'desde 2 cuentas', bk: '02:00', bkSub: 'Hoy · completado sin errores' };
     return {
+      ind: IND,
       capPct: CP.pct, capOcup: CP.ocup.toLocaleString('en-US'), capTot: CP.tot.toLocaleString('en-US'), bods: CP.bods,
       q: st.q, fRol: st.fRol, fEst: st.fEst,
       setQ: (e) => this.setState({ q: e.target.value }),
       setRol: (e) => this.setState({ fRol: e.target.value }),
       setEst: (e) => this.setState({ fEst: e.target.value }),
       users, noUsers: users.length === 0,
-      userCount: 'Mostrando ' + users.length + ' de ' + (47 + st.users.length) + ' usuarios',
-      ofis, ofiCount: 'Mostrando ' + st.ofis.length + ' de ' + (9 + st.ofis.length) + ' oficinas.',
+      userCount: 'Mostrando ' + users.length + ' de ' + ((VACIO ? 0 : 47) + st.users.length) + ' usuarios',
+      ofis, ofiCount: 'Mostrando ' + st.ofis.length + ' de ' + ((VACIO ? 0 : 9) + st.ofis.length) + ' oficinas.',
       ofiNames: ['Archivo Central'].concat(st.ofis.map(o => o.nombre)), enlNames,
       newUser: () => this.setState({ uIdx: null, uOpen: true, uErr: false, fu: { nombre: '', correo: '', rol: 'Enlace documental', oficina: st.ofis[0].nombre } }),
       uOpen: st.uOpen, fu: st.fu, uErr: st.uErr,

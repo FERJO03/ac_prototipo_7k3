@@ -111,6 +111,7 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
 </style>
 </helmet>
 <div class="{{tourRoot}}" style="min-height: 1100px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><a href="Main.dc.html" title="Volver al acceso para cambiar el modo de prueba" style="position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 95; display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; border-radius: 999px; border: 1px solid #231f20; background: #e0a100; color: #231f20; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap;">Modo de prueba · app vacía</a></sc-if>
   <aside class="rail" aria-label="Menú del encargado de archivo">
     <div class="rail-in">
     <div class="rail-top">
@@ -119,10 +120,10 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
       <p class="rail-full" style="margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #d2d2d2; white-space: nowrap;">Archivo Central · UGDA</p>
     </div>
     <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
-      <a class="nav" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
-      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><span class="cnt">3</span></a>
-      <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
       <a class="nav" href="Archivo-Bodega.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"></path></svg><span class="rail-lbl">Bodega y ubicaciones</span></a>
+      <a class="nav" href="Archivo-Inicio.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
+      <a class="nav" href="Archivo-Transferencias.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"></path></svg><span class="rail-lbl">Transferencias</span><sc-if value="{{nt.hasTr}}" hint-placeholder-val="{{true}}"><span class="cnt">{{nt.trCnt}}</span></sc-if></a>
+      <a class="nav" href="Archivo-Bandeja.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h5l2 3h4l2-3h5M5 4h14l2 9v7H3v-7z"></path></svg><span class="rail-lbl">Solicitudes y préstamos</span></a>
       <a class="nav" href="Archivo-Inventario.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"></path></svg><span class="rail-lbl">Inventario por oficina</span></a>
       <a class="nav on" href="Archivo-Registro.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path><path d="M17 14v4M15 16h4"></path></svg><span class="rail-lbl">Registro de cajas existentes</span></a>
       <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
@@ -135,13 +136,11 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
       <p class="lbl" style="margin: 0;">Operación de archivo <span class="mut">/ Registro de cajas existentes</span></p>
       <div style="display: flex; align-items: center; gap: 12px;">
         <button class="guia" type="button" onClick="{{tourRestart}}" title="Ver la guía paso a paso de esta pantalla"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg>Guía</button>
-        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span class="bdg">4</span></summary>
+        <details class="bell"><summary class="ico" aria-label="Notificaciones"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><sc-if value="{{nt.hasBdg}}" hint-placeholder-val="{{true}}"><span class="bdg">{{nt.bdg}}</span></sc-if></summary>
           <div class="bell-dd" role="menu" aria-label="Notificaciones">
             <p class="lbl" style="margin: 0 4px 8px;">Notificaciones</p>
-            <a class="bell-it" href="Archivo-Transferencias.dc.html"><strong>3 transferencias en curso</strong><span>1 por programar · 1 programada · 1 por verificar</span></a>
-            <a class="bell-it" href="Archivo-Bodega.dc.html"><strong>3 cajas por ubicar</strong><span>Transferencia N.º 15 · DPMC</span></a>
-            <a class="bell-it" href="Archivo-Bandeja.dc.html"><strong>2 solicitudes recibidas</strong><span>Pendientes de iniciar atención</span></a>
-            <a class="bell-it" href="Archivo-Registro.dc.html"><strong>Cajas antiguas sin detalle</strong><span>Continúe el registro por caja</span></a>
+            <sc-for list="{{nt.items}}" as="n" hint-placeholder-count="4"><a class="bell-it" href="{{n.href}}"><strong>{{n.t}}</strong><span>{{n.s}}</span></a></sc-for>
+            <sc-if value="{{nt.none}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 4px 10px 8px; font-size: 14px;">Nada pendiente por ahora.</p></sc-if>
           </div>
         </details>
         <div style="text-align: right; padding-left: 8px;">
@@ -159,7 +158,7 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
           <h1 style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 600;">Registro de cajas existentes</h1>
           <p class="mut" style="margin: 8px 0 0; font-size: 16px; line-height: 24px;">Registre primero las cajas que ya están en bodega con su ubicación. El detalle de ampos se completa después, caja por caja, a medida que se revisan. Cada caja registrada ocupa su espacio en <a href="Archivo-Bodega.dc.html">Bodega y ubicaciones</a>.</p>
         </div>
-        <button class="lnk" type="button" onClick="{{resetDemo}}" style="font-size: 13px;">Restablecer datos de ejemplo</button>
+        <button class="lnk" type="button" onClick="{{resetDemo}}" style="font-size: 13px;">{{resetLbl}}</button>
       </section>
 
       <section aria-label="Avance" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid #d2d2d2;">
@@ -294,7 +293,7 @@ details.bell{position:relative}details.bell>summary{list-style:none;position:rel
   </div>
 </div>
 </sc-if>
-<datalist id="dl-series"><option value="Auditorías internas" label="Específica · DFI"></option><option value="Conciliaciones bancarias" label="Específica · DFI"></option><option value="Expedientes de pago" label="Específica · DFI"></option><option value="Liquidaciones presupuestarias" label="Específica · DFI"></option><option value="Planillas de remuneraciones" label="Específica · DFI"></option><option value="Presupuesto" label="Específica · DFI"></option><option value="Proyectos" label="Específica · DPMC"></option><option value="Expedientes de personal" label="Específica · DRH"></option><option value="Contratos" label="Específica · UACI"></option><option value="Procesos de licitación" label="Específica · UACI"></option><option value="Dictámenes jurídicos" label="Específica · UJ"></option><option value="Procesos judiciales" label="Específica · UJ"></option><option value="Actas" label="General · todas las direcciones"></option><option value="Correspondencia" label="General · todas las direcciones"></option><option value="Informes de gestión" label="General · todas las direcciones"></option><option value="Memorandos" label="General · todas las direcciones"></option></datalist>
+<datalist id="dl-series"><sc-for list="{{serOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}" label="{{o.l}}"></option></sc-for></datalist>
 </x-dc>
 <div aria-hidden="true" style="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;padding:3px 10px;background:rgba(49,57,69,.85);color:#fff;font:500 11px/16px Arial,sans-serif;letter-spacing:.04em;pointer-events:none">PROTOTIPO DE DEMOSTRACIÓN · DATOS DE EJEMPLO</div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
@@ -324,10 +323,43 @@ const UGDA_SEED = () => {
     ]
   };
 };
-const ugdaLoad = () => { try { const v = JSON.parse(localStorage.getItem(UGDA_KEY) || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) return v; } catch (e) {} return UGDA_SEED(); };
+const ugdaLoad = () => { try { const v = JSON.parse(localStorage.getItem(UGDA_KEY) || 'null'); if (v && v.v === 3 && Array.isArray(v.cajas)) return v; } catch (e) {} return ugdaVacio() ? { ...UGDA_SEED(), cajas: [], pend: [] } : UGDA_SEED(); };
 const ugdaSave = (d) => { try { localStorage.setItem(UGDA_KEY, JSON.stringify(d)); } catch (e) {} };
+const ugdaVacio = () => { try { return localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) { return false; } };
+const ugdaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
+const ugdaFlags = () => { const V = ugdaVacio(); return { vac: V, sam: !V }; };
+const ugdaChrome = () => {
+  const VACIO = ugdaVacio();
+  const pl = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+  let items = [], trN = 3;
+  if (!VACIO) {
+    items = [
+      { href: 'Archivo-Transferencias.dc.html', t: '3 transferencias en curso', s: '1 por programar · 1 programada · 1 por verificar' },
+      { href: 'Archivo-Bodega.dc.html', t: '3 cajas por ubicar', s: 'Transferencia N.º 15 · DPMC' },
+      { href: 'Archivo-Bandeja.dc.html', t: '2 solicitudes recibidas', s: 'Pendientes de iniciar atención' },
+      { href: 'Archivo-Registro.dc.html', t: 'Cajas antiguas sin detalle', s: 'Continúe el registro por caja' }
+    ];
+  } else {
+    const db = ugdaJ('ugda-bodega-v3', {}), TR = ugdaJ('ugda-tr-v1', {}), SO = ugdaJ('ugda-sol-v1', {});
+    const cajas = Array.isArray(db.cajas) ? db.cajas : [], pend = Array.isArray(db.pend) ? db.pend : [];
+    const ov = TR.st || {};
+    const trs = (Array.isArray(TR.enviadas) ? TR.enviadas : []).filter((t) => t && t.n != null).map((t) => (ov[t.n] && ov[t.n].st) || t.st);
+    const c = (k) => trs.filter((x) => x === k).length;
+    trN = trs.filter((x) => x !== 'apr').length;
+    if (trN) items.push({ href: 'Archivo-Transferencias.dc.html', t: pl(trN, 'transferencia en curso', 'transferencias en curso'), s: c('sol') + ' por programar · ' + c('prog') + (c('prog') === 1 ? ' programada' : ' programadas') + ' · ' + c('rec') + ' por verificar' });
+    const pu = pend.filter((p) => !cajas.some((x) => x.ofi === p.ofi && +x.num === +p.num));
+    if (pu.length) items.push({ href: 'Archivo-Bodega.dc.html', t: pl(pu.length, 'caja por ubicar', 'cajas por ubicar'), s: Array.from(new Set(pu.map((p) => 'Transferencia N.º ' + String(p.tr || '').replace(/^T/, '') + ' · ' + p.ofi))).join(' · ') });
+    const nu = (Array.isArray(SO.nuevas) ? SO.nuevas : []).filter((n) => n && n.folio && ((SO.st || {})[n.folio] || 'recibida') === 'recibida').length;
+    if (nu) items.push({ href: 'Archivo-Bandeja.dc.html', t: pl(nu, 'solicitud recibida', 'solicitudes recibidas'), s: 'Pendientes de iniciar atención' });
+    const sd = cajas.filter((x) => x.origen === 'ant' && x.st === 'sin').length;
+    if (sd) items.push({ href: 'Archivo-Registro.dc.html', t: 'Cajas antiguas sin detalle', s: pl(sd, 'caja', 'cajas') + ' · Continúe el registro por caja' });
+  }
+  return { vac: VACIO, sam: !VACIO, nt: { items, none: items.length === 0, hasBdg: items.length > 0, bdg: items.length, trCnt: trN, hasTr: trN > 0 } };
+};
+const ugdaTaken = (db, ofi) => { const s = new Set(); (db.cajas || []).forEach((c) => { if (c.ofi === ofi) s.add(+c.num); }); (db.pend || []).forEach((p) => { if (p.ofi === ofi) s.add(+p.num); }); const T = ugdaJ('ugda-tr-v1', {}); (Array.isArray(T.enviadas) ? T.enviadas : []).forEach((t) => { if (t && t.ofi === ofi && Array.isArray(t.detalle)) t.detalle.forEach((c) => s.add(+c.num)); }); return s; };
+const ugdaSerOpts = () => { const a = ugdaJ('ugda-admin-v1', {}); const s = Array.isArray(a.series) ? a.series : null; if (s) return s.slice().sort((x, y) => (x.ofi === 'GENERAL') - (y.ofi === 'GENERAL') || String(x.ofi).localeCompare(String(y.ofi)) || String(x.nombre).localeCompare(String(y.nombre))).map((x) => ({ v: x.nombre, l: x.ofi === 'GENERAL' ? 'General · todas las direcciones' : 'Específica · ' + x.ofi })); return [{ v: 'Auditorías internas', l: 'Específica · DFI' }, { v: 'Conciliaciones bancarias', l: 'Específica · DFI' }, { v: 'Expedientes de pago', l: 'Específica · DFI' }, { v: 'Liquidaciones presupuestarias', l: 'Específica · DFI' }, { v: 'Planillas de remuneraciones', l: 'Específica · DFI' }, { v: 'Presupuesto', l: 'Específica · DFI' }, { v: 'Proyectos', l: 'Específica · DPMC' }, { v: 'Expedientes de personal', l: 'Específica · DRH' }, { v: 'Contratos', l: 'Específica · UACI' }, { v: 'Procesos de licitación', l: 'Específica · UACI' }, { v: 'Dictámenes jurídicos', l: 'Específica · UJ' }, { v: 'Procesos judiciales', l: 'Específica · UJ' }, { v: 'Actas', l: 'General · todas las direcciones' }, { v: 'Correspondencia', l: 'General · todas las direcciones' }, { v: 'Informes de gestión', l: 'General · todas las direcciones' }, { v: 'Memorandos', l: 'General · todas las direcciones' }]; };
 class Component extends DCLogic {
-  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  renderVals() { return { ...this._rv(), ...this._tourVals(), ...ugdaChrome() }; }
   _tourVals() {
     const K = 'ugda-t2-encargado-registro';
     const STEPS = [{"at": "filtros", "title": "Elija la oficina", "text": "Las cajas antiguas se registran por oficina, con el número que ya tienen."}, {"at": "paso1", "title": "Paso 1: registrar cajas", "text": "Registre una caja o un rango y su ubicación (bodega, estante y anaquel). El sistema avisa si el anaquel no tiene espacio o si el número ya existe."}, {"at": "paso2", "title": "Paso 2: detalle por caja", "text": "Abra una caja cuando la revise y agregue sus ampos. En Tipo de expediente use una serie del catálogo (puede precisarla con dos puntos). \"Guardar avance\" la deja en revisión; \"Marcar detalle completo\" la cierra."}];
@@ -368,8 +400,8 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = {
-      db: ugdaLoad(), ofi: 'UAIP', modo: 'rango', filtro: 'todas', sel: 'UAIP-3', err: '', ok: '', dErr: '',
-      f: { desde: 7, hasta: 10, bod: '1', est: '2', ana: 'B', periodo: '', obs: '' }
+      db: ugdaLoad(), ofi: ugdaVacio() ? 'DFI' : 'UAIP', modo: 'rango', filtro: 'todas', sel: ugdaVacio() ? '' : 'UAIP-3', err: '', ok: '', dErr: '',
+      f: { desde: ugdaVacio() ? 1 : 7, hasta: ugdaVacio() ? 5 : 10, bod: '1', est: '2', ana: 'B', periodo: '', obs: '' }
     };
   }
   componentDidMount() {
@@ -381,10 +413,12 @@ class Component extends DCLogic {
   _rv() {
     const s = this.state, db = s.db, CAP = db.cap;
     const OF = { DFI: 'Dirección Financiera Institucional', UACI: 'Unidad de Adquisiciones y Contrataciones', DRH: 'Dirección de Recursos Humanos', UJ: 'Unidad Jurídica', DPMC: 'Dirección de Proyectos y Mejora Continua', UAIP: 'Unidad de Acceso a la Información Pública' };
+    try { (ugdaJ('ugda-admin-v1', {}).ofis || []).forEach((o) => { if (o && o.cod && !OF[o.cod]) OF[o.cod] = o.nombre; }); } catch (e) {}
     const ST = { sin: 'Sin detalle', rev: 'En revisión', ok: 'Detalle completo' };
     const ubi = (c) => 'B' + c.bod + ' · E' + c.est + ' · ' + c.ana;
     const list = db.cajas.filter((c) => c.ofi === s.ofi);
-    const maxNum = list.reduce((m, c) => Math.max(m, c.num), 0);
+    const taken = ugdaTaken(db, s.ofi);
+    const maxNum = Array.from(taken).reduce((m, x) => Math.max(m, x || 0), 0);
     const allAmpos = list.flatMap((c) => c.ampos.map((a) => +a.n || 0));
     const nextAmpo = (allAmpos.length ? Math.max(...allAmpos) : 0) + 1;
     const idxOf = (c) => db.cajas.findIndex((x) => x.ofi === c.ofi && x.num === c.num);
@@ -411,7 +445,7 @@ class Component extends DCLogic {
     return {
       ofi: s.ofi, ofiNombre: OF[s.ofi],
       ofiOpts: Object.keys(OF).map((k) => ({ v: k, t: k + ' · ' + OF[k] })),
-      setOfi: (e) => { const v = e.target.value; const mx = this.state.db.cajas.filter((x) => x.ofi === v).reduce((m, x) => Math.max(m, x.num), 0); this.setState({ ofi: v, sel: '', err: '', ok: '', f: { ...this.state.f, desde: mx + 1, hasta: '' } }); },
+      setOfi: (e) => { const v = e.target.value; const mx = Array.from(ugdaTaken(this.state.db, v)).reduce((m, x) => Math.max(m, x || 0), 0); this.setState({ ofi: v, sel: '', err: '', ok: '', f: { ...this.state.f, desde: mx + 1, hasta: '' } }); },
       k: { total: list.length, hist: list.filter((x) => x.origen === 'ant').length, trans: list.filter((x) => x.origen !== 'ant').length, sin: n('sin'), rev: n('rev'), pct: pct + ' %', bar: 'width:' + pct + '%' },
       modo1: esRango ? '' : 'on', modoR: esRango ? 'on' : '', esRango, desdeLbl: esRango ? 'Desde caja N.º' : 'Caja N.º',
       setUna: () => this.setState({ modo: 'una', err: '', ok: '' }), setRango: () => this.setState({ modo: 'rango', err: '', ok: '' }),
@@ -425,14 +459,15 @@ class Component extends DCLogic {
         const d = parseInt(f.desde, 10), h = esRango ? parseInt(f.hasta, 10) : d;
         if (!d || d < 1 || !h || h < d) return this.setState({ err: 'Revise los números de caja: el rango debe ir de menor a mayor.', ok: '' });
         const cnt = h - d + 1;
-        const dup = list.filter((x) => x.num >= d && x.num <= h).map((x) => x.num);
+        const dup = Array.from(taken).filter((x) => x >= d && x <= h).sort((a, b) => a - b);
         if (dup.length) return this.setState({ err: 'Ya existen en ' + s.ofi + ': caja ' + dup.join(', ') + '. Cada número de caja es único por oficina.', ok: '' });
         if (cnt > libres) return this.setState({ err: 'El anaquel B' + f.bod + ' · E' + f.est + ' · ' + f.ana + ' solo tiene ' + libres + ' espacios libres. Registre menos cajas o elija otro anaquel.', ok: '' });
         const nuevas = [];
         for (let x = d; x <= h; x++) nuevas.push({ ofi: s.ofi, num: x, bod: +f.bod, est: +f.est, ana: f.ana, origen: 'ant', tr: '', periodo: f.periodo, obs: f.obs, ampos: [], st: 'sin' });
         this.commit({ ...db, cajas: db.cajas.concat(nuevas) }, { err: '', ok: (cnt === 1 ? s.ofi + ' · Caja ' + d + ' registrada' : cnt + ' cajas de ' + s.ofi + ' registradas (' + d + '–' + h + ')') + ' en ' + (bodE.nombre || 'Bodega ' + f.bod) + ', estante ' + f.est + ', anaquel ' + f.ana + '. Ya ocupan su espacio en Bodega y ubicaciones.', sel: s.ofi + '-' + d, f: { ...f, desde: h + 1, hasta: '' } });
       },
-      resetDemo: () => { const d0 = UGDA_SEED(); this.commit(d0, { ofi: 'UAIP', sel: 'UAIP-3', err: '', ok: 'Se restablecieron los datos de ejemplo.', f: { ...f, desde: 7, hasta: 10 } }); },
+      resetLbl: ugdaVacio() ? 'Vaciar el registro de cajas' : 'Restablecer datos de ejemplo', serOpts: ugdaSerOpts(),
+      resetDemo: () => { const V = ugdaVacio(); const d0 = V ? { ...UGDA_SEED(), cajas: [], pend: this.state.db.pend || [] } : UGDA_SEED(); this.commit(d0, { ofi: V ? 'DFI' : 'UAIP', sel: V ? '' : 'UAIP-3', err: '', ok: V ? 'Se vació el registro de cajas.' : 'Se restablecieron los datos de ejemplo.', f: { ...f, desde: V ? 1 : 7, hasta: V ? 5 : 10 } }); },
       chips: [['todas', 'Todas (' + list.length + ')'], ['sin', 'Sin detalle (' + n('sin') + ')'], ['rev', 'En revisión (' + n('rev') + ')'], ['ok', 'Completo (' + n('ok') + ')']].map(([id, t]) => ({ t, on: s.filtro === id ? 'on' : '', pick: () => this.setState({ filtro: id }) })),
       rows, noRows: rows.length === 0,
       emptyTitle: list.length ? 'No hay cajas en este filtro.' : 'Esta oficina aún no tiene cajas registradas.',

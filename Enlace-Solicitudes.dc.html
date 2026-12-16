@@ -144,6 +144,7 @@ a{color:#001e5c}a:hover{color:#313945}
 </style>
 </helmet>
 <div class="{{tourRoot}}" style="min-height: 1100px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><a href="Main.dc.html" title="Volver al acceso para cambiar el modo de prueba" style="position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 95; display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; border-radius: 999px; border: 1px solid #231f20; background: #e0a100; color: #231f20; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap;">Modo de prueba · app vacía</a></sc-if>
   <aside class="rail" aria-label="Menú del enlace documental">
     <div class="rail-in">
     <div class="rail-top">
@@ -212,11 +213,12 @@ a{color:#001e5c}a:hover{color:#313945}
                     <td class="mut" style="white-space: nowrap;">{{r.fecha}}</td>
                   </tr>
                 </sc-for>
-                <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><tr><td colspan="7"><div class="empty-guide"><strong>No hay solicitudes con este filtro.</strong><span class="mut" style="font-size: 14px;">Para pedir información o cajas al Archivo Central use el botón "Nueva solicitud" de arriba.</span></div></td></tr></sc-if>
+                <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><tr><td colspan="7"><div class="empty-guide"><strong>{{emptyTitle}}</strong><span class="mut" style="font-size: 14px;">{{emptyText}}</span></div></td></tr></sc-if>
               </tbody>
             </table>
           </div>
         </section>
+        <sc-if value="{{hasCur}}" hint-placeholder-val="{{true}}">
         <aside data-tour="detalle" class="panel" style="flex: 1 1 380px; min-width: 0;" aria-label="Detalle de la solicitud">
           <div style="padding: 20px 24px; background: #001e5c; color: #fff;">
             <p style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #ffffff;">Solicitud de {{cur.tipoLower}}</p>
@@ -252,6 +254,7 @@ a{color:#001e5c}a:hover{color:#313945}
             </section>
           </div>
         </aside>
+        </sc-if>
       </div>
     </div>
   </main>
@@ -294,8 +297,11 @@ a{color:#001e5c}a:hover{color:#313945}
 </x-dc>
 <div aria-hidden="true" style="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;padding:3px 10px;background:rgba(49,57,69,.85);color:#fff;font:500 11px/16px Arial,sans-serif;letter-spacing:.04em;pointer-events:none">PROTOTIPO DE DEMOSTRACIÓN · DATOS DE EJEMPLO</div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+const ugdaVacio = () => { try { return localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) { return false; } };
+const ugdaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
+const ugdaFlags = () => { const V = ugdaVacio(); return { vac: V, sam: !V }; };
 class Component extends DCLogic {
-  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  renderVals() { return { ...this._rv(), ...this._tourVals(), ...ugdaFlags() }; }
   _tourVals() {
     const K = 'ugda-t2-enlace-solicitudes';
     const STEPS = [{"at": "nuevosol", "title": "Crear una solicitud", "text": "Pulse \"Nueva solicitud\" (aquí o arriba) para pedir información o cajas al Archivo Central. El formulario tiene 4 partes:", "demo": true}, {"at": "filtros", "title": "Filtrar sus solicitudes", "text": "Use las pestañas para ver solo Apoyo, Revisión o Préstamo, y el filtro \"Estado\" para ver las recibidas, en proceso, en espera o finalizadas."}, {"at": "tabla", "title": "Sus solicitudes", "text": "Cada fila es una solicitud. La barra de avance muestra en qué etapa va. Haga clic en una fila para ver su detalle."}, {"at": "detalle", "title": "Detalle y conversación", "text": "Aquí ve las cajas pedidas, las fechas y en qué etapa va su solicitud. Si es un préstamo y ya terminó de usar las cajas, avise aquí la fecha de devolución. Para hablar con el Archivo Central escriba en el seguimiento."}];
@@ -336,7 +342,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     const pend = () => { let f = null; try { f = localStorage.getItem('ugda-enlace-sel'); if (f) localStorage.removeItem('ugda-enlace-sel'); } catch (e) {} return f; };
-    this.state = { tab: 'todas', sel: pend() || 'SOL-2026-0181', extra: {}, draft: '' };
+    this.state = { tab: 'todas', sel: pend() || (ugdaVacio() ? '' : 'SOL-2026-0181'), extra: {}, draft: '' };
     this._selUpd = () => { const f = pend(); if (f) this.setState({ tab: 'todas', sel: f, draft: '' }); else this.forceUpdate(); };
     try { window.addEventListener('storage', this._selUpd); window.addEventListener('focus', this._selUpd); } catch (e) {}
   }
@@ -354,7 +360,8 @@ class Component extends DCLogic {
     const TL = { apoyo: 'Apoyo', revision: 'Revisión', prestamo: 'Préstamo' };
     const XK = { apoyo: ['Entrega', 'Copia digital por correo institucional'], revision: ['Visita a bodega', 'Por confirmar'], prestamo: ['Devolución', 'Por confirmar'] };
     const NU = SO.nuevas.filter((n) => n && n.folio).map((n) => ({ folio: n.folio, tipo: TL[n.tipo] || 'Apoyo', k: n.tipo, asunto: n.asunto, ref: n.ref || (n.cajas || []).map((c) => c.id + ' · ampos ' + c.ampos).join(' / '), st: 'recibida', fecha: n.fecha, extraK: (XK[n.tipo] || XK.apoyo)[0], extraV: (XK[n.tipo] || XK.apoyo)[1], msgs: [] }));
-    const D = NU.concat([
+    const VACIO = ugdaVacio();
+    const D = NU.concat(VACIO ? [] : [
       { folio: 'SOL-2026-0187', tipo: 'Préstamo', k: 'prestamo', asunto: 'Expedientes de pago a proveedores, ejercicio 2024', ref: 'Caja 1 · ampos 1, 2', st: 'recibida', fecha: '03/11/2026', extraK: 'Devolución', extraV: '24/11/2026 (15 días hábiles)', msgs: [] },
       { folio: 'SOL-2026-0184', tipo: 'Préstamo', k: 'prestamo', asunto: 'Liquidaciones presupuestarias 2023', ref: 'Caja 2 · completa', st: 'entregado', fecha: '29/10/2026', extraK: 'Préstamo', extraV: 'Entregado el 31/10/2026 · devolver antes del 14/11/2026 (vencido)', msgs: [Y('29/10 15:00', 'La caja fue entregada a su oficina. Recuerde la devolución el 14/11.')] },
       { folio: 'SOL-2026-0181', tipo: 'Revisión', k: 'revision', asunto: 'Revisión de conciliaciones bancarias 2022–2023', ref: 'Caja 1 · ampos 3, 4', st: 'espera', fecha: '20/10/2026', extraK: 'Visita a bodega', extraV: 'Por confirmar', msgs: [Y('20/11 09:40', 'Propongo la visita el jueves 26/11 a las 9:00. ¿Le funciona?')] },
@@ -369,12 +376,14 @@ class Component extends DCLogic {
       return { ...r, tipoLower: r.tipo.toLowerCase(), estado: st[0], cls: st[1], s1: st[2] >= 1 ? (st[2] === 1 ? 'c' : 'd') : '', s2: st[2] >= 2 ? (st[2] === 2 ? 'c' : 'd') : '', s3: st[2] >= 3 ? 'd' : '',
         rowCls: r.folio === s.sel ? 'cur' : '', pick: () => this.setState({ sel: r.folio, draft: '' }) };
     };
-    const D2 = D.map((r) => ({ ...r, st: SO.st[r.folio] || (s.over || {})[r.folio] || r.st }));
+    const D2 = D.map((r) => { const st = SO.st[r.folio] || (s.over || {})[r.folio] || r.st; const dv = SO.deliv[r.folio]; return { ...r, st, ...(dv && dv.entregado && (st === 'entregado' || st === 'devolucion') ? { extraK: 'Préstamo', extraV: 'Entregado el ' + dv.entregado + ' · devolver antes del ' + dv.devolucion } : {}) }; });
     const rows = D2.filter((r) => (s.tab === 'todas' || r.k === s.tab) && (!s.fEst || s.fEst === 'Todos' || ST[r.st][0] === s.fEst)).map(deco);
-    const cur = deco(D2.find((r) => r.folio === s.sel) || D2[0]);
+    const cur = deco(D2.find((r) => r.folio === s.sel) || D2[0] || { folio: '', tipo: 'Apoyo', k: 'apoyo', asunto: '', ref: '', st: 'recibida', fecha: '', extraK: '', extraV: '', msgs: [] });
     const msgs = cur.msgs.concat((SO.msgs[cur.folio] || []).map((m) => (m.de === 'archivo' ? { autor: (m.quien || 'Marta Quintanilla') + ' · Encargado de archivo', cuando: m.cuando, texto: m.texto, cls: 'them' } : M(m.cuando, m.texto))));
     return {
-      fEst: s.fEst || 'Todos', setEst: (e) => this.setState({ fEst: e.target.value }), noRows: rows.length === 0,
+      fEst: s.fEst || 'Todos', setEst: (e) => this.setState({ fEst: e.target.value }), noRows: rows.length === 0, hasCur: D2.length > 0,
+      emptyTitle: D2.length === 0 ? 'Aún no tiene solicitudes.' : 'No hay solicitudes con este filtro.',
+      emptyText: D2.length === 0 ? 'Para pedir información o cajas al Archivo Central use el botón "Nueva solicitud" de arriba.' : 'Cambie la pestaña o el estado para ver otras.',
       isEnt: cur.st === 'entregado', isDev: cur.st === 'devolucion', devFecha: s.devFecha || '2026-11-25',
       setDevFecha: (e) => this.setState({ devFecha: e.target.value }),
       avisarDev: () => { const f = (this.state.devFecha || '2026-11-25').split('-').reverse().join('/'); const o = this._store(); o.st[cur.folio] = 'devolucion'; o.deliv[cur.folio] = { ...(o.deliv[cur.folio] || {}), aviso: 'El enlace llevará la caja el ' + f }; o.msgs[cur.folio] = (o.msgs[cur.folio] || []).concat([{ de: 'enlace', quien: 'Karla Patricia Menjívar', cuando: 'Hoy 23/11', texto: 'Aviso de devolución: llevaré las cajas al Archivo Central el ' + f + '.' }]); this._save(o); this.setState({ over: { ...(this.state.over || {}), [cur.folio]: 'devolucion' }, devTxt: { ...(this.state.devTxt || {}), [cur.folio]: f } }); },

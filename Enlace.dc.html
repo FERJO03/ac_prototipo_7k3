@@ -119,6 +119,7 @@ a{color:#001e5c}a:hover{color:#313945}
 </style>
 </helmet>
 <div class="{{tourRoot}}" style="min-height: 1000px; display: flex; flex-wrap: wrap; font-family: 'Public Sans', Arial, sans-serif; color: #313945; background: #ffffff;">
+  <sc-if value="{{vac}}" hint-placeholder-val="{{false}}"><a href="Main.dc.html" title="Volver al acceso para cambiar el modo de prueba" style="position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 95; display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; border-radius: 999px; border: 1px solid #231f20; background: #e0a100; color: #231f20; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap;">Modo de prueba · app vacía</a></sc-if>
   <aside class="rail" aria-label="Menú del enlace documental" data-tour="menu">
     <div class="rail-in">
     <div class="rail-top">
@@ -161,6 +162,7 @@ a{color:#001e5c}a:hover{color:#313945}
         <p class="mut" style="margin: 8px 0 0; font-size: 16px;">Resumen de las solicitudes y del inventario de su oficina en el Archivo Central.</p>
       </section>
 
+      <sc-if value="{{sam}}" hint-placeholder-val="{{true}}">
       <section role="status" data-tour="aviso" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border: 1px solid #001e5c;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#001e5c" stroke-width="1.6"><path d="M12 7v5l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg>
@@ -168,30 +170,47 @@ a{color:#001e5c}a:hover{color:#313945}
         </div>
         <a href="Enlace-Solicitudes.dc.html" onClick="{{go0184}}" style="font-size: 14px;">Ver solicitud</a>
       </section>
+      </sc-if>
 
       <section aria-label="Indicadores" data-tour="ind" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid #d2d2d2;">
-        <a href="Enlace-Solicitudes.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Solicitudes abiertas</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">3</p><p class="mut" style="margin: 0; font-size: 14px;">1 recibida · 1 en préstamo · 1 en espera</p></a>
-        <a href="Enlace-Solicitudes.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Préstamos activos</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">1</p><p class="mut" style="margin: 0; font-size: 14px;">vencido el 14/11</p></a>
-        <a href="Enlace-Inventario.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Cajas en bodega</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">4</p><p class="mut" style="margin: 0; font-size: 14px;">14 ampos · 5,410 folios</p></a>
+        <a href="Enlace-Solicitudes.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Solicitudes abiertas</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">{{k.sol}}</p><p class="mut" style="margin: 0; font-size: 14px;">{{k.solSub}}</p></a>
+        <a href="Enlace-Solicitudes.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Préstamos activos</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">{{k.pr}}</p><p class="mut" style="margin: 0; font-size: 14px;">{{k.prSub}}</p></a>
+        <a href="Enlace-Inventario.dc.html" style="padding: 22px 24px; border-right: 1px solid #d2d2d2; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Cajas en bodega</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">{{k.cj}}</p><p class="mut" style="margin: 0; font-size: 14px;">{{k.cjSub}}</p></a>
         <a href="Enlace-Inventario.dc.html" style="padding: 22px 24px; color: #313945; text-decoration: none;"><p class="lbl" style="margin: 0;">Transferencias</p><p style="margin: 10px 0 2px; font-size: 36px; font-weight: 600;">{{trApr}}</p><p class="mut" style="margin: 0; font-size: 14px;">{{trSub}}</p></a>
       </section>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px;">
         <section class="panel">
           <div class="ph"><h2 class="h2">Solicitudes en curso</h2><a href="Enlace-Solicitudes.dc.html" style="font-size: 14px;">Ver todas</a></div>
+          <sc-if value="{{vac}}" hint-placeholder-val="{{false}}">
+          <ul style="list-style: none; margin: 0; padding: 0 24px;">
+            <sc-for list="{{solL}}" as="r" hint-placeholder-count="3"><li><a class="solrow" href="Enlace-Solicitudes.dc.html" onClick="{{r.go}}" aria-label="Ver solicitud {{r.folio}}" style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">{{r.folio}} · {{r.tipo}}</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{r.ref}}</p></div><span class="tag {{r.cls}}" style="align-self: center;">{{r.tag}}</span></a></li></sc-for>
+          </ul>
+          <sc-if value="{{solNone}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 0; padding: 18px 24px; font-size: 14px;">No tiene solicitudes en curso. Cree una con "Nueva solicitud".</p></sc-if>
+          </sc-if>
+          <sc-if value="{{sam}}" hint-placeholder-val="{{true}}">
           <ul style="list-style: none; margin: 0; padding: 0 24px;">
             <li><a class="solrow" href="Enlace-Solicitudes.dc.html" onClick="{{go0187}}" aria-label="Ver solicitud SOL-2026-0187" style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">SOL-2026-0187 · Préstamo</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">Caja 1 · ampos 1, 2</p></div><span class="tag" style="align-self: center;">Recibida</span></a></li>
             <li><a class="solrow" href="Enlace-Solicitudes.dc.html" onClick="{{go0184}}" aria-label="Ver solicitud SOL-2026-0184" style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">SOL-2026-0184 · Préstamo</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">Caja 2 · completa · vencido</p></div><span class="tag az" style="align-self: center;">En préstamo</span></a></li>
             <li><a class="solrow" href="Enlace-Solicitudes.dc.html" onClick="{{go0181}}" aria-label="Ver solicitud SOL-2026-0181" style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0;"><div><p style="margin: 0; font-weight: 600;">SOL-2026-0181 · Revisión</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">Caja 1 · ampos 3, 4 · 1 mensaje nuevo</p></div><span class="tag ds" style="align-self: center;">En espera</span></a></li>
           </ul>
+          </sc-if>
         </section>
         <section class="panel">
           <div class="ph"><h2 class="h2">Transferencias</h2><a href="Enlace-Inventario.dc.html" style="font-size: 14px;">Ver inventario</a></div>
+          <sc-if value="{{vac}}" hint-placeholder-val="{{false}}">
+          <ul style="list-style: none; margin: 0; padding: 0 24px;">
+            <sc-for list="{{trL}}" as="t" hint-placeholder-count="2"><li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º {{t.n}}</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{t.sub}}</p></div><span class="{{t.cls}}" style="align-self: center;">{{t.tag}}</span></li></sc-for>
+          </ul>
+          <sc-if value="{{trNone}}" hint-placeholder-val="{{false}}"><p class="mut" style="margin: 0; padding: 18px 24px; font-size: 14px;">Aún no ha enviado transferencias. Use "Nueva transferencia" para enviar sus primeras cajas.</p></sc-if>
+          </sc-if>
+          <sc-if value="{{sam}}" hint-placeholder-val="{{true}}">
           <ul style="list-style: none; margin: 0; padding: 0 24px;">
             <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 23</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{tr23Sub}}</p></div><span class="{{tr23Cls}}" style="align-self: center;">{{tr23Tag}}</span></li>
             <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d2d2d2;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 22</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">14/08/2026 · cajas 3–4 · ampos 9–14</p></div><span class="tag gr" style="align-self: center;">Aprobada</span></li>
             <li style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0;"><div><p style="margin: 0; font-weight: 600;">Transferencia N.º 18</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">03/03/2025 · cajas 1–2 · ampos 1–8</p></div><span class="tag gr" style="align-self: center;">Aprobada</span></li>
           </ul>
+          </sc-if>
         </section>
       </div>
     </div>
@@ -237,8 +256,37 @@ a{color:#001e5c}a:hover{color:#313945}
 </x-dc>
 <div aria-hidden="true" style="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;padding:3px 10px;background:rgba(49,57,69,.85);color:#fff;font:500 11px/16px Arial,sans-serif;letter-spacing:.04em;pointer-events:none">PROTOTIPO DE DEMOSTRACIÓN · DATOS DE EJEMPLO</div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const ugdaVacio = () => { try { return localStorage.getItem('ugda-modo') === 'vacio'; } catch (e) { return false; } };
+const ugdaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
+const ugdaFlags = () => { const V = ugdaVacio(); return { vac: V, sam: !V }; };
+const ugdaInv = (ofi) => {
+  const db = ugdaJ('ugda-bodega-v3', {}), TR = ugdaJ('ugda-tr-v1', {}), SO = ugdaJ('ugda-sol-v1', {});
+  const cajasB = Array.isArray(db.cajas) ? db.cajas : [];
+  const ov = TR.st || {};
+  const dfmt = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (f || ''); };
+  const loans = {};
+  (Array.isArray(SO.nuevas) ? SO.nuevas : []).forEach((n) => { if (!n || n.tipo !== 'prestamo' || (n.ofi || 'DFI') !== ofi) return; const st = (SO.st || {})[n.folio] || 'recibida'; if (st === 'entregado' || st === 'devolucion') (n.cajas || []).forEach((c) => { loans[String(c.id).replace(/^Caja /, '')] = true; }); });
+  const ubiOf = (b) => { const bd = (db.estructura || []).find((e) => e.n === +b.bod); return (bd && bd.nombre ? bd.nombre : 'Bodega ' + b.bod) + ' · Estante ' + String(b.est).padStart(2, '0') + ' · Anaquel ' + b.ana; };
+  const used = new Set(), out = [];
+  (Array.isArray(TR.enviadas) ? TR.enviadas : []).filter((t) => t && t.ofi === ofi && ((ov[t.n] && ov[t.n].st) || t.st) === 'apr' && Array.isArray(t.detalle)).sort((a, b) => a.n - b.n).forEach((t) => {
+    const v = { ...t, ...(ov[t.n] || {}) };
+    const cajas = t.detalle.map((c) => {
+      const b = cajasB.find((x) => x.ofi === ofi && +x.num === +c.num);
+      used.add(+c.num);
+      const estado = loans[c.num] ? 'En préstamo' : b ? 'En bodega' : 'Por ubicar';
+      return { num: +c.num, estado, cls: estado === 'En préstamo' ? 'pz' : estado === 'Por ubicar' ? 'ds' : '', ubi: b ? ubiOf(b) : 'Pendiente de asignar', ampos: (c.ampos || []).map((a) => ({ n: a.n, tipo: a.tipo || '', periodo: a.periodo || '', contenido: a.contenido || '', folios: a.folios || 0, obs: a.obs || '' })) };
+    });
+    out.push({ n: t.n, fecha: dfmt(v.fecha) || v.solicitada || '', cajas });
+  });
+  const ant = cajasB.filter((x) => x.ofi === ofi && !used.has(+x.num)).sort((a, b) => a.num - b.num);
+  if (ant.length) out.push({ n: 'Registro', fecha: '', cajas: ant.map((b) => {
+    const estado = loans[b.num] ? 'En préstamo' : 'En bodega';
+    return { num: +b.num, estado, cls: estado === 'En préstamo' ? 'pz' : '', ubi: ubiOf(b), ampos: (b.ampos || []).map((a) => ({ n: a.n, tipo: a.tipo || '', periodo: a.periodo || '', contenido: a.contenido || '', folios: a.folios || 0, obs: a.obs || '' })) };
+  }) });
+  return out;
+};
 class Component extends DCLogic {
-  renderVals() { return { ...this._rv(), ...this._tourVals() }; }
+  renderVals() { return { ...this._rv(), ...this._tourVals(), ...ugdaFlags() }; }
   _tourVals() {
     const K = 'ugda-t2-enlace';
     const STEPS = [{"at": "welcome", "title": "¡Bienvenida al Sistema de Gestión Documental!", "text": "Como enlace documental, usted representa a su oficina ante el Archivo Central: pide información o cajas cuando su dirección las necesita y envía a la bodega las cajas de su oficina. Este Resumen le muestra de un vistazo cómo van sus solicitudes, préstamos y transferencias."}, {"at": "menu", "title": "Su menú", "text": "A la izquierda está su menú. Al pasar el mouse se despliega con los nombres: Resumen, Mis solicitudes e Inventario de la oficina."}, {"at": "nuevo", "title": "Botones rápidos", "text": "Estos botones están en todas las pantallas. Guía: repite el recorrido de la pantalla donde esté. Nueva transferencia: para enviar cajas de su oficina a la bodega. Nueva solicitud: para pedir información o cajas al Archivo Central. Para ver cómo se usa cada uno, haga clic en el botón: el formulario tiene su propia guía paso a paso."}, {"at": "aviso", "title": "Avisos importantes", "text": "Aquí aparecen los avisos que requieren su atención, por ejemplo la fecha de devolución de un préstamo."}, {"at": "ind", "title": "Resumen de su oficina", "text": "Estos números resumen sus solicitudes, préstamos, cajas en bodega y transferencias. Haga clic en cualquiera para ver el detalle."}, {"at": "ayuda", "title": "¿Dudas? Abra Ayuda", "text": "En Ayuda encontrará cada proceso explicado paso a paso y el significado de términos como ampo, folio o transferencia. También puede repetir este recorrido."}];
@@ -289,10 +337,31 @@ class Component extends DCLogic {
         return { st: v.st, label: L[v.st] || 'Enviada', cajas: v.cajas };
       } catch (e) { return null; }
     })();
+    const VACIO = ugdaVacio();
+    let K = { sol: '3', solSub: '1 recibida · 1 en préstamo · 1 en espera', pr: '1', prSub: 'vencido el 14/11', cj: '4', cjSub: '14 ampos · 5,410 folios' };
+    let solL = [], trL = [], vTr = null;
+    if (VACIO) {
+      const SO = ugdaJ('ugda-sol-v1', {}), TRS = ugdaJ('ugda-tr-v1', {}), OV = TRS.st || {};
+      const pl = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+      const nu = (Array.isArray(SO.nuevas) ? SO.nuevas : []).filter((n) => n && n.folio).map((n) => ({ ...n, st: (SO.st || {})[n.folio] || 'recibida' }));
+      const open = nu.filter((n) => n.st !== 'finalizada');
+      const LB = { recibida: ['recibida', 'Recibida', ''], proceso: ['en proceso', 'En proceso', 'az'], espera: ['en espera', 'En espera', 'ds'], entregado: ['en préstamo', 'En préstamo', 'pz'], devolucion: ['devolución avisada', 'Devolución avisada', 'ds'] };
+      const cnt = {}; open.forEach((n) => { cnt[n.st] = (cnt[n.st] || 0) + 1; });
+      const loans = open.filter((n) => n.tipo === 'prestamo' && (n.st === 'entregado' || n.st === 'devolucion'));
+      const TL = { apoyo: 'Apoyo', revision: 'Revisión', prestamo: 'Préstamo' };
+      solL = open.slice(0, 5).map((n) => ({ folio: n.folio, tipo: TL[n.tipo] || 'Solicitud', ref: n.ref || (n.cajas || []).map((c) => c.id + ' · ampos ' + c.ampos).join(' / '), tag: (LB[n.st] || LB.recibida)[1], cls: (LB[n.st] || LB.recibida)[2], go: () => { try { localStorage.setItem('ugda-enlace-sel', n.folio); } catch (e) {} } }));
+      const cj = ugdaInv('DFI').flatMap((g) => g.cajas); const am = cj.flatMap((c) => c.ampos);
+      const folios = am.reduce((x, a) => x + (Number(a.folios) || 0), 0);
+      K = { sol: String(open.length), solSub: open.length ? Object.keys(cnt).map((k) => cnt[k] + ' ' + (LB[k] || LB.recibida)[0]).join(' · ') : 'Sin solicitudes abiertas', pr: String(loans.length), prSub: loans.length ? 'en su oficina' : 'Sin préstamos activos', cj: String(cj.length), cjSub: am.length + ' ampos · ' + folios.toLocaleString('en-US') + ' folios' };
+      const mine = (Array.isArray(TRS.enviadas) ? TRS.enviadas : []).filter((t) => t && t.ofi === 'DFI').map((t) => ({ ...t, ...(OV[t.n] || {}) })).sort((a, b) => b.n - a.n);
+      trL = mine.map((t) => ({ n: t.n, sub: (t.solicitada || '') + ' · ' + pl(t.cajas, 'caja', 'cajas') + ' · ampos ' + t.ampos, tag: t.st === 'apr' ? 'Aprobada' : t.st === 'prog' ? 'Programada' : t.st === 'rec' ? 'Por verificar' : 'Enviada', cls: t.st === 'apr' ? 'tag gr' : 'tag az' }));
+      vTr = { apr: mine.filter((t) => t.st === 'apr').length, tram: mine.filter((t) => t.st !== 'apr').length };
+    }
     return {
+      k: K, solL, solNone: solL.length === 0, trL, trNone: trL.length === 0,
       go0184: go('0184'), go0187: go('0187'), go0181: go('0181'),
-      trApr: String(2 + (t23 && t23.st === 'apr' ? 1 : 0)),
-      trSub: !t23 ? 'aprobadas · 1 en borrador' : t23.st === 'apr' ? 'aprobadas' : 'aprobadas · 1 en trámite',
+      trApr: vTr ? String(vTr.apr) : String(2 + (t23 && t23.st === 'apr' ? 1 : 0)),
+      trSub: vTr ? (vTr.tram ? 'aprobadas · ' + vTr.tram + ' en trámite' : 'aprobadas') : !t23 ? 'aprobadas · 1 en borrador' : t23.st === 'apr' ? 'aprobadas' : 'aprobadas · 1 en trámite',
       tr23Sub: !t23 ? 'Borrador · inicia en caja 5, ampo 15' : t23.label + ' · ' + t23.cajas + ' caja(s)',
       tr23Tag: !t23 ? 'Borrador' : t23.st === 'apr' ? 'Aprobada' : t23.st === 'prog' ? 'Programada' : t23.st === 'rec' ? 'Por verificar' : 'Enviada',
       tr23Cls: !t23 ? 'tag ds' : t23.st === 'apr' ? 'tag gr' : 'tag az'
