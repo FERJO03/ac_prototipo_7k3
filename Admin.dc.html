@@ -126,8 +126,8 @@ a{color:#001e5c}a:hover{color:#313945}
     </div>
     <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 2px;">
       <a class="{{nav.top}}" href="Admin.dc.html" onClick="{{go.top}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span class="rail-lbl">Monitoreo</span></a>
-      <a class="{{nav.usuarios}}" href="#usuarios" onClick="{{go.usuarios}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"></path></svg><span class="rail-lbl">Usuarios y roles</span></a>
       <a class="{{nav.oficinas}}" href="#oficinas" onClick="{{go.oficinas}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"></path></svg><span class="rail-lbl">Oficinas y responsables</span></a>
+      <a class="{{nav.usuarios}}" href="#usuarios" onClick="{{go.usuarios}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"></path></svg><span class="rail-lbl">Usuarios y roles</span></a>
       <a class="{{nav.ajustes}}" href="#catalogos" onClick="{{go.ajustes}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span class="rail-lbl">Catálogos y permisos</span></a>
       <a class="nav" href="Ayuda.dc.html" data-tour="ayuda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"></path></svg><span class="rail-lbl">Ayuda</span></a>
     </nav>
@@ -181,7 +181,7 @@ a{color:#001e5c}a:hover{color:#313945}
         </div>
         <div data-tour="acciones" style="display: flex; flex-wrap: wrap; gap: 12px;">
           <a class="btn2" href="#sistema" onClick="{{openCfg}}">Configuración</a>
-          <button class="btn" type="button" onClick="{{newUser}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nuevo usuario</button>
+          <sc-if value="{{notUsr}}" hint-placeholder-val="{{true}}"><button class="btn" type="button" onClick="{{newUser}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Nuevo usuario</button></sc-if>
         </div>
       </section>
 
@@ -247,7 +247,7 @@ a{color:#001e5c}a:hover{color:#313945}
             <thead><tr><th>Usuario</th><th>Rol<span class="hint" tabindex="0" data-tip="Administrador total: gestiona la plataforma. Encargado de archivo: maneja la bodega, las transferencias y las solicitudes. Enlace documental: representa a su oficina.">?</span></th><th>Oficina</th><th>Último acceso</th><th>Estado</th><th><span style="position: absolute; left: -9999px;">Acciones</span></th></tr></thead>
             <tbody>
               <sc-for list="{{users}}" as="u" hint-placeholder-count="5">
-              <tr><td><p style="margin: 0;">{{u.nombre}}</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{u.correo}}</p></td><td><span class="{{u.tagCls}}">{{u.rol}}</span></td><td>{{u.oficina}}</td><td class="mut">{{u.acceso}}</td><td><span class="{{u.estCls}}">{{u.estTxt}}</span></td><td style="text-align: right; white-space: nowrap; font-size: 14px;"><button class="lnk" type="button" onClick="{{u.edit}}">Editar</button><sc-if value="{{u.canAct}}" hint-placeholder-val="{{false}}"><span class="mut"> · </span><button class="lnk" type="button" onClick="{{u.act}}">{{u.actTxt}}</button></sc-if></td></tr>
+              <tr><td><p style="margin: 0;">{{u.nombre}}</p><p class="mut" style="margin: 2px 0 0; font-size: 13px;">{{u.correo}}</p></td><td><span class="{{u.tagCls}}">{{u.rol}}</span></td><td>{{u.oficina}}</td><td class="mut">{{u.acceso}}</td><td><span class="{{u.estCls}}">{{u.estTxt}}</span></td><td style="text-align: right; white-space: nowrap; font-size: 14px;"><button class="lnk" type="button" onClick="{{u.edit}}">Editar</button><sc-if value="{{u.canAct}}" hint-placeholder-val="{{false}}"><span class="mut"> · </span><button class="lnk" type="button" onClick="{{u.act}}">{{u.actTxt}}</button></sc-if><sc-if value="{{u.canDel}}" hint-placeholder-val="{{true}}"><span class="mut"> · </span><button class="lnk" type="button" onClick="{{u.ask}}" style="color: #a1261d;">Eliminar</button></sc-if><sc-if value="{{u.asking}}" hint-placeholder-val="{{false}}"><span style="display: block; margin-top: 6px; color: #a1261d; font-size: 13px;">¿Eliminar este usuario? No se puede deshacer. <button class="lnk" type="button" onClick="{{u.del}}" style="color: #a1261d; font-weight: 600;">Sí, eliminar</button> · <button class="lnk" type="button" onClick="{{u.noDel}}">Cancelar</button></span></sc-if></td></tr>
               </sc-for>
               <sc-if value="{{noUsers}}" hint-placeholder-val="{{false}}"><tr><td colspan="6" class="mut" style="text-align: center; padding: 24px;">No hay usuarios que coincidan con los filtros.</td></tr></sc-if>
             </tbody>
@@ -318,7 +318,7 @@ a{color:#001e5c}a:hover{color:#313945}
             <thead><tr><th>Código</th><th>Oficina</th><th>Director(a)</th><th>Enlace documental<span class="hint" tabindex="0" data-tip="Persona de la oficina que hace las solicitudes y transferencias. Su nombre se imprime en las firmas del formulario de transferencia.">?</span></th><th>Enlace adicional <span style="font-weight: 400; text-transform: none; letter-spacing: 0;">(opcional)</span></th><th><span style="position: absolute; left: -9999px;">Acciones</span></th></tr></thead>
             <tbody>
               <sc-for list="{{ofis}}" as="o" hint-placeholder-count="5">
-              <tr><td style="font-weight: 600;">{{o.cod}}</td><td>{{o.nombre}}</td><td>{{o.dir}}</td><td>{{o.enl}}</td><td class="{{o.extraCls}}">{{o.extraTxt}}</td><td style="text-align: right;"><button class="lnk" type="button" onClick="{{o.edit}}" style="font-size: 14px;">Editar</button></td></tr>
+              <tr><td style="font-weight: 600;">{{o.cod}}</td><td>{{o.nombre}}</td><td>{{o.dir}}</td><td class="{{o.enlCls}}">{{o.enlTxt}}</td><td class="{{o.extraCls}}">{{o.extraTxt}}</td><td style="text-align: right;"><button class="lnk" type="button" onClick="{{o.edit}}" style="font-size: 14px;">Editar</button></td></tr>
               </sc-for>
             </tbody>
           </table>
@@ -411,9 +411,9 @@ a{color:#001e5c}a:hover{color:#313945}
   <div class="md-b">
     <label class="full"><span class="lbl">Nombre completo</span><input class="sel" value="{{fu.nombre}}" onInput="{{fuNombre}}" onChange="{{fuNombre}}"></label>
     <label class="full"><span class="lbl">Correo institucional</span><input class="sel" type="email" value="{{fu.correo}}" onInput="{{fuCorreo}}" onChange="{{fuCorreo}}" placeholder="nombre@seguridad.gob.sv"></label>
-    <label><span class="lbl">Rol</span><select class="sel" value="{{fu.rol}}" onChange="{{fuRol}}"><option>Enlace documental</option><option>Encargado de archivo</option><option>Administrador total</option></select></label>
-    <label><span class="lbl">Oficina</span><select class="sel" value="{{fu.oficina}}" onChange="{{fuOfi}}"><sc-for list="{{ofiNames}}" as="n" hint-placeholder-count="5"><option>{{n}}</option></sc-for></select></label>
-    <sc-if value="{{uErr}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; color: #a1261d; font-size: 14px;">Complete el nombre y un correo válido.</p></sc-if>
+    <label class="full"><span class="lbl">Rol</span><select class="sel" value="{{fu.rol}}" onChange="{{fuRol}}"><option>Enlace documental</option><option>Encargado de archivo</option><option>Administrador total</option></select></label>
+    <sc-if value="{{fuEsEnlace}}" hint-placeholder-val="{{true}}"><sc-if value="{{hayOfis}}" hint-placeholder-val="{{true}}"><label class="full"><span class="lbl">Oficina que representa</span><select class="sel" value="{{fu.oficina}}" onChange="{{fuOfi}}"><sc-for list="{{ofiOnly}}" as="n" hint-placeholder-count="5"><option>{{n}}</option></sc-for></select><span class="mut" style="font-size: 13px;">Si la oficina aún no tiene enlace, este usuario queda asignado como su enlace.</span></label></sc-if><sc-if value="{{noOfis}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; padding: 10px 12px; border-left: 4px solid #e0a100; background: rgba(224,161,0,.1); font-size: 14px;">Primero registre la oficina en <strong style="font-weight: 600;">Oficinas</strong>; después cree su enlace.</p></sc-if></sc-if><sc-if value="{{fuNoEnlace}}" hint-placeholder-val="{{false}}"><p class="full mut" style="margin: 0; font-size: 14px;">Oficina: <strong style="font-weight: 600; color: #313945;">Archivo Central</strong> (asignada automáticamente a este rol).</p></sc-if>
+    <sc-if value="{{uErr}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; color: #a1261d; font-size: 14px;">{{uErrTxt}}</p></sc-if>
   </div>
   <div class="md-f"><button class="btn2" type="button" onClick="{{closeU}}">Cancelar</button><button class="btn" type="button" onClick="{{saveU}}">{{uSave}}</button></div>
 </div></div>
@@ -425,9 +425,9 @@ a{color:#001e5c}a:hover{color:#313945}
     <label><span class="lbl">Código</span><input class="sel" value="{{fo.cod}}" onInput="{{foCod}}" onChange="{{foCod}}"></label>
     <label><span class="lbl">Oficina</span><input class="sel" value="{{fo.nombre}}" onInput="{{foNombre}}" onChange="{{foNombre}}"></label>
     <label class="full"><span class="lbl">Director(a)</span><input class="sel" value="{{fo.dir}}" onInput="{{foDir}}" onChange="{{foDir}}"></label>
-    <label><span class="lbl">Enlace documental</span><select class="sel" value="{{fo.enl}}" onChange="{{foEnl}}"><sc-for list="{{enlNames}}" as="n" hint-placeholder-count="4"><option>{{n}}</option></sc-for></select></label>
+    <label><span class="lbl">Enlace documental</span><select class="sel" value="{{fo.enl}}" onChange="{{foEnl}}"><option value="">Sin asignar por ahora</option><sc-for list="{{enlNames}}" as="n" hint-placeholder-count="4"><option>{{n}}</option></sc-for></select></label>
     <label><span class="lbl">Enlace adicional (opcional)</span><select class="sel" value="{{fo.extra}}" onChange="{{foExtra}}"><option value="">Ninguno</option><sc-for list="{{enlNames}}" as="n" hint-placeholder-count="4"><option>{{n}}</option></sc-for></select></label>
-    <sc-if value="{{oErr}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; color: #a1261d; font-size: 14px;">Complete código, oficina y director(a).</p></sc-if>
+    <sc-if value="{{oErr}}" hint-placeholder-val="{{false}}"><p class="full" style="margin: 0; color: #a1261d; font-size: 14px;">{{oErrTxt}}</p></sc-if>
   </div>
   <div class="md-f"><button class="btn2" type="button" onClick="{{closeO}}">Cancelar</button><button class="btn" type="button" onClick="{{saveO}}">{{oSave}}</button></div>
 </div></div>
@@ -603,16 +603,19 @@ class Component extends DCLogic {
       estTxt: u.est === 'Bloqueado' ? 'Bloqueado · 3 intentos' : u.est,
       canAct: u.est !== 'Activo', actTxt: u.est === 'Bloqueado' ? 'Desbloquear' : 'Reactivar',
       edit: () => this.setState({ uIdx: i, uOpen: true, uErr: false, fu: { ...u } }),
+      canDel: u.nombre !== 'Roberto Alfaro Mejía' && st.uDel !== i, asking: st.uDel === i,
+      ask: () => this.setState({ uDel: i }), noDel: () => this.setState({ uDel: null }),
+      del: () => { const us = st.users.filter((_, k) => k !== i); const os = st.ofis.map((o) => ({ ...o, enl: o.enl === u.nombre ? '' : o.enl, extra: o.extra === u.nombre ? '' : o.extra })); this.setState({ users: us, ofis: os, uDel: null }); this.flash('Usuario eliminado: ' + u.nombre); },
       act: () => {
         const us = st.users.slice(); us[i] = { ...u, est: 'Activo' };
         this.setState({ users: us }); this.flash((u.est === 'Bloqueado' ? 'Usuario desbloqueado: ' : 'Usuario reactivado: ') + u.nombre);
       },
     }));
     const ofis = st.ofis.map((o, i) => ({
-      ...o, extraCls: o.extra ? '' : 'mut', extraTxt: o.extra || '—',
+      ...o, extraCls: o.extra ? '' : 'mut', extraTxt: o.extra || '—', enlCls: o.enl ? '' : 'mut', enlTxt: o.enl || 'Sin asignar',
       edit: () => this.setState({ oIdx: i, oOpen: true, oErr: false, fo: { ...o } }),
     }));
-    const enlNames = Array.from(new Set(st.users.filter(u => u.rol === 'Enlace documental').map(u => u.nombre).concat(st.ofis.map(o => o.enl), st.ofis.map(o => o.extra).filter(Boolean))));
+    const enlNames = Array.from(new Set(st.users.filter(u => u.rol === 'Enlace documental').map(u => u.nombre).concat(st.ofis.map(o => o.enl), st.ofis.map(o => o.extra)).filter(Boolean)));
     const setF = (k, f) => (e) => this.setState({ [k]: { ...this.state[k], [f]: e.target.value } });
     const isNewU = st.uIdx === null, isNewO = st.oIdx === null;
     const gqn = this.norm(st.gq).trim();
@@ -648,27 +651,36 @@ class Component extends DCLogic {
       userCount: 'Mostrando ' + users.length + ' de ' + ((VACIO ? 0 : 47) + st.users.length) + ' usuarios',
       ofis, ofiCount: 'Mostrando ' + st.ofis.length + ' de ' + ((VACIO ? 0 : 9) + st.ofis.length) + ' oficinas.',
       ofiNames: ['Archivo Central'].concat(st.ofis.map(o => o.nombre)), enlNames,
-      newUser: () => this.setState({ uIdx: null, uOpen: true, uErr: false, fu: { nombre: '', correo: '', rol: 'Enlace documental', oficina: st.ofis[0].nombre } }),
+      newUser: () => this.setState({ uIdx: null, uOpen: true, uErr: false, fu: { nombre: '', correo: '', rol: 'Enlace documental', oficina: (st.ofis[0] || {}).nombre || '' } }),
+      notUsr: st.active !== 'usuarios', ofiOnly: st.ofis.map(o => o.nombre), hayOfis: st.ofis.length > 0, noOfis: st.ofis.length === 0,
+      fuEsEnlace: !!st.fu && st.fu.rol === 'Enlace documental', fuNoEnlace: !!st.fu && st.fu.rol !== 'Enlace documental',
+      uErrTxt: st.uErrTxt || 'Complete el nombre y un correo válido.', oErrTxt: st.oErrTxt || 'Complete código, oficina y director(a).',
       uOpen: st.uOpen, fu: st.fu, uErr: st.uErr,
       uTitle: isNewU ? 'Nuevo usuario' : 'Editar usuario', uSave: isNewU ? 'Crear usuario' : 'Guardar cambios',
       fuNombre: setF('fu', 'nombre'), fuCorreo: setF('fu', 'correo'), fuRol: setF('fu', 'rol'), fuOfi: setF('fu', 'oficina'),
       closeU: () => this.setState({ uOpen: false }),
       saveU: () => {
         const f = st.fu;
-        if (!f.nombre || !f.nombre.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo || '')) return this.setState({ uErr: true });
+        if (!f.nombre || !f.nombre.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo || '')) return this.setState({ uErr: true, uErrTxt: '' });
+        const esEnl = f.rol === 'Enlace documental';
+        if (esEnl && !st.ofis.length) return this.setState({ uErr: true, uErrTxt: 'Primero registre la oficina; después cree su enlace.' });
+        if (st.users.some((u, k) => k !== st.uIdx && (u.correo || '').toLowerCase() === f.correo.trim().toLowerCase())) return this.setState({ uErr: true, uErrTxt: 'Ya existe un usuario con ese correo.' });
+        const fx = { ...f, nombre: f.nombre.trim(), correo: f.correo.trim(), oficina: esEnl ? (f.oficina || st.ofis[0].nombre) : 'Archivo Central' };
         const us = st.users.slice();
-        if (isNewU) us.unshift({ ...f, acceso: 'Sin acceso aún', est: 'Activo' }); else us[st.uIdx] = { ...us[st.uIdx], ...f };
-        this.setState({ users: us, uOpen: false }); this.flash((isNewU ? 'Usuario creado: ' : 'Cambios guardados: ') + f.nombre.trim());
+        if (isNewU) us.unshift({ ...fx, acceso: 'Sin acceso aún', est: 'Activo' }); else us[st.uIdx] = { ...us[st.uIdx], ...fx };
+        const os = esEnl ? st.ofis.map((o) => (o.nombre === fx.oficina && !o.enl ? { ...o, enl: fx.nombre } : o)) : st.ofis;
+        this.setState({ users: us, ofis: os, uOpen: false }); this.flash((isNewU ? 'Usuario creado: ' : 'Cambios guardados: ') + f.nombre.trim());
       },
-      newOfi: () => this.setState({ oIdx: null, oOpen: true, oErr: false, fo: { cod: '', nombre: '', dir: '', enl: enlNames[0], extra: '' } }),
+      newOfi: () => this.setState({ oIdx: null, oOpen: true, oErr: false, fo: { cod: '', nombre: '', dir: '', enl: '', extra: '' } }),
       oOpen: st.oOpen, fo: st.fo, oErr: st.oErr,
       oTitle: isNewO ? 'Registrar oficina' : 'Editar oficina', oSave: isNewO ? 'Registrar oficina' : 'Guardar cambios',
       foCod: setF('fo', 'cod'), foNombre: setF('fo', 'nombre'), foDir: setF('fo', 'dir'), foEnl: setF('fo', 'enl'), foExtra: setF('fo', 'extra'),
       closeO: () => this.setState({ oOpen: false }),
       saveO: () => {
         const f = st.fo;
-        if (![f.cod, f.nombre, f.dir].every(v => v && v.trim())) return this.setState({ oErr: true });
-        const os = st.ofis.slice(), o = { ...f, cod: f.cod.trim().toUpperCase() };
+        if (![f.cod, f.nombre, f.dir].every(v => v && v.trim())) return this.setState({ oErr: true, oErrTxt: '' });
+        if (st.ofis.some((x, k) => k !== st.oIdx && x.cod.toUpperCase() === f.cod.trim().toUpperCase())) return this.setState({ oErr: true, oErrTxt: 'Ya existe una oficina con ese código.' });
+        const os = st.ofis.slice(), o = { ...f, cod: f.cod.trim().toUpperCase(), nombre: f.nombre.trim(), dir: f.dir.trim(), enl: f.enl || '', extra: f.extra || '' };
         if (isNewO) os.push(o); else os[st.oIdx] = o;
         this.setState({ ofis: os, oOpen: false }); this.flash((isNewO ? 'Oficina registrada: ' : 'Oficina actualizada: ') + o.cod);
       },
